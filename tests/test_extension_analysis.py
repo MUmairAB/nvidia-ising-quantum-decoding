@@ -119,3 +119,72 @@ def test_residual_summary_gives_reduction_factor_and_time_per_round():
     assert summary["share_of_shots_without_residual_events"] == 0.4
     assert abs(summary["matching_microseconds_per_shot_and_round"]["original_uncorrelated"] - 4.0) < 1e-9
     assert abs(summary["uncorrelated_time_ratio"] - 4.0) < 1e-9
+
+
+def test_inference_with_a_batch_size_starts_through_the_launcher():
+    """Only an inference command with a batch size replaces the repository's entry point by the launcher."""
+    from src.decoding_pipeline import build_run_settings, build_workflow_command
+
+    default_settings = build_run_settings(13, 0.003, syndrome_rounds=104)
+    batch_settings = build_run_settings(13, 0.003, syndrome_rounds=104, inference_batch_size=256)
+    default_command = build_workflow_command("inference", default_settings, "run")
+    batch_command = build_workflow_command("inference", batch_settings, "run")
+    assert default_command[2] == "code/workflows/run.py"
+    assert batch_command[2].endswith("src/repository_entry.py") and batch_command[3] == "256"
+    assert batch_command[4:] == default_command[3:]
+    assert "n_rounds=104" in batch_command
+    assert build_workflow_command("generate_stim_data", batch_settings, "run")[2] == "code/workflows/run.py"
+
+
+def test_second_extension_lists_its_settings_and_its_control():
+    """The second extension has 28 sample file pairs in 22 settings and one batch-size control."""
+    from src.experiment_grid import find_setting, list_second_extension_controls, list_second_extension_settings
+
+    settings = list_second_extension_settings()
+    assert len(settings) == 28
+    assert len({setting["condition_setting"] for setting in settings}) == 22
+    assert sum(setting["role"] == "many rounds" for setting in settings) == 5
+    control = list_second_extension_controls()[0]
+    assert find_setting(control["name"], second_extension=True)["run_settings"]["inference_batch_size"] == 256
+    assert all(setting["run_settings"]["inference_batch_size"] is None for setting in settings if setting["role"] == "error-rate sweep")
+
+
+def test_basis_rule_has_three_verdicts_in_both_directions():
+    """A claim is confirmed or contradicted only when the bases do not disagree and one shows a difference."""
+    from src.extension_analysis import apply_basis_rule
+
+    assert apply_basis_rule(["improvement", "no difference"]) == "confirmed"
+    assert apply_basis_rule(["deterioration", "no difference"]) == "contradicted"
+    assert apply_basis_rule(["no difference", "no difference"]) == "undecided"
+    assert apply_basis_rule(["improvement", "deterioration"]) == "undecided"
+    assert apply_basis_rule(["deterioration", "deterioration"], lower_error_rate_claimed=False) == "confirmed"
+    assert apply_basis_rule(["improvement", "no difference"], lower_error_rate_claimed=False) == "contradicted"
+
+
+def test_stream_suffix_gives_another_bootstrap_stream():
+    """The X-basis ratio uses a stream that differs from the stream of the pooled ratio."""
+    from src.extension_analysis import ratio_replicates
+
+    counts = [[99700, 150, 50, 100]]
+    pooled = ratio_replicates(counts, 0, "ising_fast", "pymatching_only", 20261204)
+    x_only = ratio_replicates(counts, 0, "ising_fast", "pymatching_only", 20261204, (1,))
+    again = ratio_replicates(counts, 0, "ising_fast", "pymatching_only", 20261204)
+    assert (pooled == again).all() and not (pooled == x_only).all()
+
+
+def test_pooled_run_records_sum_counts_and_times():
+    """Pooling the records of two files sums events and seconds and keeps the detectors per shot."""
+    from src.extension_analysis import pool_run_records, summarize_residual_and_matching
+
+    record = {
+        "syndrome_rounds": 10,
+        "residual_statistics": {"X": {"shots": 1000, "detectors_per_shot": 240, "original_detection_events": 8000, "residual_detection_events": 2000, "shots_without_residual_events": 400}},
+        "matching_seconds": {"X": {"original_uncorrelated": 0.04, "original_correlated": 0.08, "residual_uncorrelated": 0.01, "residual_correlated": 0.02}},
+        "timing": {"X": {"cpu_seconds": 5.0, "wall_seconds": 1.0}},
+    }
+    pooled = pool_run_records([record, record])
+    assert pooled["residual_statistics"]["X"]["shots"] == 2000
+    assert pooled["residual_statistics"]["X"]["detectors_per_shot"] == 240
+    summary = summarize_residual_and_matching(pooled)["X"]
+    assert summary["reduction_factor"] == 4.0
+    assert abs(summary["process_microseconds_per_shot_and_round"] - 500.0) < 1e-9

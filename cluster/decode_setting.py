@@ -24,12 +24,23 @@ from src.experiment_grid import REPOSITORY_ARMS, find_setting  # noqa: E402
 RECORDED_PACKAGES = ("torch", "stim", "PyMatching", "numpy", "scipy")
 
 
+def read_processor_model():
+    """Return the processor model that the operating system reports, or None."""
+    processor_file = Path("/proc/cpuinfo")
+    if processor_file.exists():
+        for line in processor_file.read_text().splitlines():
+            if line.startswith("model name"):
+                return line.split(":", 1)[1].strip()
+    return platform.processor() or None
+
+
 def describe_machine():
-    """Return the node, the cores available to this job and the installed package versions."""
+    """Return the node, its processor, the cores available to this job and the installed package versions."""
     available_cores = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count()
     return {
         "node": platform.node().split(".")[0],
         "machine": platform.machine(),
+        "processor_model": read_processor_model(),
         "python": platform.python_version(),
         "available_cores": available_cores,
         "package_versions": {name: metadata.version(name) for name in RECORDED_PACKAGES},

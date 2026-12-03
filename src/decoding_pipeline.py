@@ -33,6 +33,7 @@ TWO_QUBIT_PAULI_ERRORS = [
     "IX", "IY", "IZ", "XI", "XX", "XY", "XZ", "YI", "YX", "YY", "YZ", "ZI", "ZX", "ZY", "ZZ",
 ]
 BASES = ("X", "Z")
+MATCHER_WARM_UP_SHOTS = 64
 
 
 def build_noise_model_parameters(physical_error_rate, preparation_and_measurement_factor=1.0):
@@ -298,6 +299,9 @@ def decode_with_repository(
             if residual_detectors is None:
                 raise RuntimeError(f"basis {basis}: the run wrote no residual detectors for the second stage")
             matchers = build_matchers(run_settings, basis)
+            detectors, _ = read_sample_file(sample_directory, basis)
+            # The first call of a matcher builds its search graph; the timed calls come after it.
+            warm_up_matchers(matchers, detectors[:MATCHER_WARM_UP_SHOTS])
             matching_seconds = {}
             correlated_predictions = decode_residual_with_correlations(
                 run_settings, basis, residual_detectors, predictions, matchers, matching_seconds
@@ -305,7 +309,6 @@ def decode_with_repository(
             np.save(output_directory / f"{basis}_{CORRELATED_SECOND_STAGE_NAME}.npy", correlated_predictions)
             # Both matchers also decode the original detectors: one must reproduce the repository's
             # own matching, the other is compared with correlated PyMatching of the evaluator.
-            detectors, _ = read_sample_file(sample_directory, basis)
             residual_statistics = summarize_residual_detectors(detectors, residual_detectors)
             if not keep_residual_detectors:
                 residual_detectors = None
@@ -393,6 +396,13 @@ def build_matchers(run_settings, basis):
         error_model, enable_correlations=True
     )
     return uncorrelated_matcher, correlated_matcher
+
+
+def warm_up_matchers(matchers, detectors):
+    """Decode a few shots with the uncorrelated and the correlated matcher before any timed call."""
+    uncorrelated_matcher, correlated_matcher = matchers
+    uncorrelated_matcher.decode_batch(detectors, enable_correlations=False)
+    correlated_matcher.decode_batch(detectors, enable_correlations=True)
 
 
 def decode_batch_with_timing(matcher, detectors, enable_correlations):

@@ -29,6 +29,7 @@ MANY_ROUNDS_DISTANCE = 13
 MANY_ROUNDS = 104
 MANY_ROUNDS_SHOTS_PER_BASIS = 32768
 MANY_ROUNDS_BATCH_SIZE = 256
+BATCH_CONTROL_SAMPLE_SETTING = "d13_p0.006_O1_factor1"
 MANY_ROUNDS_PARTS = {0.003: 4, 0.006: 1}
 # Decoding arms that run in a repository process, with the checkpoint each one loads.
 REPOSITORY_ARMS = {
@@ -167,10 +168,26 @@ def list_second_extension_settings():
     return settings
 
 
+def list_second_extension_controls():
+    """Return the control runs of the second extension protocol, which decode existing sample copies."""
+    return [
+        {
+            # One sample of the extension protocol is decoded again with the batch size of the many-rounds runs.
+            "name": f"{BATCH_CONTROL_SAMPLE_SETTING}_batch{MANY_ROUNDS_BATCH_SIZE}",
+            "role": "batch-size control",
+            "sample_setting": BATCH_CONTROL_SAMPLE_SETTING,
+            "shots_per_basis": GRID_SHOTS_PER_BASIS,
+            "run_settings": build_run_settings(
+                MANY_ROUNDS_DISTANCE, 0.006, "O1", 1.0, inference_batch_size=MANY_ROUNDS_BATCH_SIZE
+            ),
+        }
+    ]
+
+
 def find_setting(setting_name, second_extension=False):
     """Return the setting with the given folder name, from the second extension protocol when asked."""
     if second_extension:
-        for setting in list_second_extension_settings():
+        for setting in list_second_extension_settings() + list_second_extension_controls():
             if setting["name"] == setting_name:
                 return setting
         raise KeyError(f"unknown setting {setting_name}")

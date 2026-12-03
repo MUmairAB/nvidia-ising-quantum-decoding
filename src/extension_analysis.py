@@ -77,12 +77,36 @@ def apply_rule_by_group(conditions, comparisons, group_of):
     }
 
 
+def build_seed_stream(setting_index, first_arm, second_arm, seed_base, stream_suffix=()):
+    """Return the seed of the bootstrap stream of one setting and comparison."""
+    return [seed_base, int(setting_index), COMPARISON_INDEX[(first_arm, second_arm)], *stream_suffix]
+
+
 def ratio_replicates(
-    paired_outcomes_of_setting, setting_index, first_arm, second_arm, seed_base=EXTENSION_BOOTSTRAP_SEED
+    paired_outcomes_of_setting,
+    setting_index,
+    first_arm,
+    second_arm,
+    seed_base=EXTENSION_BOOTSTRAP_SEED,
+    stream_suffix=(),
 ):
     """Return bootstrap replicates of second-arm errors over first-arm errors, summed over the files of one setting."""
-    seed = [seed_base, int(setting_index), COMPARISON_INDEX[(first_arm, second_arm)]]
+    seed = build_seed_stream(setting_index, first_arm, second_arm, seed_base, stream_suffix)
     return bootstrap_error_count_ratio(paired_outcomes_of_setting, BOOTSTRAP_RESAMPLES, seed)
+
+
+def apply_basis_rule(verdicts, lower_error_rate_claimed=True):
+    """Return confirmed, contradicted or undecided for a claim about the first arm over the bases of one setting."""
+    improved = "improvement" in verdicts
+    deteriorated = "deterioration" in verdicts
+    if not lower_error_rate_claimed:
+        # A claim that the first arm has the higher error rate is confirmed by a deterioration.
+        improved, deteriorated = deteriorated, improved
+    if improved and not deteriorated:
+        return "confirmed"
+    if deteriorated and not improved:
+        return "contradicted"
+    return "undecided"
 
 
 def per_round_rate(error_rate, syndrome_rounds):
@@ -99,12 +123,13 @@ def summarize_per_round_ratio(
     second_arm,
     syndrome_rounds,
     seed_base=EXTENSION_BOOTSTRAP_SEED,
+    stream_suffix=(),
 ):
     """Return the ratio of the per-round error rates of the second and the first arm with its 95% interval, and the replicates."""
     second_errors = sum(counts[1] + counts[3] for counts in paired_outcomes_of_setting)
     first_errors = sum(counts[2] + counts[3] for counts in paired_outcomes_of_setting)
     shots = sum(sum(counts) for counts in paired_outcomes_of_setting)
-    seed = [seed_base, int(setting_index), COMPARISON_INDEX[(first_arm, second_arm)]]
+    seed = build_seed_stream(setting_index, first_arm, second_arm, seed_base, stream_suffix)
     # The stream is the one of the per-shot ratio, so both ratios come from the same resamples.
     second_replicates, first_replicates, _ = bootstrap_error_counts(
         paired_outcomes_of_setting, BOOTSTRAP_RESAMPLES, seed
@@ -125,13 +150,37 @@ def summarize_per_round_ratio(
     return summary, replicates
 
 
+def pool_run_records(run_records):
+    """Return one record with the event counts, matching times and process times of several files of a condition summed."""
+    pooled = {
+        "syndrome_rounds": run_records[0]["syndrome_rounds"],
+        "residual_statistics": {},
+        "matching_seconds": {},
+        "timing": {},
+    }
+    for basis in run_records[0]["residual_statistics"]:
+        counts = [record["residual_statistics"][basis] for record in run_records]
+        pooled["residual_statistics"][basis] = {
+            key: counts[0][key] if key == "detectors_per_shot" else sum(entry[key] for entry in counts)
+            for key in counts[0]
+        }
+        pooled["matching_seconds"][basis] = {
+            key: sum(record["matching_seconds"][basis][key] for record in run_records)
+            for key in run_records[0]["matching_seconds"][basis]
+        }
+        pooled["timing"][basis] = {
+            "cpu_seconds": sum(record["timing"][basis]["cpu_seconds"] for record in run_records)
+        }
+    return pooled
+
+
 def summarize_residual_and_matching(run_record):
     """Return the detection events before and after the pre-decoder and the matching times of one run, per basis."""
     summary = {}
     for basis, counts in run_record["residual_statistics"].items():
         seconds = run_record["matching_seconds"][basis]
         shots = counts["shots"]
-        # The circuit has one more layer of detectors than rounds; times are given per shot and round.
+        # Times are given per shot and round.
         rounds = run_record["syndrome_rounds"]
         microseconds = {name: 1e6 * value / (shots * rounds) for name, value in seconds.items()}
         residual_events = counts["residual_detection_events"]
@@ -144,16 +193,28 @@ def summarize_residual_and_matching(run_record):
             "uncorrelated_time_ratio": seconds["original_uncorrelated"] / seconds["residual_uncorrelated"],
             "correlated_time_ratio": seconds["original_correlated"] / seconds["residual_correlated"],
         }
+        if "timing" in run_record:
+            # The whole decoding process of the arm: loading, the network on the CPU and the repository's matching.
+            summary[basis]["process_microseconds_per_shot_and_round"] = (
+                1e6 * run_record["timing"][basis]["cpu_seconds"] / (shots * rounds)
+            )
     return summary
 
 
 def summarize_improvement_ratio(
-    paired_outcomes_of_setting, setting_index, first_arm, second_arm, seed_base=EXTENSION_BOOTSTRAP_SEED
+    paired_outcomes_of_setting,
+    setting_index,
+    first_arm,
+    second_arm,
+    seed_base=EXTENSION_BOOTSTRAP_SEED,
+    stream_suffix=(),
 ):
     """Return the improvement ratio of one setting with its 95% interval, and the replicates."""
     second_errors = sum(counts[1] + counts[3] for counts in paired_outcomes_of_setting)
     first_errors = sum(counts[2] + counts[3] for counts in paired_outcomes_of_setting)
-    replicates = ratio_replicates(paired_outcomes_of_setting, setting_index, first_arm, second_arm, seed_base)
+    replicates = ratio_replicates(
+        paired_outcomes_of_setting, setting_index, first_arm, second_arm, seed_base, stream_suffix
+    )
     lower, upper = percentile_interval(replicates, 0.95)
     summary = {
         "first_arm_errors": int(first_errors),
