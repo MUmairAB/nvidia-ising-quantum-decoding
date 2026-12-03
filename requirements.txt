@@ -1,0 +1,10 @@
+# Packages for the notebooks and tests of this project.
+# Install the NVIDIA/Ising-Decoding inference requirements first (see README.md).
+qiskit
+qiskit-aer
+nbconvert
+nbclient
+ipykernel
+pyflakes
+pytest
+huggingface_hub

@@ -1,0 +1,121 @@
+"""Tests for the evaluation of the extension comparisons."""
+
+import numpy as np
+
+from src.extension_analysis import (
+    apply_rule_by_group,
+    evaluate_family,
+    summarize_improvement_ratio,
+    summarize_ratio_of_ratios,
+)
+
+
+def build_condition(shot_count, first_wrong, second_wrong, group):
+    """Return one condition in which the two arms are wrong on the given numbers of distinct shots."""
+    observables = np.zeros(shot_count, dtype=np.uint8)
+    first = np.zeros(shot_count, dtype=np.uint8)
+    second = np.zeros(shot_count, dtype=np.uint8)
+    first[:first_wrong] = 1
+    second[first_wrong : first_wrong + second_wrong] = 1
+    return {
+        "group": group,
+        "observables": observables,
+        "predictions": {"ising_fast": first, "pymatching_only": second},
+    }
+
+
+def test_family_reports_direction_and_missing_conditions():
+    """Check the verdict of each direction and that a missing arm gives no comparison."""
+    conditions = [
+        build_condition(5000, 20, 200, "a"),
+        build_condition(5000, 200, 20, "a"),
+        build_condition(5000, 50, 50, "b"),
+        {"group": "b", "observables": np.zeros(10, dtype=np.uint8), "predictions": {}},
+    ]
+    comparisons = evaluate_family(conditions, "ising_fast", "pymatching_only")
+    assert [None if entry is None else entry["verdict"] for entry in comparisons] == [
+        "improvement",
+        "deterioration",
+        "no difference",
+        None,
+    ]
+    assert comparisons[0]["paired_outcomes"] == [4780, 200, 20, 0]
+    assert comparisons[0]["paired_outcomes_by_file"] == [[4780, 200, 20, 0]]
+    assert comparisons[0]["second_arm_errors"] == 200 and not comparisons[0]["low_powered"]
+    assert comparisons[2]["second_arm_errors"] == 50 and comparisons[2]["low_powered"]
+    conditions[0]["file_slices"] = [slice(0, 100), slice(100, 5000)]
+    pooled = evaluate_family(conditions[:1], "ising_fast", "pymatching_only")[0]
+    assert pooled["paired_outcomes_by_file"] == [[0, 80, 20, 0], [4780, 120, 0, 0]]
+    verdicts = apply_rule_by_group(conditions, comparisons, lambda condition: condition["group"])
+    assert verdicts["a"]["verdict"] == "mixed" and verdicts["b"]["verdict"] == "not supported"
+
+
+def test_improvement_ratio_is_second_arm_errors_over_first_arm_errors():
+    """Check the direction of the ratio and that the interval surrounds it."""
+    paired_outcomes = [[4780, 200, 20, 0], [4700, 180, 20, 100]]
+    summary, replicates = summarize_improvement_ratio(paired_outcomes, 0, "ising_fast", "pymatching_only")
+    assert summary["second_arm_errors"] == 480 and summary["first_arm_errors"] == 140
+    assert summary["interval_95"][0] < summary["improvement_ratio"] < summary["interval_95"][1]
+    assert summary["interval_excludes_one"] and len(replicates) == 10000
+    again, _ = summarize_improvement_ratio(paired_outcomes, 0, "ising_fast", "pymatching_only")
+    assert again == summary
+
+
+def test_ratio_of_ratios_reports_its_position_against_one():
+    """Check the three positions of the interval."""
+    ones = np.ones(1000)
+    assert summarize_ratio_of_ratios(2 * ones, ones, 0.95)["position"] == "above one"
+    assert summarize_ratio_of_ratios(ones, 2 * ones, 0.95)["position"] == "below one"
+    spread = np.linspace(0.5, 1.5, 1000)
+    assert summarize_ratio_of_ratios(spread, ones, 0.95)["position"] == "contains one"
+
+
+def test_per_round_rate_inverts_the_accumulation_over_rounds():
+    """A per-round rate that is accumulated over the rounds gives the per-shot rate back."""
+    from src.extension_analysis import per_round_rate
+
+    rate_per_round = 0.001
+    rate_per_shot = (1.0 - (1.0 - 2.0 * rate_per_round) ** 104) / 2.0
+    assert abs(float(per_round_rate(rate_per_shot, 104)) - rate_per_round) < 1e-12
+
+
+def test_per_round_ratio_is_close_to_the_per_shot_ratio_at_small_rates():
+    """At small error rates the per-round ratio equals the per-shot ratio to first order."""
+    from src.extension_analysis import summarize_per_round_ratio
+
+    # Order of the four counts: neither wrong, only the second arm wrong, only the first arm wrong, both wrong.
+    summary, replicates = summarize_per_round_ratio([[99700, 150, 50, 100]], 0, "ising_fast", "pymatching_only", 13)
+    assert abs(summary["per_round_ratio"] - 250 / 150) < 0.01
+    assert len(replicates) == 10000
+    assert summary["interval_95"][0] < summary["per_round_ratio"] < summary["interval_95"][1]
+
+
+def test_residual_summary_gives_reduction_factor_and_time_per_round():
+    """The residual summary divides events and seconds by shots and rounds."""
+    from src.extension_analysis import summarize_residual_and_matching
+
+    record = {
+        "syndrome_rounds": 10,
+        "residual_statistics": {
+            "X": {
+                "shots": 1000,
+                "detectors_per_shot": 240,
+                "original_detection_events": 8000,
+                "residual_detection_events": 2000,
+                "shots_without_residual_events": 400,
+            }
+        },
+        "matching_seconds": {
+            "X": {
+                "original_uncorrelated": 0.04,
+                "original_correlated": 0.08,
+                "residual_uncorrelated": 0.01,
+                "residual_correlated": 0.02,
+            }
+        },
+    }
+    summary = summarize_residual_and_matching(record)["X"]
+    assert summary["reduction_factor"] == 4.0
+    assert summary["share_of_shots_without_residual_events"] == 0.4
+    assert abs(summary["matching_microseconds_per_shot_and_round"]["original_uncorrelated"] - 4.0) < 1e-9
+    assert abs(summary["uncorrelated_time_ratio"] - 4.0) < 1e-9

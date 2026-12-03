@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Operating system
+.DS_Store
+
+# LaTeX build output
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+proposal/*.pdf
+
+# Large or generated research artifacts
+external/
+models/
+outputs/
+*.dets
+*.npy
+*.safetensors
+*.onnx
+*.pt
+
+# Credentials
+.env
+proposal/*.docx
+node_modules/

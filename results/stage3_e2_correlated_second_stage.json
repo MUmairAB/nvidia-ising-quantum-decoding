@@ -1,0 +1,3997 @@
+{
+  "manifest": "configs/2026-12-02_decoder_extensions_manifest_v1.json",
+  "status": "extension beyond the proposal",
+  "validity": {
+    "d3_p0.003_O1_factor1/pymatching_only": {
+      "present": true,
+      "valid": true,
+      "reasons": [],
+      "wall_seconds": 34.56309620779939,
+      "cpu_seconds": 8.635774000000001,
+      "node": "fc20368"
+    },
+    "d3_p0.003_O1_factor1/ising_fast": {
+      "present": true,
+      "valid": true,
+      "reasons": [],
+      "wall_seconds": 57.27059155725874,
+      "cpu_seconds": 175.33153000000001,
+      "node": "fc20368"
+    },
+    "d3_p0.003_O1_factor1/ising_accurate": {
+      "present": true,
+      "valid": true,
+      "reasons": [],
+      "wall_seconds": 72.69269379903562,
+      "cpu_seconds": 295.51777200000004,
+      "node": "fc20368"
+    },
+    "d3_p0.006_O1_factor1/pymatching_only": {
+      "present": true,
+      "valid": true,
+      "reasons": [],
+      "wall_seconds": 11.487800206290558,
+      "cpu_seconds": 7.784565,
+      "node": "fc30568"
+    },
+    "d3_p0.006_O1_factor1/ising_fast": {
+      "present": true,
+      "valid": true,
+      "reasons": [],
+      "wall_seconds": 36.31344180111773,
+      "cpu_seconds": 182.979012,
+      "node": "fc30568"
+    },
+    "d3_p0.006_O1_factor1/ising_accurate": {
+      "present": true,
+      "valid": true,
+      "reasons": [],
+      "wall_seconds": 45.96733893896453,
+      "cpu_seconds": 258.965961,
+      "node": "fc30502"
+    },
+    "d5_p0.003_O1_factor1/pymatching_only": {
+      "present": true,
+      "valid": true,
+      "reasons": [],
+      "wall_seconds": 15.950866571860388,
+      "cpu_seconds": 15.310707000000003,
+      "node": "fc30504"
+    },
+    "d5_p0.003_O1_factor1/ising_fast": {
+      "present": true,
+      "valid": true,
+      "reasons": [],
+      "wall_seconds": 118.16494105593301,
+      "cpu_seconds": 798.9284250000001,
+      "node": "fc30554"
+    },
+    "d5_p0.003_O1_factor1/ising_accurate": {
+      "present": true,
+      "valid": true,
+      "reasons": [],
+      "wall_seconds": 177.79789638100192,
+      "cpu_seconds": 1302.291774,
+      "node": "fc30560"
+    },
+    "d5_p0.006_O1_factor1/pymatching_only": {
+      "present": true,
+      "valid": true,
+      "reasons": [],
+      "wall_seconds": 13.826085781911388,
+      "cpu_seconds": 13.422173,
+      "node": "fc30560"
+    },
+    "d5_p0.006_O1_factor1/ising_fast": {
+      "present": true,
+      "valid": true,
+      "reasons": [],
+      "wall_seconds": 108.89568206504919,
+      "cpu_seconds": 755.184084,
+      "node": "fc30568"
+    },
+    "d5_p0.006_O1_factor1/ising_accurate": {
+      "present": true,
+      "valid": true,
+      "reasons": [],
+      "wall_seconds": 163.55840080184862,
+      "cpu_seconds": 1157.9890639999999,
+      "node": "fc30620"
+    },
+    "d7_p0.003_O1_factor1/pymatching_only": {
+      "present": true,
+      "valid": true,
+      "reasons": [],
+      "wall_seconds": 14.260596871841699,
+      "cpu_seconds": 16.89873,
+      "node": "fc30637"
+    },
+    "d7_p0.003_O1_factor1/ising_fast": {
+      "present": true,
+      "valid": true,
+      "reasons": [],
+      "wall_seconds": 209.72508299420588,
+      "cpu_seconds": 1430.14429,
+      "node": "fc30637"
+    },
+    "d7_p0.003_O1_factor1/ising_accurate": {
+      "present": true,
+      "valid": true,
+      "reasons": [],
+      "wall_seconds": 385.50782889081165,
+      "cpu_seconds": 2684.7077179999997,
+      "node": "fc30653"
+    },
+    "d7_p0.006_O1_factor1/pymatching_only": {
+      "present": true,
+      "valid": true,
+      "reasons": [],
+      "wall_seconds": 16.514039122033864,
+      "cpu_seconds": 17.224218999999998,
+      "node": "fc30653"
+    },
+    "d7_p0.006_O1_factor1/ising_fast": {
+      "present": true,
+      "valid": true,
+      "reasons": [],
+      "wall_seconds": 265.3942293091677,
+      "cpu_seconds": 1817.4221440000001,
+      "node": "fc30502"
+    },
+    "d7_p0.006_O1_factor1/ising_accurate": {
+      "present": true,
+      "valid": true,
+      "reasons": [],
+      "wall_seconds": 460.1481519448571,
+      "cpu_seconds": 3222.699291,
+      "node": "fc30504"
+    }
+  },
+  "environment_control": {
+    "setting": "d7_p0.006_O1_factor1",
+    "arm": "ising_fast",
+    "bases": {
+      "X": {
+        "shots": 262144,
+        "differing_predictions": 0
+      },
+      "Z": {
+        "shots": 262144,
+        "differing_predictions": 0
+      }
+    }
+  },
+  "conditions": [
+    {
+      "setting": "d3_p0.003_O1_factor1",
+      "sample_files": [
+        "d3_p0.003_O1_factor1"
+      ],
+      "code_distance": 3,
+      "physical_error_rate": 0.003,
+      "basis": "X",
+      "shots": 262144,
+      "arms": {
+        "pymatching_only": {
+          "errors": 2108,
+          "shots": 262144,
+          "logical_error_rate": 0.0080413818359375,
+          "wilson_95_interval": [
+            0.007706624369870176,
+            0.008390557416322655
+          ]
+        },
+        "ising_fast": {
+          "errors": 2055,
+          "shots": 262144,
+          "logical_error_rate": 0.007839202880859375,
+          "wilson_95_interval": [
+            0.0075087382692185685,
+            0.008184091532192992
+          ]
+        },
+        "ising_accurate": {
+          "errors": 2029,
+          "shots": 262144,
+          "logical_error_rate": 0.007740020751953125,
+          "wilson_95_interval": [
+            0.007411682772650545,
+            0.00808278567773624
+          ]
+        },
+        "correlated_pymatching": {
+          "errors": 1983,
+          "shots": 262144,
+          "logical_error_rate": 0.007564544677734375,
+          "wilson_95_interval": [
+            0.0072400036135343284,
+            0.007903517831193243
+          ]
+        },
+        "ising_fast_correlated": {
+          "errors": 2049,
+          "shots": 262144,
+          "logical_error_rate": 0.007816314697265625,
+          "wilson_95_interval": [
+            0.007486339620145248,
+            0.00816071448487598
+          ]
+        },
+        "ising_accurate_correlated": {
+          "errors": 2033,
+          "shots": 262144,
+          "logical_error_rate": 0.007755279541015625,
+          "wilson_95_interval": [
+            0.007426613484358987,
+            0.008098372096954687
+          ]
+        },
+        "no_flip": {
+          "errors": 19183,
+          "shots": 262144,
+          "logical_error_rate": 0.07317733764648438,
+          "wilson_95_interval": [
+            0.07218664969404506,
+            0.0741805347363024
+          ]
+        }
+      },
+      "cluster_correlated_predictions_differing": 0,
+      "rebuilt_circuit_predictions_differing": 0,
+      "ising_fast_correlated_against_correlated_pymatching": {
+        "only_reference_wrong": 599,
+        "only_tested_wrong": 665,
+        "exact_mcnemar_p_value": 0.06746699331757142,
+        "paired_outcomes": [
+          259496,
+          599,
+          665,
+          1384
+        ],
+        "paired_outcomes_by_file": [
+          [
+            259496,
+            599,
+            665,
+            1384
+          ]
+        ],
+        "first_arm": "ising_fast_correlated",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 1983,
+        "low_powered": false,
+        "holm_adjusted_p_value": 0.13493398663514283,
+        "verdict": "no difference"
+      },
+      "ising_accurate_correlated_against_correlated_pymatching": {
+        "only_reference_wrong": 538,
+        "only_tested_wrong": 588,
+        "exact_mcnemar_p_value": 0.14418807451692534,
+        "paired_outcomes": [
+          259573,
+          538,
+          588,
+          1445
+        ],
+        "paired_outcomes_by_file": [
+          [
+            259573,
+            538,
+            588,
+            1445
+          ]
+        ],
+        "first_arm": "ising_accurate_correlated",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 1983,
+        "low_powered": false,
+        "holm_adjusted_p_value": 0.7209403725846266,
+        "verdict": "no difference"
+      },
+      "ising_fast_correlated_against_ising_fast": {
+        "only_reference_wrong": 15,
+        "only_tested_wrong": 9,
+        "exact_mcnemar_p_value": 0.30745625495910645,
+        "paired_outcomes": [
+          260080,
+          15,
+          9,
+          2040
+        ],
+        "paired_outcomes_by_file": [
+          [
+            260080,
+            15,
+            9,
+            2040
+          ]
+        ],
+        "first_arm": "ising_fast_correlated",
+        "second_arm": "ising_fast",
+        "second_arm_errors": 2055,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.0,
+        "verdict": "no difference"
+      },
+      "ising_accurate_correlated_against_ising_accurate": {
+        "only_reference_wrong": 0,
+        "only_tested_wrong": 4,
+        "exact_mcnemar_p_value": 0.125,
+        "paired_outcomes": [
+          260111,
+          0,
+          4,
+          2029
+        ],
+        "paired_outcomes_by_file": [
+          [
+            260111,
+            0,
+            4,
+            2029
+          ]
+        ],
+        "first_arm": "ising_accurate_correlated",
+        "second_arm": "ising_accurate",
+        "second_arm_errors": 2029,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.0,
+        "verdict": "no difference"
+      },
+      "ising_fast_against_correlated_pymatching": {
+        "only_reference_wrong": 604,
+        "only_tested_wrong": 676,
+        "exact_mcnemar_p_value": 0.047156680011081975,
+        "paired_outcomes": [
+          259485,
+          604,
+          676,
+          1379
+        ],
+        "paired_outcomes_by_file": [
+          [
+            259485,
+            604,
+            676,
+            1379
+          ]
+        ],
+        "first_arm": "ising_fast",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 1983,
+        "low_powered": false,
+        "holm_adjusted_p_value": 0.09431336002216395,
+        "verdict": "no difference"
+      },
+      "ising_accurate_against_correlated_pymatching": {
+        "only_reference_wrong": 540,
+        "only_tested_wrong": 586,
+        "exact_mcnemar_p_value": 0.17988017082262905,
+        "paired_outcomes": [
+          259575,
+          540,
+          586,
+          1443
+        ],
+        "paired_outcomes_by_file": [
+          [
+            259575,
+            540,
+            586,
+            1443
+          ]
+        ],
+        "first_arm": "ising_accurate",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 1983,
+        "low_powered": false,
+        "holm_adjusted_p_value": 0.7195206832905162,
+        "verdict": "no difference"
+      },
+      "ising_fast_against_pymatching_only": {
+        "only_reference_wrong": 463,
+        "only_tested_wrong": 410,
+        "exact_mcnemar_p_value": 0.07835933489776992,
+        "paired_outcomes": [
+          259626,
+          463,
+          410,
+          1645
+        ],
+        "paired_outcomes_by_file": [
+          [
+            259626,
+            463,
+            410,
+            1645
+          ]
+        ],
+        "first_arm": "ising_fast",
+        "second_arm": "pymatching_only",
+        "second_arm_errors": 2108,
+        "low_powered": false,
+        "holm_adjusted_p_value": 0.07835933489776992,
+        "verdict": "no difference"
+      },
+      "ising_accurate_against_pymatching_only": {
+        "only_reference_wrong": 419,
+        "only_tested_wrong": 340,
+        "exact_mcnemar_p_value": 0.004605432945245087,
+        "paired_outcomes": [
+          259696,
+          419,
+          340,
+          1689
+        ],
+        "paired_outcomes_by_file": [
+          [
+            259696,
+            419,
+            340,
+            1689
+          ]
+        ],
+        "first_arm": "ising_accurate",
+        "second_arm": "pymatching_only",
+        "second_arm_errors": 2108,
+        "low_powered": false,
+        "holm_adjusted_p_value": 0.004605432945245087,
+        "verdict": "improvement"
+      }
+    },
+    {
+      "setting": "d3_p0.003_O1_factor1",
+      "sample_files": [
+        "d3_p0.003_O1_factor1"
+      ],
+      "code_distance": 3,
+      "physical_error_rate": 0.003,
+      "basis": "Z",
+      "shots": 262144,
+      "arms": {
+        "pymatching_only": {
+          "errors": 2189,
+          "shots": 262144,
+          "logical_error_rate": 0.008350372314453125,
+          "wilson_95_interval": [
+            0.008009159423508348,
+            0.008705994263953971
+          ]
+        },
+        "ising_fast": {
+          "errors": 2034,
+          "shots": 262144,
+          "logical_error_rate": 0.00775909423828125,
+          "wilson_95_interval": [
+            0.007430346213863794,
+            0.008102268650181602
+          ]
+        },
+        "ising_accurate": {
+          "errors": 1990,
+          "shots": 262144,
+          "logical_error_rate": 0.00759124755859375,
+          "wilson_95_interval": [
+            0.007266125820825018,
+            0.007930800603024606
+          ]
+        },
+        "correlated_pymatching": {
+          "errors": 2064,
+          "shots": 262144,
+          "logical_error_rate": 0.00787353515625,
+          "wilson_95_interval": [
+            0.007542337611319348,
+            0.00821915573467771
+          ]
+        },
+        "ising_fast_correlated": {
+          "errors": 2029,
+          "shots": 262144,
+          "logical_error_rate": 0.007740020751953125,
+          "wilson_95_interval": [
+            0.007411682772650545,
+            0.00808278567773624
+          ]
+        },
+        "ising_accurate_correlated": {
+          "errors": 2014,
+          "shots": 262144,
+          "logical_error_rate": 0.00768280029296875,
+          "wilson_95_interval": [
+            0.007355695558100666,
+            0.008024333651310289
+          ]
+        },
+        "no_flip": {
+          "errors": 19078,
+          "shots": 262144,
+          "logical_error_rate": 0.07277679443359375,
+          "wilson_95_interval": [
+            0.0717886295790207,
+            0.07377748016449594
+          ]
+        }
+      },
+      "cluster_correlated_predictions_differing": 0,
+      "rebuilt_circuit_predictions_differing": 0,
+      "ising_fast_correlated_against_correlated_pymatching": {
+        "only_reference_wrong": 636,
+        "only_tested_wrong": 601,
+        "exact_mcnemar_p_value": 0.33369358037461466,
+        "paired_outcomes": [
+          259479,
+          636,
+          601,
+          1428
+        ],
+        "paired_outcomes_by_file": [
+          [
+            259479,
+            636,
+            601,
+            1428
+          ]
+        ],
+        "first_arm": "ising_fast_correlated",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 2064,
+        "low_powered": false,
+        "holm_adjusted_p_value": 0.33369358037461466,
+        "verdict": "no difference"
+      },
+      "ising_accurate_correlated_against_correlated_pymatching": {
+        "only_reference_wrong": 665,
+        "only_tested_wrong": 615,
+        "exact_mcnemar_p_value": 0.17079003614644778,
+        "paired_outcomes": [
+          259465,
+          665,
+          615,
+          1399
+        ],
+        "paired_outcomes_by_file": [
+          [
+            259465,
+            665,
+            615,
+            1399
+          ]
+        ],
+        "first_arm": "ising_accurate_correlated",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 2064,
+        "low_powered": false,
+        "holm_adjusted_p_value": 0.7209403725846266,
+        "verdict": "no difference"
+      },
+      "ising_fast_correlated_against_ising_fast": {
+        "only_reference_wrong": 30,
+        "only_tested_wrong": 25,
+        "exact_mcnemar_p_value": 0.5900533317766354,
+        "paired_outcomes": [
+          260085,
+          30,
+          25,
+          2004
+        ],
+        "paired_outcomes_by_file": [
+          [
+            260085,
+            30,
+            25,
+            2004
+          ]
+        ],
+        "first_arm": "ising_fast_correlated",
+        "second_arm": "ising_fast",
+        "second_arm_errors": 2034,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.0,
+        "verdict": "no difference"
+      },
+      "ising_accurate_correlated_against_ising_accurate": {
+        "only_reference_wrong": 34,
+        "only_tested_wrong": 58,
+        "exact_mcnemar_p_value": 0.01602027478889998,
+        "paired_outcomes": [
+          260096,
+          34,
+          58,
+          1956
+        ],
+        "paired_outcomes_by_file": [
+          [
+            260096,
+            34,
+            58,
+            1956
+          ]
+        ],
+        "first_arm": "ising_accurate_correlated",
+        "second_arm": "ising_accurate",
+        "second_arm_errors": 1990,
+        "low_powered": false,
+        "holm_adjusted_p_value": 0.19224329746679977,
+        "verdict": "no difference"
+      },
+      "ising_fast_against_correlated_pymatching": {
+        "only_reference_wrong": 623,
+        "only_tested_wrong": 593,
+        "exact_mcnemar_p_value": 0.4056266352117513,
+        "paired_outcomes": [
+          259487,
+          623,
+          593,
+          1441
+        ],
+        "paired_outcomes_by_file": [
+          [
+            259487,
+            623,
+            593,
+            1441
+          ]
+        ],
+        "first_arm": "ising_fast",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 2064,
+        "low_powered": false,
+        "holm_adjusted_p_value": 0.4056266352117513,
+        "verdict": "no difference"
+      },
+      "ising_accurate_against_correlated_pymatching": {
+        "only_reference_wrong": 656,
+        "only_tested_wrong": 582,
+        "exact_mcnemar_p_value": 0.03796832536824309,
+        "paired_outcomes": [
+          259498,
+          656,
+          582,
+          1408
+        ],
+        "paired_outcomes_by_file": [
+          [
+            259498,
+            656,
+            582,
+            1408
+          ]
+        ],
+        "first_arm": "ising_accurate",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 2064,
+        "low_powered": false,
+        "holm_adjusted_p_value": 0.18984162684121547,
+        "verdict": "no difference"
+      },
+      "ising_fast_against_pymatching_only": {
+        "only_reference_wrong": 480,
+        "only_tested_wrong": 325,
+        "exact_mcnemar_p_value": 5.209902802433362e-08,
+        "paired_outcomes": [
+          259630,
+          480,
+          325,
+          1709
+        ],
+        "paired_outcomes_by_file": [
+          [
+            259630,
+            480,
+            325,
+            1709
+          ]
+        ],
+        "first_arm": "ising_fast",
+        "second_arm": "pymatching_only",
+        "second_arm_errors": 2189,
+        "low_powered": false,
+        "holm_adjusted_p_value": 2.604951401216681e-07,
+        "verdict": "improvement"
+      },
+      "ising_accurate_against_pymatching_only": {
+        "only_reference_wrong": 521,
+        "only_tested_wrong": 322,
+        "exact_mcnemar_p_value": 7.34450546392725e-12,
+        "paired_outcomes": [
+          259633,
+          521,
+          322,
+          1668
+        ],
+        "paired_outcomes_by_file": [
+          [
+            259633,
+            521,
+            322,
+            1668
+          ]
+        ],
+        "first_arm": "ising_accurate",
+        "second_arm": "pymatching_only",
+        "second_arm_errors": 2189,
+        "low_powered": false,
+        "holm_adjusted_p_value": 2.203351639178175e-11,
+        "verdict": "improvement"
+      }
+    },
+    {
+      "setting": "d3_p0.006_O1_factor1",
+      "sample_files": [
+        "d3_p0.006_O1_factor1"
+      ],
+      "code_distance": 3,
+      "physical_error_rate": 0.006,
+      "basis": "X",
+      "shots": 262144,
+      "arms": {
+        "pymatching_only": {
+          "errors": 7587,
+          "shots": 262144,
+          "logical_error_rate": 0.028942108154296875,
+          "wilson_95_interval": [
+            0.02830722867109722,
+            0.029590793202200923
+          ]
+        },
+        "ising_fast": {
+          "errors": 7434,
+          "shots": 262144,
+          "logical_error_rate": 0.02835845947265625,
+          "wilson_95_interval": [
+            0.027729900900332616,
+            0.02900084071501205
+          ]
+        },
+        "ising_accurate": {
+          "errors": 7340,
+          "shots": 262144,
+          "logical_error_rate": 0.0279998779296875,
+          "wilson_95_interval": [
+            0.02737523799983792,
+            0.028638351038724866
+          ]
+        },
+        "correlated_pymatching": {
+          "errors": 7128,
+          "shots": 262144,
+          "logical_error_rate": 0.027191162109375,
+          "wilson_95_interval": [
+            0.026575461361050202,
+            0.027820719738387508
+          ]
+        },
+        "ising_fast_correlated": {
+          "errors": 7414,
+          "shots": 262144,
+          "logical_error_rate": 0.02828216552734375,
+          "wilson_95_interval": [
+            0.027654438439149633,
+            0.02892371752156059
+          ]
+        },
+        "ising_accurate_correlated": {
+          "errors": 7344,
+          "shots": 262144,
+          "logical_error_rate": 0.02801513671875,
+          "wilson_95_interval": [
+            0.027390329483547325,
+            0.02865377668594235
+          ]
+        },
+        "no_flip": {
+          "errors": 35186,
+          "shots": 262144,
+          "logical_error_rate": 0.13422393798828125,
+          "wilson_95_interval": [
+            0.13292434043650775,
+            0.13553425554958826
+          ]
+        }
+      },
+      "cluster_correlated_predictions_differing": 0,
+      "rebuilt_circuit_predictions_differing": 0,
+      "ising_fast_correlated_against_correlated_pymatching": {
+        "only_reference_wrong": 2095,
+        "only_tested_wrong": 2381,
+        "exact_mcnemar_p_value": 2.0327212046216652e-05,
+        "paired_outcomes": [
+          252635,
+          2095,
+          2381,
+          5033
+        ],
+        "paired_outcomes_by_file": [
+          [
+            252635,
+            2095,
+            2381,
+            5033
+          ]
+        ],
+        "first_arm": "ising_fast_correlated",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 7128,
+        "low_powered": false,
+        "holm_adjusted_p_value": 8.130884818486661e-05,
+        "verdict": "deterioration"
+      },
+      "ising_accurate_correlated_against_correlated_pymatching": {
+        "only_reference_wrong": 1909,
+        "only_tested_wrong": 2125,
+        "exact_mcnemar_p_value": 0.0007096477775723972,
+        "paired_outcomes": [
+          252891,
+          1909,
+          2125,
+          5219
+        ],
+        "paired_outcomes_by_file": [
+          [
+            252891,
+            1909,
+            2125,
+            5219
+          ]
+        ],
+        "first_arm": "ising_accurate_correlated",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 7128,
+        "low_powered": false,
+        "holm_adjusted_p_value": 0.0056771822205791776,
+        "verdict": "deterioration"
+      },
+      "ising_fast_correlated_against_ising_fast": {
+        "only_reference_wrong": 35,
+        "only_tested_wrong": 15,
+        "exact_mcnemar_p_value": 0.006600447966810918,
+        "paired_outcomes": [
+          254695,
+          35,
+          15,
+          7399
+        ],
+        "paired_outcomes_by_file": [
+          [
+            254695,
+            35,
+            15,
+            7399
+          ]
+        ],
+        "first_arm": "ising_fast_correlated",
+        "second_arm": "ising_fast",
+        "second_arm_errors": 7434,
+        "low_powered": false,
+        "holm_adjusted_p_value": 0.07920537560173102,
+        "verdict": "no difference"
+      },
+      "ising_accurate_correlated_against_ising_accurate": {
+        "only_reference_wrong": 11,
+        "only_tested_wrong": 15,
+        "exact_mcnemar_p_value": 0.557197093963623,
+        "paired_outcomes": [
+          254789,
+          11,
+          15,
+          7329
+        ],
+        "paired_outcomes_by_file": [
+          [
+            254789,
+            11,
+            15,
+            7329
+          ]
+        ],
+        "first_arm": "ising_accurate_correlated",
+        "second_arm": "ising_accurate",
+        "second_arm_errors": 7340,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.0,
+        "verdict": "no difference"
+      },
+      "ising_fast_against_correlated_pymatching": {
+        "only_reference_wrong": 2096,
+        "only_tested_wrong": 2402,
+        "exact_mcnemar_p_value": 5.381360053974285e-06,
+        "paired_outcomes": [
+          252614,
+          2096,
+          2402,
+          5032
+        ],
+        "paired_outcomes_by_file": [
+          [
+            252614,
+            2096,
+            2402,
+            5032
+          ]
+        ],
+        "first_arm": "ising_fast",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 7128,
+        "low_powered": false,
+        "holm_adjusted_p_value": 2.6906800269871424e-05,
+        "verdict": "deterioration"
+      },
+      "ising_accurate_against_correlated_pymatching": {
+        "only_reference_wrong": 1912,
+        "only_tested_wrong": 2124,
+        "exact_mcnemar_p_value": 0.0008938136849165112,
+        "paired_outcomes": [
+          252892,
+          1912,
+          2124,
+          5216
+        ],
+        "paired_outcomes_by_file": [
+          [
+            252892,
+            1912,
+            2124,
+            5216
+          ]
+        ],
+        "first_arm": "ising_accurate",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 7128,
+        "low_powered": false,
+        "holm_adjusted_p_value": 0.00715050947933209,
+        "verdict": "deterioration"
+      },
+      "ising_fast_against_pymatching_only": {
+        "only_reference_wrong": 1618,
+        "only_tested_wrong": 1465,
+        "exact_mcnemar_p_value": 0.006181446402840959,
+        "paired_outcomes": [
+          253092,
+          1618,
+          1465,
+          5969
+        ],
+        "paired_outcomes_by_file": [
+          [
+            253092,
+            1618,
+            1465,
+            5969
+          ]
+        ],
+        "first_arm": "ising_fast",
+        "second_arm": "pymatching_only",
+        "second_arm_errors": 7587,
+        "low_powered": false,
+        "holm_adjusted_p_value": 0.012362892805681917,
+        "verdict": "improvement"
+      },
+      "ising_accurate_against_pymatching_only": {
+        "only_reference_wrong": 1434,
+        "only_tested_wrong": 1187,
+        "exact_mcnemar_p_value": 1.5208512993601427e-06,
+        "paired_outcomes": [
+          253370,
+          1434,
+          1187,
+          6153
+        ],
+        "paired_outcomes_by_file": [
+          [
+            253370,
+            1434,
+            1187,
+            6153
+          ]
+        ],
+        "first_arm": "ising_accurate",
+        "second_arm": "pymatching_only",
+        "second_arm_errors": 7587,
+        "low_powered": false,
+        "holm_adjusted_p_value": 3.0417025987202854e-06,
+        "verdict": "improvement"
+      }
+    },
+    {
+      "setting": "d3_p0.006_O1_factor1",
+      "sample_files": [
+        "d3_p0.006_O1_factor1"
+      ],
+      "code_distance": 3,
+      "physical_error_rate": 0.006,
+      "basis": "Z",
+      "shots": 262144,
+      "arms": {
+        "pymatching_only": {
+          "errors": 7674,
+          "shots": 262144,
+          "logical_error_rate": 0.02927398681640625,
+          "wilson_95_interval": [
+            0.02863554407537358,
+            0.029926225395584385
+          ]
+        },
+        "ising_fast": {
+          "errors": 7247,
+          "shots": 262144,
+          "logical_error_rate": 0.027645111083984375,
+          "wilson_95_interval": [
+            0.027024375074146782,
+            0.028279690670365856
+          ]
+        },
+        "ising_accurate": {
+          "errors": 7163,
+          "shots": 262144,
+          "logical_error_rate": 0.027324676513671875,
+          "wilson_95_interval": [
+            0.026707490097941117,
+            0.027955715897106864
+          ]
+        },
+        "correlated_pymatching": {
+          "errors": 6796,
+          "shots": 262144,
+          "logical_error_rate": 0.0259246826171875,
+          "wilson_95_interval": [
+            0.02532327576803997,
+            0.026539983464466003
+          ]
+        },
+        "ising_fast_correlated": {
+          "errors": 7268,
+          "shots": 262144,
+          "logical_error_rate": 0.0277252197265625,
+          "wilson_95_interval": [
+            0.027103599816100783,
+            0.028360680865778018
+          ]
+        },
+        "ising_accurate_correlated": {
+          "errors": 7188,
+          "shots": 262144,
+          "logical_error_rate": 0.0274200439453125,
+          "wilson_95_interval": [
+            0.026801798750272412,
+            0.02805213931306862
+          ]
+        },
+        "no_flip": {
+          "errors": 35339,
+          "shots": 262144,
+          "logical_error_rate": 0.13480758666992188,
+          "wilson_95_interval": [
+            0.13350558741909901,
+            0.13612028882495047
+          ]
+        }
+      },
+      "cluster_correlated_predictions_differing": 0,
+      "rebuilt_circuit_predictions_differing": 0,
+      "ising_fast_correlated_against_correlated_pymatching": {
+        "only_reference_wrong": 1657,
+        "only_tested_wrong": 2129,
+        "exact_mcnemar_p_value": 1.7952727832654177e-14,
+        "paired_outcomes": [
+          253219,
+          1657,
+          2129,
+          5139
+        ],
+        "paired_outcomes_by_file": [
+          [
+            253219,
+            1657,
+            2129,
+            5139
+          ]
+        ],
+        "first_arm": "ising_fast_correlated",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 6796,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.0771636699592506e-13,
+        "verdict": "deterioration"
+      },
+      "ising_accurate_correlated_against_correlated_pymatching": {
+        "only_reference_wrong": 1752,
+        "only_tested_wrong": 2144,
+        "exact_mcnemar_p_value": 3.625198280051578e-10,
+        "paired_outcomes": [
+          253204,
+          1752,
+          2144,
+          5044
+        ],
+        "paired_outcomes_by_file": [
+          [
+            253204,
+            1752,
+            2144,
+            5044
+          ]
+        ],
+        "first_arm": "ising_accurate_correlated",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 6796,
+        "low_powered": false,
+        "holm_adjusted_p_value": 3.625198280051578e-09,
+        "verdict": "deterioration"
+      },
+      "ising_fast_correlated_against_ising_fast": {
+        "only_reference_wrong": 85,
+        "only_tested_wrong": 106,
+        "exact_mcnemar_p_value": 0.14766209721852663,
+        "paired_outcomes": [
+          254791,
+          85,
+          106,
+          7162
+        ],
+        "paired_outcomes_by_file": [
+          [
+            254791,
+            85,
+            106,
+            7162
+          ]
+        ],
+        "first_arm": "ising_fast_correlated",
+        "second_arm": "ising_fast",
+        "second_arm_errors": 7247,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.0,
+        "verdict": "no difference"
+      },
+      "ising_accurate_correlated_against_ising_accurate": {
+        "only_reference_wrong": 109,
+        "only_tested_wrong": 134,
+        "exact_mcnemar_p_value": 0.12348131946059558,
+        "paired_outcomes": [
+          254847,
+          109,
+          134,
+          7054
+        ],
+        "paired_outcomes_by_file": [
+          [
+            254847,
+            109,
+            134,
+            7054
+          ]
+        ],
+        "first_arm": "ising_accurate_correlated",
+        "second_arm": "ising_accurate",
+        "second_arm_errors": 7163,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.0,
+        "verdict": "no difference"
+      },
+      "ising_fast_against_correlated_pymatching": {
+        "only_reference_wrong": 1640,
+        "only_tested_wrong": 2091,
+        "exact_mcnemar_p_value": 1.6315400221669988e-13,
+        "paired_outcomes": [
+          253257,
+          1640,
+          2091,
+          5156
+        ],
+        "paired_outcomes_by_file": [
+          [
+            253257,
+            1640,
+            2091,
+            5156
+          ]
+        ],
+        "first_arm": "ising_fast",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 6796,
+        "low_powered": false,
+        "holm_adjusted_p_value": 9.789240133001992e-13,
+        "verdict": "deterioration"
+      },
+      "ising_accurate_against_correlated_pymatching": {
+        "only_reference_wrong": 1715,
+        "only_tested_wrong": 2082,
+        "exact_mcnemar_p_value": 2.7792432869381707e-09,
+        "paired_outcomes": [
+          253266,
+          1715,
+          2082,
+          5081
+        ],
+        "paired_outcomes_by_file": [
+          [
+            253266,
+            1715,
+            2082,
+            5081
+          ]
+        ],
+        "first_arm": "ising_accurate",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 6796,
+        "low_powered": false,
+        "holm_adjusted_p_value": 2.7792432869381707e-08,
+        "verdict": "deterioration"
+      },
+      "ising_fast_against_pymatching_only": {
+        "only_reference_wrong": 1677,
+        "only_tested_wrong": 1250,
+        "exact_mcnemar_p_value": 3.0748192316494556e-15,
+        "paired_outcomes": [
+          253220,
+          1677,
+          1250,
+          5997
+        ],
+        "paired_outcomes_by_file": [
+          [
+            253220,
+            1677,
+            1250,
+            5997
+          ]
+        ],
+        "first_arm": "ising_fast",
+        "second_arm": "pymatching_only",
+        "second_arm_errors": 7674,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.8448915389896733e-14,
+        "verdict": "improvement"
+      },
+      "ising_accurate_against_pymatching_only": {
+        "only_reference_wrong": 1779,
+        "only_tested_wrong": 1268,
+        "exact_mcnemar_p_value": 2.0304644902363256e-20,
+        "paired_outcomes": [
+          253202,
+          1779,
+          1268,
+          5895
+        ],
+        "paired_outcomes_by_file": [
+          [
+            253202,
+            1779,
+            1268,
+            5895
+          ]
+        ],
+        "first_arm": "ising_accurate",
+        "second_arm": "pymatching_only",
+        "second_arm_errors": 7674,
+        "low_powered": false,
+        "holm_adjusted_p_value": 8.121857960945303e-20,
+        "verdict": "improvement"
+      }
+    },
+    {
+      "setting": "d5_p0.003_O1_factor1",
+      "sample_files": [
+        "d5_p0.003_O1_factor1"
+      ],
+      "code_distance": 5,
+      "physical_error_rate": 0.003,
+      "basis": "X",
+      "shots": 262144,
+      "arms": {
+        "pymatching_only": {
+          "errors": 1367,
+          "shots": 262144,
+          "logical_error_rate": 0.005214691162109375,
+          "wilson_95_interval": [
+            0.004946135429558686,
+            0.0054977478524280785
+          ]
+        },
+        "ising_fast": {
+          "errors": 1060,
+          "shots": 262144,
+          "logical_error_rate": 0.0040435791015625,
+          "wilson_95_interval": [
+            0.0038078097667863468,
+            0.004293883716561737
+          ]
+        },
+        "ising_accurate": {
+          "errors": 887,
+          "shots": 262144,
+          "logical_error_rate": 0.003383636474609375,
+          "wilson_95_interval": [
+            0.0031684991304499486,
+            0.0036133284403102135
+          ]
+        },
+        "correlated_pymatching": {
+          "errors": 951,
+          "shots": 262144,
+          "logical_error_rate": 0.003627777099609375,
+          "wilson_95_interval": [
+            0.003404788530982577,
+            0.0038653131346077984
+          ]
+        },
+        "ising_fast_correlated": {
+          "errors": 1067,
+          "shots": 262144,
+          "logical_error_rate": 0.004070281982421875,
+          "wilson_95_interval": [
+            0.0038337150890762122,
+            0.004321383373393926
+          ]
+        },
+        "ising_accurate_correlated": {
+          "errors": 893,
+          "shots": 262144,
+          "logical_error_rate": 0.003406524658203125,
+          "wilson_95_interval": [
+            0.003190639371936959,
+            0.003636963895213536
+          ]
+        },
+        "no_flip": {
+          "errors": 50058,
+          "shots": 262144,
+          "logical_error_rate": 0.19095611572265625,
+          "wilson_95_interval": [
+            0.1894560143027292,
+            0.19246527446953768
+          ]
+        }
+      },
+      "cluster_correlated_predictions_differing": 0,
+      "rebuilt_circuit_predictions_differing": 0,
+      "ising_fast_correlated_against_correlated_pymatching": {
+        "only_reference_wrong": 356,
+        "only_tested_wrong": 472,
+        "exact_mcnemar_p_value": 6.265260539270309e-05,
+        "paired_outcomes": [
+          260721,
+          356,
+          472,
+          595
+        ],
+        "paired_outcomes_by_file": [
+          [
+            260721,
+            356,
+            472,
+            595
+          ]
+        ],
+        "first_arm": "ising_fast_correlated",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 951,
+        "low_powered": false,
+        "holm_adjusted_p_value": 0.00018795781617810925,
+        "verdict": "deterioration"
+      },
+      "ising_accurate_correlated_against_correlated_pymatching": {
+        "only_reference_wrong": 373,
+        "only_tested_wrong": 315,
+        "exact_mcnemar_p_value": 0.029698638776435787,
+        "paired_outcomes": [
+          260878,
+          373,
+          315,
+          578
+        ],
+        "paired_outcomes_by_file": [
+          [
+            260878,
+            373,
+            315,
+            578
+          ]
+        ],
+        "first_arm": "ising_accurate_correlated",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 951,
+        "low_powered": false,
+        "holm_adjusted_p_value": 0.1781918326586147,
+        "verdict": "no difference"
+      },
+      "ising_fast_correlated_against_ising_fast": {
+        "only_reference_wrong": 10,
+        "only_tested_wrong": 17,
+        "exact_mcnemar_p_value": 0.24778856337070465,
+        "paired_outcomes": [
+          261067,
+          10,
+          17,
+          1050
+        ],
+        "paired_outcomes_by_file": [
+          [
+            261067,
+            10,
+            17,
+            1050
+          ]
+        ],
+        "first_arm": "ising_fast_correlated",
+        "second_arm": "ising_fast",
+        "second_arm_errors": 1060,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.0,
+        "verdict": "no difference"
+      },
+      "ising_accurate_correlated_against_ising_accurate": {
+        "only_reference_wrong": 6,
+        "only_tested_wrong": 12,
+        "exact_mcnemar_p_value": 0.237884521484375,
+        "paired_outcomes": [
+          261245,
+          6,
+          12,
+          881
+        ],
+        "paired_outcomes_by_file": [
+          [
+            261245,
+            6,
+            12,
+            881
+          ]
+        ],
+        "first_arm": "ising_accurate_correlated",
+        "second_arm": "ising_accurate",
+        "second_arm_errors": 887,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.0,
+        "verdict": "no difference"
+      },
+      "ising_fast_against_correlated_pymatching": {
+        "only_reference_wrong": 355,
+        "only_tested_wrong": 464,
+        "exact_mcnemar_p_value": 0.00015749596700003233,
+        "paired_outcomes": [
+          260729,
+          355,
+          464,
+          596
+        ],
+        "paired_outcomes_by_file": [
+          [
+            260729,
+            355,
+            464,
+            596
+          ]
+        ],
+        "first_arm": "ising_fast",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 951,
+        "low_powered": false,
+        "holm_adjusted_p_value": 0.00047248790100009696,
+        "verdict": "deterioration"
+      },
+      "ising_accurate_against_correlated_pymatching": {
+        "only_reference_wrong": 373,
+        "only_tested_wrong": 309,
+        "exact_mcnemar_p_value": 0.015786283887155764,
+        "paired_outcomes": [
+          260884,
+          373,
+          309,
+          578
+        ],
+        "paired_outcomes_by_file": [
+          [
+            260884,
+            373,
+            309,
+            578
+          ]
+        ],
+        "first_arm": "ising_accurate",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 951,
+        "low_powered": false,
+        "holm_adjusted_p_value": 0.09471770332293458,
+        "verdict": "no difference"
+      },
+      "ising_fast_against_pymatching_only": {
+        "only_reference_wrong": 661,
+        "only_tested_wrong": 354,
+        "exact_mcnemar_p_value": 3.69493210942995e-22,
+        "paired_outcomes": [
+          260423,
+          661,
+          354,
+          706
+        ],
+        "paired_outcomes_by_file": [
+          [
+            260423,
+            661,
+            354,
+            706
+          ]
+        ],
+        "first_arm": "ising_fast",
+        "second_arm": "pymatching_only",
+        "second_arm_errors": 1367,
+        "low_powered": false,
+        "holm_adjusted_p_value": 2.586452476600965e-21,
+        "verdict": "improvement"
+      },
+      "ising_accurate_against_pymatching_only": {
+        "only_reference_wrong": 732,
+        "only_tested_wrong": 252,
+        "exact_mcnemar_p_value": 7.349702680455094e-55,
+        "paired_outcomes": [
+          260525,
+          732,
+          252,
+          635
+        ],
+        "paired_outcomes_by_file": [
+          [
+            260525,
+            732,
+            252,
+            635
+          ]
+        ],
+        "first_arm": "ising_accurate",
+        "second_arm": "pymatching_only",
+        "second_arm_errors": 1367,
+        "low_powered": false,
+        "holm_adjusted_p_value": 5.144791876318566e-54,
+        "verdict": "improvement"
+      }
+    },
+    {
+      "setting": "d5_p0.003_O1_factor1",
+      "sample_files": [
+        "d5_p0.003_O1_factor1"
+      ],
+      "code_distance": 5,
+      "physical_error_rate": 0.003,
+      "basis": "Z",
+      "shots": 262144,
+      "arms": {
+        "pymatching_only": {
+          "errors": 1358,
+          "shots": 262144,
+          "logical_error_rate": 0.00518035888671875,
+          "wilson_95_interval": [
+            0.004912707694439315,
+            0.005462512042961952
+          ]
+        },
+        "ising_fast": {
+          "errors": 1018,
+          "shots": 262144,
+          "logical_error_rate": 0.00388336181640625,
+          "wilson_95_interval": [
+            0.0036524347724183523,
+            0.004128828836197403
+          ]
+        },
+        "ising_accurate": {
+          "errors": 869,
+          "shots": 262144,
+          "logical_error_rate": 0.003314971923828125,
+          "wilson_95_interval": [
+            0.003102093846988749,
+            0.0035424066346004157
+          ]
+        },
+        "correlated_pymatching": {
+          "errors": 886,
+          "shots": 262144,
+          "logical_error_rate": 0.00337982177734375,
+          "wilson_95_interval": [
+            0.0031648093380107598,
+            0.0036093889500176802
+          ]
+        },
+        "ising_fast_correlated": {
+          "errors": 1023,
+          "shots": 262144,
+          "logical_error_rate": 0.003902435302734375,
+          "wilson_95_interval": [
+            0.003670926568567865,
+            0.004148483453706502
+          ]
+        },
+        "ising_accurate_correlated": {
+          "errors": 871,
+          "shots": 262144,
+          "logical_error_rate": 0.003322601318359375,
+          "wilson_95_interval": [
+            0.0031094710537332053,
+            0.0035502879933194034
+          ]
+        },
+        "no_flip": {
+          "errors": 49897,
+          "shots": 262144,
+          "logical_error_rate": 0.19034194946289062,
+          "wilson_95_interval": [
+            0.18884370852062948,
+            0.19184926573183014
+          ]
+        }
+      },
+      "cluster_correlated_predictions_differing": 0,
+      "rebuilt_circuit_predictions_differing": 0,
+      "ising_fast_correlated_against_correlated_pymatching": {
+        "only_reference_wrong": 356,
+        "only_tested_wrong": 493,
+        "exact_mcnemar_p_value": 2.9093197035036448e-06,
+        "paired_outcomes": [
+          260765,
+          356,
+          493,
+          530
+        ],
+        "paired_outcomes_by_file": [
+          [
+            260765,
+            356,
+            493,
+            530
+          ]
+        ],
+        "first_arm": "ising_fast_correlated",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 886,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.4546598517518223e-05,
+        "verdict": "deterioration"
+      },
+      "ising_accurate_correlated_against_correlated_pymatching": {
+        "only_reference_wrong": 359,
+        "only_tested_wrong": 344,
+        "exact_mcnemar_p_value": 0.5975168753205395,
+        "paired_outcomes": [
+          260914,
+          359,
+          344,
+          527
+        ],
+        "paired_outcomes_by_file": [
+          [
+            260914,
+            359,
+            344,
+            527
+          ]
+        ],
+        "first_arm": "ising_accurate_correlated",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 886,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.0,
+        "verdict": "no difference"
+      },
+      "ising_fast_correlated_against_ising_fast": {
+        "only_reference_wrong": 18,
+        "only_tested_wrong": 23,
+        "exact_mcnemar_p_value": 0.5327092552361137,
+        "paired_outcomes": [
+          261103,
+          18,
+          23,
+          1000
+        ],
+        "paired_outcomes_by_file": [
+          [
+            261103,
+            18,
+            23,
+            1000
+          ]
+        ],
+        "first_arm": "ising_fast_correlated",
+        "second_arm": "ising_fast",
+        "second_arm_errors": 1018,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.0,
+        "verdict": "no difference"
+      },
+      "ising_accurate_correlated_against_ising_accurate": {
+        "only_reference_wrong": 6,
+        "only_tested_wrong": 8,
+        "exact_mcnemar_p_value": 0.79052734375,
+        "paired_outcomes": [
+          261267,
+          6,
+          8,
+          863
+        ],
+        "paired_outcomes_by_file": [
+          [
+            261267,
+            6,
+            8,
+            863
+          ]
+        ],
+        "first_arm": "ising_accurate_correlated",
+        "second_arm": "ising_accurate",
+        "second_arm_errors": 869,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.0,
+        "verdict": "no difference"
+      },
+      "ising_fast_against_correlated_pymatching": {
+        "only_reference_wrong": 358,
+        "only_tested_wrong": 490,
+        "exact_mcnemar_p_value": 6.570824447650188e-06,
+        "paired_outcomes": [
+          260768,
+          358,
+          490,
+          528
+        ],
+        "paired_outcomes_by_file": [
+          [
+            260768,
+            358,
+            490,
+            528
+          ]
+        ],
+        "first_arm": "ising_fast",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 886,
+        "low_powered": false,
+        "holm_adjusted_p_value": 2.6906800269871424e-05,
+        "verdict": "deterioration"
+      },
+      "ising_accurate_against_correlated_pymatching": {
+        "only_reference_wrong": 360,
+        "only_tested_wrong": 343,
+        "exact_mcnemar_p_value": 0.5462387671285303,
+        "paired_outcomes": [
+          260915,
+          360,
+          343,
+          526
+        ],
+        "paired_outcomes_by_file": [
+          [
+            260915,
+            360,
+            343,
+            526
+          ]
+        ],
+        "first_arm": "ising_accurate",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 886,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.0,
+        "verdict": "no difference"
+      },
+      "ising_fast_against_pymatching_only": {
+        "only_reference_wrong": 678,
+        "only_tested_wrong": 338,
+        "exact_mcnemar_p_value": 6.798478149950431e-27,
+        "paired_outcomes": [
+          260448,
+          678,
+          338,
+          680
+        ],
+        "paired_outcomes_by_file": [
+          [
+            260448,
+            678,
+            338,
+            680
+          ]
+        ],
+        "first_arm": "ising_fast",
+        "second_arm": "pymatching_only",
+        "second_arm_errors": 1358,
+        "low_powered": false,
+        "holm_adjusted_p_value": 5.438782519960345e-26,
+        "verdict": "improvement"
+      },
+      "ising_accurate_against_pymatching_only": {
+        "only_reference_wrong": 743,
+        "only_tested_wrong": 254,
+        "exact_mcnemar_p_value": 3.4970647256566313e-56,
+        "paired_outcomes": [
+          260532,
+          743,
+          254,
+          615
+        ],
+        "paired_outcomes_by_file": [
+          [
+            260532,
+            743,
+            254,
+            615
+          ]
+        ],
+        "first_arm": "ising_accurate",
+        "second_arm": "pymatching_only",
+        "second_arm_errors": 1358,
+        "low_powered": false,
+        "holm_adjusted_p_value": 2.797651780525305e-55,
+        "verdict": "improvement"
+      }
+    },
+    {
+      "setting": "d5_p0.006_O1_factor1",
+      "sample_files": [
+        "d5_p0.006_O1_factor1"
+      ],
+      "code_distance": 5,
+      "physical_error_rate": 0.006,
+      "basis": "X",
+      "shots": 262144,
+      "arms": {
+        "pymatching_only": {
+          "errors": 9125,
+          "shots": 262144,
+          "logical_error_rate": 0.034809112548828125,
+          "wilson_95_interval": [
+            0.034114234126661716,
+            0.035517624588025
+          ]
+        },
+        "ising_fast": {
+          "errors": 7516,
+          "shots": 262144,
+          "logical_error_rate": 0.0286712646484375,
+          "wilson_95_interval": [
+            0.02803930967074082,
+            0.02931703312860506
+          ]
+        },
+        "ising_accurate": {
+          "errors": 6588,
+          "shots": 262144,
+          "logical_error_rate": 0.0251312255859375,
+          "wilson_95_interval": [
+            0.02453896718121722,
+            0.025737401243090558
+          ]
+        },
+        "correlated_pymatching": {
+          "errors": 6662,
+          "shots": 262144,
+          "logical_error_rate": 0.02541351318359375,
+          "wilson_95_interval": [
+            0.02481798240978867,
+            0.026022952936666545
+          ]
+        },
+        "ising_fast_correlated": {
+          "errors": 7532,
+          "shots": 262144,
+          "logical_error_rate": 0.0287322998046875,
+          "wilson_95_interval": [
+            0.028099684472642213,
+            0.029378726850411218
+          ]
+        },
+        "ising_accurate_correlated": {
+          "errors": 6603,
+          "shots": 262144,
+          "logical_error_rate": 0.025188446044921875,
+          "wilson_95_interval": [
+            0.024595522726014382,
+            0.025795284939269233
+          ]
+        },
+        "no_flip": {
+          "errors": 80906,
+          "shots": 262144,
+          "logical_error_rate": 0.30863189697265625,
+          "wilson_95_interval": [
+            0.30686642314231743,
+            0.3104029793381124
+          ]
+        }
+      },
+      "cluster_correlated_predictions_differing": 0,
+      "rebuilt_circuit_predictions_differing": 0,
+      "ising_fast_correlated_against_correlated_pymatching": {
+        "only_reference_wrong": 2315,
+        "only_tested_wrong": 3185,
+        "exact_mcnemar_p_value": 7.761728996642216e-32,
+        "paired_outcomes": [
+          252297,
+          2315,
+          3185,
+          4347
+        ],
+        "paired_outcomes_by_file": [
+          [
+            252297,
+            2315,
+            3185,
+            4347
+          ]
+        ],
+        "first_arm": "ising_fast_correlated",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 6662,
+        "low_powered": false,
+        "holm_adjusted_p_value": 6.209383197313773e-31,
+        "verdict": "deterioration"
+      },
+      "ising_accurate_correlated_against_correlated_pymatching": {
+        "only_reference_wrong": 2428,
+        "only_tested_wrong": 2369,
+        "exact_mcnemar_p_value": 0.40235918273055676,
+        "paired_outcomes": [
+          253113,
+          2428,
+          2369,
+          4234
+        ],
+        "paired_outcomes_by_file": [
+          [
+            253113,
+            2428,
+            2369,
+            4234
+          ]
+        ],
+        "first_arm": "ising_accurate_correlated",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 6662,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.0,
+        "verdict": "no difference"
+      },
+      "ising_fast_correlated_against_ising_fast": {
+        "only_reference_wrong": 126,
+        "only_tested_wrong": 142,
+        "exact_mcnemar_p_value": 0.35954959714676715,
+        "paired_outcomes": [
+          254486,
+          126,
+          142,
+          7390
+        ],
+        "paired_outcomes_by_file": [
+          [
+            254486,
+            126,
+            142,
+            7390
+          ]
+        ],
+        "first_arm": "ising_fast_correlated",
+        "second_arm": "ising_fast",
+        "second_arm_errors": 7516,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.0,
+        "verdict": "no difference"
+      },
+      "ising_accurate_correlated_against_ising_accurate": {
+        "only_reference_wrong": 67,
+        "only_tested_wrong": 82,
+        "exact_mcnemar_p_value": 0.25133111748209397,
+        "paired_outcomes": [
+          255474,
+          67,
+          82,
+          6521
+        ],
+        "paired_outcomes_by_file": [
+          [
+            255474,
+            67,
+            82,
+            6521
+          ]
+        ],
+        "first_arm": "ising_accurate_correlated",
+        "second_arm": "ising_accurate",
+        "second_arm_errors": 6588,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.0,
+        "verdict": "no difference"
+      },
+      "ising_fast_against_correlated_pymatching": {
+        "only_reference_wrong": 2303,
+        "only_tested_wrong": 3157,
+        "exact_mcnemar_p_value": 6.027195281370327e-31,
+        "paired_outcomes": [
+          252325,
+          2303,
+          3157,
+          4359
+        ],
+        "paired_outcomes_by_file": [
+          [
+            252325,
+            2303,
+            3157,
+            4359
+          ]
+        ],
+        "first_arm": "ising_fast",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 6662,
+        "low_powered": false,
+        "holm_adjusted_p_value": 4.8217562250962614e-30,
+        "verdict": "deterioration"
+      },
+      "ising_accurate_against_correlated_pymatching": {
+        "only_reference_wrong": 2425,
+        "only_tested_wrong": 2351,
+        "exact_mcnemar_p_value": 0.29082640297054635,
+        "paired_outcomes": [
+          253131,
+          2425,
+          2351,
+          4237
+        ],
+        "paired_outcomes_by_file": [
+          [
+            253131,
+            2425,
+            2351,
+            4237
+          ]
+        ],
+        "first_arm": "ising_accurate",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 6662,
+        "low_powered": false,
+        "holm_adjusted_p_value": 0.8724792089116391,
+        "verdict": "no difference"
+      },
+      "ising_fast_against_pymatching_only": {
+        "only_reference_wrong": 4015,
+        "only_tested_wrong": 2406,
+        "exact_mcnemar_p_value": 1.651773840065127e-90,
+        "paired_outcomes": [
+          250613,
+          4015,
+          2406,
+          5110
+        ],
+        "paired_outcomes_by_file": [
+          [
+            250613,
+            4015,
+            2406,
+            5110
+          ]
+        ],
+        "first_arm": "ising_fast",
+        "second_arm": "pymatching_only",
+        "second_arm_errors": 9125,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.8169512240716397e-89,
+        "verdict": "improvement"
+      },
+      "ising_accurate_against_pymatching_only": {
+        "only_reference_wrong": 4393,
+        "only_tested_wrong": 1856,
+        "exact_mcnemar_p_value": 2.1636584041082486e-232,
+        "paired_outcomes": [
+          251163,
+          4393,
+          1856,
+          4732
+        ],
+        "paired_outcomes_by_file": [
+          [
+            251163,
+            4393,
+            1856,
+            4732
+          ]
+        ],
+        "first_arm": "ising_accurate",
+        "second_arm": "pymatching_only",
+        "second_arm_errors": 9125,
+        "low_powered": false,
+        "holm_adjusted_p_value": 2.1636584041082486e-231,
+        "verdict": "improvement"
+      }
+    },
+    {
+      "setting": "d5_p0.006_O1_factor1",
+      "sample_files": [
+        "d5_p0.006_O1_factor1"
+      ],
+      "code_distance": 5,
+      "physical_error_rate": 0.006,
+      "basis": "Z",
+      "shots": 262144,
+      "arms": {
+        "pymatching_only": {
+          "errors": 9097,
+          "shots": 262144,
+          "logical_error_rate": 0.034702301025390625,
+          "wilson_95_interval": [
+            0.03400846269034854,
+            0.03540977610784996
+          ]
+        },
+        "ising_fast": {
+          "errors": 7465,
+          "shots": 262144,
+          "logical_error_rate": 0.028476715087890625,
+          "wilson_95_interval": [
+            0.027846870119862626,
+            0.029120379260165422
+          ]
+        },
+        "ising_accurate": {
+          "errors": 6676,
+          "shots": 262144,
+          "logical_error_rate": 0.0254669189453125,
+          "wilson_95_interval": [
+            0.024870771284738937,
+            0.026076974019960387
+          ]
+        },
+        "correlated_pymatching": {
+          "errors": 6663,
+          "shots": 262144,
+          "logical_error_rate": 0.025417327880859375,
+          "wilson_95_interval": [
+            0.02482175302052096,
+            0.02602681160866598
+          ]
+        },
+        "ising_fast_correlated": {
+          "errors": 7477,
+          "shots": 262144,
+          "logical_error_rate": 0.028522491455078125,
+          "wilson_95_interval": [
+            0.027892149309041252,
+            0.029166651463767467
+          ]
+        },
+        "ising_accurate_correlated": {
+          "errors": 6690,
+          "shots": 262144,
+          "logical_error_rate": 0.02552032470703125,
+          "wilson_95_interval": [
+            0.024923560857663295,
+            0.026130994405280137
+          ]
+        },
+        "no_flip": {
+          "errors": 80781,
+          "shots": 262144,
+          "logical_error_rate": 0.3081550598144531,
+          "wilson_95_interval": [
+            0.3063903502687816,
+            0.309925391870183
+          ]
+        }
+      },
+      "cluster_correlated_predictions_differing": 0,
+      "rebuilt_circuit_predictions_differing": 0,
+      "ising_fast_correlated_against_correlated_pymatching": {
+        "only_reference_wrong": 2377,
+        "only_tested_wrong": 3191,
+        "exact_mcnemar_p_value": 9.806713745769195e-28,
+        "paired_outcomes": [
+          252290,
+          2377,
+          3191,
+          4286
+        ],
+        "paired_outcomes_by_file": [
+          [
+            252290,
+            2377,
+            3191,
+            4286
+          ]
+        ],
+        "first_arm": "ising_fast_correlated",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 6663,
+        "low_powered": false,
+        "holm_adjusted_p_value": 6.864699622038436e-27,
+        "verdict": "deterioration"
+      },
+      "ising_accurate_correlated_against_correlated_pymatching": {
+        "only_reference_wrong": 2455,
+        "only_tested_wrong": 2482,
+        "exact_mcnemar_p_value": 0.7113610774347572,
+        "paired_outcomes": [
+          252999,
+          2455,
+          2482,
+          4208
+        ],
+        "paired_outcomes_by_file": [
+          [
+            252999,
+            2455,
+            2482,
+            4208
+          ]
+        ],
+        "first_arm": "ising_accurate_correlated",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 6663,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.0,
+        "verdict": "no difference"
+      },
+      "ising_fast_correlated_against_ising_fast": {
+        "only_reference_wrong": 159,
+        "only_tested_wrong": 171,
+        "exact_mcnemar_p_value": 0.5448916292850747,
+        "paired_outcomes": [
+          254508,
+          159,
+          171,
+          7306
+        ],
+        "paired_outcomes_by_file": [
+          [
+            254508,
+            159,
+            171,
+            7306
+          ]
+        ],
+        "first_arm": "ising_fast_correlated",
+        "second_arm": "ising_fast",
+        "second_arm_errors": 7465,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.0,
+        "verdict": "no difference"
+      },
+      "ising_accurate_correlated_against_ising_accurate": {
+        "only_reference_wrong": 83,
+        "only_tested_wrong": 97,
+        "exact_mcnemar_p_value": 0.33257909045693873,
+        "paired_outcomes": [
+          255371,
+          83,
+          97,
+          6593
+        ],
+        "paired_outcomes_by_file": [
+          [
+            255371,
+            83,
+            97,
+            6593
+          ]
+        ],
+        "first_arm": "ising_accurate_correlated",
+        "second_arm": "ising_accurate",
+        "second_arm_errors": 6676,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.0,
+        "verdict": "no difference"
+      },
+      "ising_fast_against_correlated_pymatching": {
+        "only_reference_wrong": 2377,
+        "only_tested_wrong": 3179,
+        "exact_mcnemar_p_value": 5.052379316047961e-27,
+        "paired_outcomes": [
+          252302,
+          2377,
+          3179,
+          4286
+        ],
+        "paired_outcomes_by_file": [
+          [
+            252302,
+            2377,
+            3179,
+            4286
+          ]
+        ],
+        "first_arm": "ising_fast",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 6663,
+        "low_powered": false,
+        "holm_adjusted_p_value": 3.536665521233573e-26,
+        "verdict": "deterioration"
+      },
+      "ising_accurate_against_correlated_pymatching": {
+        "only_reference_wrong": 2453,
+        "only_tested_wrong": 2466,
+        "exact_mcnemar_p_value": 0.864149571500277,
+        "paired_outcomes": [
+          253015,
+          2453,
+          2466,
+          4210
+        ],
+        "paired_outcomes_by_file": [
+          [
+            253015,
+            2453,
+            2466,
+            4210
+          ]
+        ],
+        "first_arm": "ising_accurate",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 6663,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.0,
+        "verdict": "no difference"
+      },
+      "ising_fast_against_pymatching_only": {
+        "only_reference_wrong": 4068,
+        "only_tested_wrong": 2436,
+        "exact_mcnemar_p_value": 6.697328888643706e-92,
+        "paired_outcomes": [
+          250611,
+          4068,
+          2436,
+          5029
+        ],
+        "paired_outcomes_by_file": [
+          [
+            250611,
+            4068,
+            2436,
+            5029
+          ]
+        ],
+        "first_arm": "ising_fast",
+        "second_arm": "pymatching_only",
+        "second_arm_errors": 9097,
+        "low_powered": false,
+        "holm_adjusted_p_value": 8.036794666372447e-91,
+        "verdict": "improvement"
+      },
+      "ising_accurate_against_pymatching_only": {
+        "only_reference_wrong": 4451,
+        "only_tested_wrong": 2030,
+        "exact_mcnemar_p_value": 2.3375277186215175e-203,
+        "paired_outcomes": [
+          251017,
+          4451,
+          2030,
+          4646
+        ],
+        "paired_outcomes_by_file": [
+          [
+            251017,
+            4451,
+            2030,
+            4646
+          ]
+        ],
+        "first_arm": "ising_accurate",
+        "second_arm": "pymatching_only",
+        "second_arm_errors": 9097,
+        "low_powered": false,
+        "holm_adjusted_p_value": 2.1037749467593656e-202,
+        "verdict": "improvement"
+      }
+    },
+    {
+      "setting": "d7_p0.003_O1_factor1",
+      "sample_files": [
+        "d7_p0.003_O1_factor1"
+      ],
+      "code_distance": 7,
+      "physical_error_rate": 0.003,
+      "basis": "X",
+      "shots": 262144,
+      "arms": {
+        "pymatching_only": {
+          "errors": 726,
+          "shots": 262144,
+          "logical_error_rate": 0.00276947021484375,
+          "wilson_95_interval": [
+            0.0025754509743550346,
+            0.0029780620765978718
+          ]
+        },
+        "ising_fast": {
+          "errors": 616,
+          "shots": 262144,
+          "logical_error_rate": 0.002349853515625,
+          "wilson_95_interval": [
+            0.0021716560318109836,
+            0.002542635918652493
+          ]
+        },
+        "ising_accurate": {
+          "errors": 379,
+          "shots": 262144,
+          "logical_error_rate": 0.001445770263671875,
+          "wilson_95_interval": [
+            0.001307443716157468,
+            0.0015987082268878745
+          ]
+        },
+        "correlated_pymatching": {
+          "errors": 321,
+          "shots": 262144,
+          "logical_error_rate": 0.001224517822265625,
+          "wilson_95_interval": [
+            0.0010977548794683858,
+            0.0013658986651370758
+          ]
+        },
+        "ising_fast_correlated": {
+          "errors": 621,
+          "shots": 262144,
+          "logical_error_rate": 0.002368927001953125,
+          "wilson_95_interval": [
+            0.002189980907369606,
+            0.002562457456752481
+          ]
+        },
+        "ising_accurate_correlated": {
+          "errors": 372,
+          "shots": 262144,
+          "logical_error_rate": 0.0014190673828125,
+          "wilson_95_interval": [
+            0.0012820870232107546,
+            0.0015706599407125336
+          ]
+        },
+        "no_flip": {
+          "errors": 81364,
+          "shots": 262144,
+          "logical_error_rate": 0.3103790283203125,
+          "wilson_95_interval": [
+            0.3086107729923535,
+            0.31215284097920504
+          ]
+        }
+      },
+      "cluster_correlated_predictions_differing": 0,
+      "rebuilt_circuit_predictions_differing": 0,
+      "ising_fast_correlated_against_correlated_pymatching": {
+        "only_reference_wrong": 144,
+        "only_tested_wrong": 444,
+        "exact_mcnemar_p_value": 1.578969125591093e-36,
+        "paired_outcomes": [
+          261379,
+          144,
+          444,
+          177
+        ],
+        "paired_outcomes_by_file": [
+          [
+            261379,
+            144,
+            444,
+            177
+          ]
+        ],
+        "first_arm": "ising_fast_correlated",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 321,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.578969125591093e-35,
+        "verdict": "deterioration"
+      },
+      "ising_accurate_correlated_against_correlated_pymatching": {
+        "only_reference_wrong": 160,
+        "only_tested_wrong": 211,
+        "exact_mcnemar_p_value": 0.009343104484885754,
+        "paired_outcomes": [
+          261612,
+          160,
+          211,
+          161
+        ],
+        "paired_outcomes_by_file": [
+          [
+            261612,
+            160,
+            211,
+            161
+          ]
+        ],
+        "first_arm": "ising_accurate_correlated",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 321,
+        "low_powered": false,
+        "holm_adjusted_p_value": 0.06540173139420027,
+        "verdict": "no difference"
+      },
+      "ising_fast_correlated_against_ising_fast": {
+        "only_reference_wrong": 17,
+        "only_tested_wrong": 22,
+        "exact_mcnemar_p_value": 0.5223973804968411,
+        "paired_outcomes": [
+          261506,
+          17,
+          22,
+          599
+        ],
+        "paired_outcomes_by_file": [
+          [
+            261506,
+            17,
+            22,
+            599
+          ]
+        ],
+        "first_arm": "ising_fast_correlated",
+        "second_arm": "ising_fast",
+        "second_arm_errors": 616,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.0,
+        "verdict": "no difference"
+      },
+      "ising_accurate_correlated_against_ising_accurate": {
+        "only_reference_wrong": 8,
+        "only_tested_wrong": 1,
+        "exact_mcnemar_p_value": 0.0390625,
+        "paired_outcomes": [
+          261764,
+          8,
+          1,
+          371
+        ],
+        "paired_outcomes_by_file": [
+          [
+            261764,
+            8,
+            1,
+            371
+          ]
+        ],
+        "first_arm": "ising_accurate_correlated",
+        "second_arm": "ising_accurate",
+        "second_arm_errors": 379,
+        "low_powered": false,
+        "holm_adjusted_p_value": 0.4296875,
+        "verdict": "no difference"
+      },
+      "ising_fast_against_correlated_pymatching": {
+        "only_reference_wrong": 143,
+        "only_tested_wrong": 438,
+        "exact_mcnemar_p_value": 9.221287856245879e-36,
+        "paired_outcomes": [
+          261385,
+          143,
+          438,
+          178
+        ],
+        "paired_outcomes_by_file": [
+          [
+            261385,
+            143,
+            438,
+            178
+          ]
+        ],
+        "first_arm": "ising_fast",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 321,
+        "low_powered": false,
+        "holm_adjusted_p_value": 9.221287856245879e-35,
+        "verdict": "deterioration"
+      },
+      "ising_accurate_against_correlated_pymatching": {
+        "only_reference_wrong": 159,
+        "only_tested_wrong": 217,
+        "exact_mcnemar_p_value": 0.0032340434641950724,
+        "paired_outcomes": [
+          261606,
+          159,
+          217,
+          162
+        ],
+        "paired_outcomes_by_file": [
+          [
+            261606,
+            159,
+            217,
+            162
+          ]
+        ],
+        "first_arm": "ising_accurate",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 321,
+        "low_powered": false,
+        "holm_adjusted_p_value": 0.022638304249365505,
+        "verdict": "deterioration"
+      },
+      "ising_fast_against_pymatching_only": {
+        "only_reference_wrong": 464,
+        "only_tested_wrong": 354,
+        "exact_mcnemar_p_value": 0.00013542364874447532,
+        "paired_outcomes": [
+          261064,
+          464,
+          354,
+          262
+        ],
+        "paired_outcomes_by_file": [
+          [
+            261064,
+            464,
+            354,
+            262
+          ]
+        ],
+        "first_arm": "ising_fast",
+        "second_arm": "pymatching_only",
+        "second_arm_errors": 726,
+        "low_powered": false,
+        "holm_adjusted_p_value": 0.00040627094623342595,
+        "verdict": "improvement"
+      },
+      "ising_accurate_against_pymatching_only": {
+        "only_reference_wrong": 523,
+        "only_tested_wrong": 176,
+        "exact_mcnemar_p_value": 7.976948852312265e-41,
+        "paired_outcomes": [
+          261242,
+          523,
+          176,
+          203
+        ],
+        "paired_outcomes_by_file": [
+          [
+            261242,
+            523,
+            176,
+            203
+          ]
+        ],
+        "first_arm": "ising_accurate",
+        "second_arm": "pymatching_only",
+        "second_arm_errors": 726,
+        "low_powered": false,
+        "holm_adjusted_p_value": 4.786169311387359e-40,
+        "verdict": "improvement"
+      }
+    },
+    {
+      "setting": "d7_p0.003_O1_factor1",
+      "sample_files": [
+        "d7_p0.003_O1_factor1"
+      ],
+      "code_distance": 7,
+      "physical_error_rate": 0.003,
+      "basis": "Z",
+      "shots": 262144,
+      "arms": {
+        "pymatching_only": {
+          "errors": 710,
+          "shots": 262144,
+          "logical_error_rate": 0.00270843505859375,
+          "wilson_95_interval": [
+            0.0025166382583855,
+            0.002914806268859853
+          ]
+        },
+        "ising_fast": {
+          "errors": 576,
+          "shots": 262144,
+          "logical_error_rate": 0.002197265625,
+          "wilson_95_interval": [
+            0.0020251704421643904,
+            0.0023839501990302026
+          ]
+        },
+        "ising_accurate": {
+          "errors": 400,
+          "shots": 262144,
+          "logical_error_rate": 0.00152587890625,
+          "wilson_95_interval": [
+            0.0013835868383368399,
+            0.0016827800420746665
+          ]
+        },
+        "correlated_pymatching": {
+          "errors": 298,
+          "shots": 262144,
+          "logical_error_rate": 0.00113677978515625,
+          "wilson_95_interval": [
+            0.001014890049601159,
+            0.0012732899921746945
+          ]
+        },
+        "ising_fast_correlated": {
+          "errors": 580,
+          "shots": 262144,
+          "logical_error_rate": 0.0022125244140625,
+          "wilson_95_interval": [
+            0.0020398096133746194,
+            0.0023998281587468626
+          ]
+        },
+        "ising_accurate_correlated": {
+          "errors": 405,
+          "shots": 262144,
+          "logical_error_rate": 0.001544952392578125,
+          "wilson_95_interval": [
+            0.0014017316333873363,
+            0.0017027816606827806
+          ]
+        },
+        "no_flip": {
+          "errors": 81842,
+          "shots": 262144,
+          "logical_error_rate": 0.31220245361328125,
+          "wilson_95_interval": [
+            0.31043132678213914,
+            0.3139790843351825
+          ]
+        }
+      },
+      "cluster_correlated_predictions_differing": 0,
+      "rebuilt_circuit_predictions_differing": 0,
+      "ising_fast_correlated_against_correlated_pymatching": {
+        "only_reference_wrong": 133,
+        "only_tested_wrong": 415,
+        "exact_mcnemar_p_value": 9.807092873777002e-35,
+        "paired_outcomes": [
+          261431,
+          133,
+          415,
+          165
+        ],
+        "paired_outcomes_by_file": [
+          [
+            261431,
+            133,
+            415,
+            165
+          ]
+        ],
+        "first_arm": "ising_fast_correlated",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 298,
+        "low_powered": false,
+        "holm_adjusted_p_value": 8.826383586399302e-34,
+        "verdict": "deterioration"
+      },
+      "ising_accurate_correlated_against_correlated_pymatching": {
+        "only_reference_wrong": 129,
+        "only_tested_wrong": 236,
+        "exact_mcnemar_p_value": 2.30730123106666e-08,
+        "paired_outcomes": [
+          261610,
+          129,
+          236,
+          169
+        ],
+        "paired_outcomes_by_file": [
+          [
+            261610,
+            129,
+            236,
+            169
+          ]
+        ],
+        "first_arm": "ising_accurate_correlated",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 298,
+        "low_powered": false,
+        "holm_adjusted_p_value": 2.076571107959994e-07,
+        "verdict": "deterioration"
+      },
+      "ising_fast_correlated_against_ising_fast": {
+        "only_reference_wrong": 16,
+        "only_tested_wrong": 20,
+        "exact_mcnemar_p_value": 0.617719317029696,
+        "paired_outcomes": [
+          261548,
+          16,
+          20,
+          560
+        ],
+        "paired_outcomes_by_file": [
+          [
+            261548,
+            16,
+            20,
+            560
+          ]
+        ],
+        "first_arm": "ising_fast_correlated",
+        "second_arm": "ising_fast",
+        "second_arm_errors": 576,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.0,
+        "verdict": "no difference"
+      },
+      "ising_accurate_correlated_against_ising_accurate": {
+        "only_reference_wrong": 4,
+        "only_tested_wrong": 9,
+        "exact_mcnemar_p_value": 0.266845703125,
+        "paired_outcomes": [
+          261735,
+          4,
+          9,
+          396
+        ],
+        "paired_outcomes_by_file": [
+          [
+            261735,
+            4,
+            9,
+            396
+          ]
+        ],
+        "first_arm": "ising_accurate_correlated",
+        "second_arm": "ising_accurate",
+        "second_arm_errors": 400,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.0,
+        "verdict": "no difference"
+      },
+      "ising_fast_against_correlated_pymatching": {
+        "only_reference_wrong": 132,
+        "only_tested_wrong": 410,
+        "exact_mcnemar_p_value": 3.8147308935233252e-34,
+        "paired_outcomes": [
+          261436,
+          132,
+          410,
+          166
+        ],
+        "paired_outcomes_by_file": [
+          [
+            261436,
+            132,
+            410,
+            166
+          ]
+        ],
+        "first_arm": "ising_fast",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 298,
+        "low_powered": false,
+        "holm_adjusted_p_value": 3.4332578041709925e-33,
+        "verdict": "deterioration"
+      },
+      "ising_accurate_against_correlated_pymatching": {
+        "only_reference_wrong": 129,
+        "only_tested_wrong": 231,
+        "exact_mcnemar_p_value": 8.421846533415012e-08,
+        "paired_outcomes": [
+          261615,
+          129,
+          231,
+          169
+        ],
+        "paired_outcomes_by_file": [
+          [
+            261615,
+            129,
+            231,
+            169
+          ]
+        ],
+        "first_arm": "ising_accurate",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 298,
+        "low_powered": false,
+        "holm_adjusted_p_value": 7.57966188007351e-07,
+        "verdict": "deterioration"
+      },
+      "ising_fast_against_pymatching_only": {
+        "only_reference_wrong": 452,
+        "only_tested_wrong": 318,
+        "exact_mcnemar_p_value": 1.5513113168075786e-06,
+        "paired_outcomes": [
+          261116,
+          452,
+          318,
+          258
+        ],
+        "paired_outcomes_by_file": [
+          [
+            261116,
+            452,
+            318,
+            258
+          ]
+        ],
+        "first_arm": "ising_fast",
+        "second_arm": "pymatching_only",
+        "second_arm_errors": 710,
+        "low_powered": false,
+        "holm_adjusted_p_value": 6.2052452672303145e-06,
+        "verdict": "improvement"
+      },
+      "ising_accurate_against_pymatching_only": {
+        "only_reference_wrong": 482,
+        "only_tested_wrong": 172,
+        "exact_mcnemar_p_value": 6.531828476357672e-35,
+        "paired_outcomes": [
+          261262,
+          482,
+          172,
+          228
+        ],
+        "paired_outcomes_by_file": [
+          [
+            261262,
+            482,
+            172,
+            228
+          ]
+        ],
+        "first_arm": "ising_accurate",
+        "second_arm": "pymatching_only",
+        "second_arm_errors": 710,
+        "low_powered": false,
+        "holm_adjusted_p_value": 3.265914238178836e-34,
+        "verdict": "improvement"
+      }
+    },
+    {
+      "setting": "d7_p0.006_O1_factor1",
+      "sample_files": [
+        "d7_p0.006_O1_factor1"
+      ],
+      "code_distance": 7,
+      "physical_error_rate": 0.006,
+      "basis": "X",
+      "shots": 262144,
+      "arms": {
+        "pymatching_only": {
+          "errors": 8739,
+          "shots": 262144,
+          "logical_error_rate": 0.033336639404296875,
+          "wilson_95_interval": [
+            0.03265625905896208,
+            0.03403069652127991
+          ]
+        },
+        "ising_fast": {
+          "errors": 7292,
+          "shots": 262144,
+          "logical_error_rate": 0.0278167724609375,
+          "wilson_95_interval": [
+            0.027194144076818874,
+            0.028453239390621256
+          ]
+        },
+        "ising_accurate": {
+          "errors": 5761,
+          "shots": 262144,
+          "logical_error_rate": 0.021976470947265625,
+          "wilson_95_interval": [
+            0.021422217985241562,
+            0.022544733619932054
+          ]
+        },
+        "correlated_pymatching": {
+          "errors": 5112,
+          "shots": 262144,
+          "logical_error_rate": 0.019500732421875,
+          "wilson_95_interval": [
+            0.01897839972835046,
+            0.020037147383935524
+          ]
+        },
+        "ising_fast_correlated": {
+          "errors": 7269,
+          "shots": 262144,
+          "logical_error_rate": 0.027729034423828125,
+          "wilson_95_interval": [
+            0.027107372457512435,
+            0.028364537507098088
+          ]
+        },
+        "ising_accurate_correlated": {
+          "errors": 5768,
+          "shots": 262144,
+          "logical_error_rate": 0.022003173828125,
+          "wilson_95_interval": [
+            0.021448587318898895,
+            0.022571769265396776
+          ]
+        },
+        "no_flip": {
+          "errors": 113147,
+          "shots": 262144,
+          "logical_error_rate": 0.4316215515136719,
+          "wilson_95_interval": [
+            0.4297265227930939,
+            0.43351858424078765
+          ]
+        }
+      },
+      "cluster_correlated_predictions_differing": 0,
+      "rebuilt_circuit_predictions_differing": 0,
+      "ising_fast_correlated_against_correlated_pymatching": {
+        "only_reference_wrong": 2240,
+        "only_tested_wrong": 4397,
+        "exact_mcnemar_p_value": 3.9941703431840024e-157,
+        "paired_outcomes": [
+          252635,
+          2240,
+          4397,
+          2872
+        ],
+        "paired_outcomes_by_file": [
+          [
+            252635,
+            2240,
+            4397,
+            2872
+          ]
+        ],
+        "first_arm": "ising_fast_correlated",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 5112,
+        "low_powered": false,
+        "holm_adjusted_p_value": 4.793004411820803e-156,
+        "verdict": "deterioration"
+      },
+      "ising_accurate_correlated_against_correlated_pymatching": {
+        "only_reference_wrong": 2263,
+        "only_tested_wrong": 2919,
+        "exact_mcnemar_p_value": 8.161484603516487e-20,
+        "paired_outcomes": [
+          254113,
+          2263,
+          2919,
+          2849
+        ],
+        "paired_outcomes_by_file": [
+          [
+            254113,
+            2263,
+            2919,
+            2849
+          ]
+        ],
+        "first_arm": "ising_accurate_correlated",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 5112,
+        "low_powered": false,
+        "holm_adjusted_p_value": 9.793781524219784e-19,
+        "verdict": "deterioration"
+      },
+      "ising_fast_correlated_against_ising_fast": {
+        "only_reference_wrong": 286,
+        "only_tested_wrong": 263,
+        "exact_mcnemar_p_value": 0.3477718743298487,
+        "paired_outcomes": [
+          254589,
+          286,
+          263,
+          7006
+        ],
+        "paired_outcomes_by_file": [
+          [
+            254589,
+            286,
+            263,
+            7006
+          ]
+        ],
+        "first_arm": "ising_fast_correlated",
+        "second_arm": "ising_fast",
+        "second_arm_errors": 7292,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.0,
+        "verdict": "no difference"
+      },
+      "ising_accurate_correlated_against_ising_accurate": {
+        "only_reference_wrong": 137,
+        "only_tested_wrong": 144,
+        "exact_mcnemar_p_value": 0.7204653770782276,
+        "paired_outcomes": [
+          256239,
+          137,
+          144,
+          5624
+        ],
+        "paired_outcomes_by_file": [
+          [
+            256239,
+            137,
+            144,
+            5624
+          ]
+        ],
+        "first_arm": "ising_accurate_correlated",
+        "second_arm": "ising_accurate",
+        "second_arm_errors": 5761,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.0,
+        "verdict": "no difference"
+      },
+      "ising_fast_against_correlated_pymatching": {
+        "only_reference_wrong": 2238,
+        "only_tested_wrong": 4418,
+        "exact_mcnemar_p_value": 4.791275608809168e-160,
+        "paired_outcomes": [
+          252614,
+          2238,
+          4418,
+          2874
+        ],
+        "paired_outcomes_by_file": [
+          [
+            252614,
+            2238,
+            4418,
+            2874
+          ]
+        ],
+        "first_arm": "ising_fast",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 5112,
+        "low_powered": false,
+        "holm_adjusted_p_value": 5.749530730571001e-159,
+        "verdict": "deterioration"
+      },
+      "ising_accurate_against_correlated_pymatching": {
+        "only_reference_wrong": 2270,
+        "only_tested_wrong": 2919,
+        "exact_mcnemar_p_value": 2.1124137856190308e-19,
+        "paired_outcomes": [
+          254113,
+          2270,
+          2919,
+          2842
+        ],
+        "paired_outcomes_by_file": [
+          [
+            254113,
+            2270,
+            2919,
+            2842
+          ]
+        ],
+        "first_arm": "ising_accurate",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 5112,
+        "low_powered": false,
+        "holm_adjusted_p_value": 2.534896542742837e-18,
+        "verdict": "deterioration"
+      },
+      "ising_fast_against_pymatching_only": {
+        "only_reference_wrong": 4949,
+        "only_tested_wrong": 3502,
+        "exact_mcnemar_p_value": 5.157530781143271e-56,
+        "paired_outcomes": [
+          249903,
+          4949,
+          3502,
+          3790
+        ],
+        "paired_outcomes_by_file": [
+          [
+            249903,
+            4949,
+            3502,
+            3790
+          ]
+        ],
+        "first_arm": "ising_fast",
+        "second_arm": "pymatching_only",
+        "second_arm_errors": 8739,
+        "low_powered": false,
+        "holm_adjusted_p_value": 4.641777703028944e-55,
+        "verdict": "improvement"
+      },
+      "ising_accurate_against_pymatching_only": {
+        "only_reference_wrong": 5406,
+        "only_tested_wrong": 2428,
+        "exact_mcnemar_p_value": 2.7237399224240963e-254,
+        "paired_outcomes": [
+          250977,
+          5406,
+          2428,
+          3333
+        ],
+        "paired_outcomes_by_file": [
+          [
+            250977,
+            5406,
+            2428,
+            3333
+          ]
+        ],
+        "first_arm": "ising_accurate",
+        "second_arm": "pymatching_only",
+        "second_arm_errors": 8739,
+        "low_powered": false,
+        "holm_adjusted_p_value": 2.996113914666506e-253,
+        "verdict": "improvement"
+      }
+    },
+    {
+      "setting": "d7_p0.006_O1_factor1",
+      "sample_files": [
+        "d7_p0.006_O1_factor1"
+      ],
+      "code_distance": 7,
+      "physical_error_rate": 0.006,
+      "basis": "Z",
+      "shots": 262144,
+      "arms": {
+        "pymatching_only": {
+          "errors": 8629,
+          "shots": 262144,
+          "logical_error_rate": 0.032917022705078125,
+          "wilson_95_interval": [
+            0.0322408386265632,
+            0.033606895853189364
+          ]
+        },
+        "ising_fast": {
+          "errors": 6998,
+          "shots": 262144,
+          "logical_error_rate": 0.02669525146484375,
+          "wilson_95_interval": [
+            0.02608510384801661,
+            0.02731927049629723
+          ]
+        },
+        "ising_accurate": {
+          "errors": 5568,
+          "shots": 262144,
+          "logical_error_rate": 0.021240234375,
+          "wilson_95_interval": [
+            0.020695264435423175,
+            0.021799235602528076
+          ]
+        },
+        "correlated_pymatching": {
+          "errors": 5037,
+          "shots": 262144,
+          "logical_error_rate": 0.019214630126953125,
+          "wilson_95_interval": [
+            0.01869612189812197,
+            0.019747229009284856
+          ]
+        },
+        "ising_fast_correlated": {
+          "errors": 7013,
+          "shots": 262144,
+          "logical_error_rate": 0.026752471923828125,
+          "wilson_95_interval": [
+            0.02614168072225914,
+            0.02737713286303053
+          ]
+        },
+        "ising_accurate_correlated": {
+          "errors": 5562,
+          "shots": 262144,
+          "logical_error_rate": 0.02121734619140625,
+          "wilson_95_interval": [
+            0.020672667571582155,
+            0.021776056769978763
+          ]
+        },
+        "no_flip": {
+          "errors": 111865,
+          "shots": 262144,
+          "logical_error_rate": 0.4267311096191406,
+          "wilson_95_interval": [
+            0.42483883130837574,
+            0.42862553526343816
+          ]
+        }
+      },
+      "cluster_correlated_predictions_differing": 0,
+      "rebuilt_circuit_predictions_differing": 0,
+      "ising_fast_correlated_against_correlated_pymatching": {
+        "only_reference_wrong": 2168,
+        "only_tested_wrong": 4144,
+        "exact_mcnemar_p_value": 1.0843801501867402e-138,
+        "paired_outcomes": [
+          252963,
+          2168,
+          4144,
+          2869
+        ],
+        "paired_outcomes_by_file": [
+          [
+            252963,
+            2168,
+            4144,
+            2869
+          ]
+        ],
+        "first_arm": "ising_fast_correlated",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 5037,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.1928181652054143e-137,
+        "verdict": "deterioration"
+      },
+      "ising_accurate_correlated_against_correlated_pymatching": {
+        "only_reference_wrong": 2224,
+        "only_tested_wrong": 2749,
+        "exact_mcnemar_p_value": 1.0272800229077004e-13,
+        "paired_outcomes": [
+          254358,
+          2224,
+          2749,
+          2813
+        ],
+        "paired_outcomes_by_file": [
+          [
+            254358,
+            2224,
+            2749,
+            2813
+          ]
+        ],
+        "first_arm": "ising_accurate_correlated",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 5037,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.1300080251984705e-12,
+        "verdict": "deterioration"
+      },
+      "ising_fast_correlated_against_ising_fast": {
+        "only_reference_wrong": 241,
+        "only_tested_wrong": 256,
+        "exact_mcnemar_p_value": 0.5300552051577714,
+        "paired_outcomes": [
+          254890,
+          241,
+          256,
+          6757
+        ],
+        "paired_outcomes_by_file": [
+          [
+            254890,
+            241,
+            256,
+            6757
+          ]
+        ],
+        "first_arm": "ising_fast_correlated",
+        "second_arm": "ising_fast",
+        "second_arm_errors": 6998,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.0,
+        "verdict": "no difference"
+      },
+      "ising_accurate_correlated_against_ising_accurate": {
+        "only_reference_wrong": 129,
+        "only_tested_wrong": 123,
+        "exact_mcnemar_p_value": 0.7528558242758783,
+        "paired_outcomes": [
+          256453,
+          129,
+          123,
+          5439
+        ],
+        "paired_outcomes_by_file": [
+          [
+            256453,
+            129,
+            123,
+            5439
+          ]
+        ],
+        "first_arm": "ising_accurate_correlated",
+        "second_arm": "ising_accurate",
+        "second_arm_errors": 5568,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.0,
+        "verdict": "no difference"
+      },
+      "ising_fast_against_correlated_pymatching": {
+        "only_reference_wrong": 2162,
+        "only_tested_wrong": 4123,
+        "exact_mcnemar_p_value": 3.4744203910254155e-137,
+        "paired_outcomes": [
+          252984,
+          2162,
+          4123,
+          2875
+        ],
+        "paired_outcomes_by_file": [
+          [
+            252984,
+            2162,
+            4123,
+            2875
+          ]
+        ],
+        "first_arm": "ising_fast",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 5037,
+        "low_powered": false,
+        "holm_adjusted_p_value": 3.821862430127957e-136,
+        "verdict": "deterioration"
+      },
+      "ising_accurate_against_correlated_pymatching": {
+        "only_reference_wrong": 2231,
+        "only_tested_wrong": 2762,
+        "exact_mcnemar_p_value": 6.025341142832713e-14,
+        "paired_outcomes": [
+          254345,
+          2231,
+          2762,
+          2806
+        ],
+        "paired_outcomes_by_file": [
+          [
+            254345,
+            2231,
+            2762,
+            2806
+          ]
+        ],
+        "first_arm": "ising_accurate",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 5037,
+        "low_powered": false,
+        "holm_adjusted_p_value": 6.627875257115984e-13,
+        "verdict": "deterioration"
+      },
+      "ising_fast_against_pymatching_only": {
+        "only_reference_wrong": 4967,
+        "only_tested_wrong": 3336,
+        "exact_mcnemar_p_value": 5.118474291246657e-72,
+        "paired_outcomes": [
+          250179,
+          4967,
+          3336,
+          3662
+        ],
+        "paired_outcomes_by_file": [
+          [
+            250179,
+            4967,
+            3336,
+            3662
+          ]
+        ],
+        "first_arm": "ising_fast",
+        "second_arm": "pymatching_only",
+        "second_arm_errors": 8629,
+        "low_powered": false,
+        "holm_adjusted_p_value": 5.118474291246657e-71,
+        "verdict": "improvement"
+      },
+      "ising_accurate_against_pymatching_only": {
+        "only_reference_wrong": 5371,
+        "only_tested_wrong": 2310,
+        "exact_mcnemar_p_value": 1.426710969819621e-274,
+        "paired_outcomes": [
+          251205,
+          5371,
+          2310,
+          3258
+        ],
+        "paired_outcomes_by_file": [
+          [
+            251205,
+            5371,
+            2310,
+            3258
+          ]
+        ],
+        "first_arm": "ising_accurate",
+        "second_arm": "pymatching_only",
+        "second_arm_errors": 8629,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.7120531637835451e-273,
+        "verdict": "improvement"
+      }
+    }
+  ],
+  "rule_verdicts": {
+    "ising_fast_correlated_against_correlated_pymatching": {
+      "rule": "H4",
+      "rank": "primary",
+      "distances": {
+        "d = 3": {
+          "verdict": "not supported",
+          "conditions": [
+            "no difference",
+            "no difference",
+            "deterioration",
+            "deterioration"
+          ]
+        },
+        "d = 5": {
+          "verdict": "not supported",
+          "conditions": [
+            "deterioration",
+            "deterioration",
+            "deterioration",
+            "deterioration"
+          ]
+        },
+        "d = 7": {
+          "verdict": "not supported",
+          "conditions": [
+            "deterioration",
+            "deterioration",
+            "deterioration",
+            "deterioration"
+          ]
+        }
+      }
+    },
+    "ising_accurate_correlated_against_correlated_pymatching": {
+      "rule": "H4",
+      "rank": "secondary",
+      "distances": {
+        "d = 3": {
+          "verdict": "not supported",
+          "conditions": [
+            "no difference",
+            "no difference",
+            "deterioration",
+            "deterioration"
+          ]
+        },
+        "d = 5": {
+          "verdict": "not supported",
+          "conditions": [
+            "no difference",
+            "no difference",
+            "no difference",
+            "no difference"
+          ]
+        },
+        "d = 7": {
+          "verdict": "not supported",
+          "conditions": [
+            "no difference",
+            "deterioration",
+            "deterioration",
+            "deterioration"
+          ]
+        }
+      }
+    },
+    "ising_fast_against_pymatching_only": {
+      "rule": "H1",
+      "rank": "secondary",
+      "distances": {
+        "d = 3": {
+          "verdict": "supported",
+          "conditions": [
+            "no difference",
+            "improvement",
+            "improvement",
+            "improvement"
+          ]
+        },
+        "d = 5": {
+          "verdict": "supported",
+          "conditions": [
+            "improvement",
+            "improvement",
+            "improvement",
+            "improvement"
+          ]
+        },
+        "d = 7": {
+          "verdict": "supported",
+          "conditions": [
+            "improvement",
+            "improvement",
+            "improvement",
+            "improvement"
+          ]
+        }
+      }
+    },
+    "ising_accurate_against_pymatching_only": {
+      "rule": "H1",
+      "rank": "secondary",
+      "distances": {
+        "d = 3": {
+          "verdict": "supported",
+          "conditions": [
+            "improvement",
+            "improvement",
+            "improvement",
+            "improvement"
+          ]
+        },
+        "d = 5": {
+          "verdict": "supported",
+          "conditions": [
+            "improvement",
+            "improvement",
+            "improvement",
+            "improvement"
+          ]
+        },
+        "d = 7": {
+          "verdict": "supported",
+          "conditions": [
+            "improvement",
+            "improvement",
+            "improvement",
+            "improvement"
+          ]
+        }
+      }
+    }
+  },
+  "improvement_ratios": {
+    "d3_p0.003_O1_factor1/ising_fast_correlated_against_correlated_pymatching": {
+      "first_arm_errors": 4078,
+      "second_arm_errors": 4047,
+      "improvement_ratio": 0.9923982344286415,
+      "interval_95": [
+        0.9689425684002958,
+        1.0165165165165164
+      ],
+      "interval_excludes_one": false
+    },
+    "d3_p0.006_O1_factor1/ising_fast_correlated_against_correlated_pymatching": {
+      "first_arm_errors": 14682,
+      "second_arm_errors": 13924,
+      "improvement_ratio": 0.9483721563819643,
+      "interval_95": [
+        0.9368222536539368,
+        0.960344944659469
+      ],
+      "interval_excludes_one": true
+    },
+    "d5_p0.003_O1_factor1/ising_fast_correlated_against_correlated_pymatching": {
+      "first_arm_errors": 2090,
+      "second_arm_errors": 1837,
+      "improvement_ratio": 0.8789473684210526,
+      "interval_95": [
+        0.8439683278993945,
+        0.9158653846153846
+      ],
+      "interval_excludes_one": true
+    },
+    "d5_p0.006_O1_factor1/ising_fast_correlated_against_correlated_pymatching": {
+      "first_arm_errors": 15009,
+      "second_arm_errors": 13325,
+      "improvement_ratio": 0.8878006529415684,
+      "interval_95": [
+        0.8745755941681645,
+        0.9006604843551939
+      ],
+      "interval_excludes_one": true
+    },
+    "d7_p0.003_O1_factor1/ising_fast_correlated_against_correlated_pymatching": {
+      "first_arm_errors": 1201,
+      "second_arm_errors": 619,
+      "improvement_ratio": 0.5154038301415487,
+      "interval_95": [
+        0.47738693467336685,
+        0.5550811272416738
+      ],
+      "interval_excludes_one": true
+    },
+    "d7_p0.006_O1_factor1/ising_fast_correlated_against_correlated_pymatching": {
+      "first_arm_errors": 14282,
+      "second_arm_errors": 10149,
+      "improvement_ratio": 0.7106147598375577,
+      "interval_95": [
+        0.6974778270509978,
+        0.7237947342415473
+      ],
+      "interval_excludes_one": true
+    },
+    "d3_p0.003_O1_factor1/ising_accurate_correlated_against_correlated_pymatching": {
+      "first_arm_errors": 4047,
+      "second_arm_errors": 4047,
+      "improvement_ratio": 1.0,
+      "interval_95": [
+        0.9763488543976349,
+        1.0237618809404703
+      ],
+      "interval_excludes_one": false
+    },
+    "d3_p0.006_O1_factor1/ising_accurate_correlated_against_correlated_pymatching": {
+      "first_arm_errors": 14532,
+      "second_arm_errors": 13924,
+      "improvement_ratio": 0.9581612992017616,
+      "interval_95": [
+        0.9464834939511995,
+        0.9699129600438626
+      ],
+      "interval_excludes_one": true
+    },
+    "d5_p0.003_O1_factor1/ising_accurate_correlated_against_correlated_pymatching": {
+      "first_arm_errors": 1764,
+      "second_arm_errors": 1837,
+      "improvement_ratio": 1.0413832199546484,
+      "interval_95": [
+        0.99945085118067,
+        1.084423305588585
+      ],
+      "interval_excludes_one": false
+    },
+    "d5_p0.006_O1_factor1/ising_accurate_correlated_against_correlated_pymatching": {
+      "first_arm_errors": 13293,
+      "second_arm_errors": 13325,
+      "improvement_ratio": 1.0024072820281351,
+      "interval_95": [
+        0.9880377442603462,
+        1.0167357708254805
+      ],
+      "interval_excludes_one": false
+    },
+    "d7_p0.003_O1_factor1/ising_accurate_correlated_against_correlated_pymatching": {
+      "first_arm_errors": 777,
+      "second_arm_errors": 619,
+      "improvement_ratio": 0.7966537966537967,
+      "interval_95": [
+        0.7371007371007371,
+        0.8598130841121495
+      ],
+      "interval_excludes_one": true
+    },
+    "d7_p0.006_O1_factor1/ising_accurate_correlated_against_correlated_pymatching": {
+      "first_arm_errors": 11330,
+      "second_arm_errors": 10149,
+      "improvement_ratio": 0.8957634598411297,
+      "interval_95": [
+        0.8796655460736144,
+        0.9127649977447
+      ],
+      "interval_excludes_one": true
+    },
+    "d3_p0.003_O1_factor1/ising_fast_against_correlated_pymatching": {
+      "first_arm_errors": 4089,
+      "second_arm_errors": 4047,
+      "improvement_ratio": 0.9897285399853265,
+      "interval_95": [
+        0.9664233576642336,
+        1.0138992305783072
+      ],
+      "interval_excludes_one": false
+    },
+    "d3_p0.006_O1_factor1/ising_fast_against_correlated_pymatching": {
+      "first_arm_errors": 14681,
+      "second_arm_errors": 13924,
+      "improvement_ratio": 0.9484367549894421,
+      "interval_95": [
+        0.9369149369149369,
+        0.9601264952564279
+      ],
+      "interval_excludes_one": true
+    },
+    "d5_p0.003_O1_factor1/ising_fast_against_correlated_pymatching": {
+      "first_arm_errors": 2078,
+      "second_arm_errors": 1837,
+      "improvement_ratio": 0.8840230991337825,
+      "interval_95": [
+        0.8485714285714285,
+        0.9202965708989805
+      ],
+      "interval_excludes_one": true
+    },
+    "d5_p0.006_O1_factor1/ising_fast_against_correlated_pymatching": {
+      "first_arm_errors": 14981,
+      "second_arm_errors": 13325,
+      "improvement_ratio": 0.8894599826446833,
+      "interval_95": [
+        0.8767123287671232,
+        0.9025015170925763
+      ],
+      "interval_excludes_one": true
+    },
+    "d7_p0.003_O1_factor1/ising_fast_against_correlated_pymatching": {
+      "first_arm_errors": 1192,
+      "second_arm_errors": 619,
+      "improvement_ratio": 0.5192953020134228,
+      "interval_95": [
+        0.4803675856307435,
+        0.5608048993875766
+      ],
+      "interval_excludes_one": true
+    },
+    "d7_p0.006_O1_factor1/ising_fast_against_correlated_pymatching": {
+      "first_arm_errors": 14290,
+      "second_arm_errors": 10149,
+      "improvement_ratio": 0.7102169349195241,
+      "interval_95": [
+        0.6972266629596163,
+        0.7234944868532655
+      ],
+      "interval_excludes_one": true
+    },
+    "d3_p0.003_O1_factor1/ising_accurate_against_correlated_pymatching": {
+      "first_arm_errors": 4019,
+      "second_arm_errors": 4047,
+      "improvement_ratio": 1.0069669071908436,
+      "interval_95": [
+        0.9833210694137846,
+        1.0313844596304733
+      ],
+      "interval_excludes_one": false
+    },
+    "d3_p0.006_O1_factor1/ising_accurate_against_correlated_pymatching": {
+      "first_arm_errors": 14503,
+      "second_arm_errors": 13924,
+      "improvement_ratio": 0.9600772254016411,
+      "interval_95": [
+        0.9484232847663999,
+        0.971612812784748
+      ],
+      "interval_excludes_one": true
+    },
+    "d5_p0.003_O1_factor1/ising_accurate_against_correlated_pymatching": {
+      "first_arm_errors": 1756,
+      "second_arm_errors": 1837,
+      "improvement_ratio": 1.046127562642369,
+      "interval_95": [
+        1.003919372900336,
+        1.0892857142857142
+      ],
+      "interval_excludes_one": true
+    },
+    "d5_p0.006_O1_factor1/ising_accurate_against_correlated_pymatching": {
+      "first_arm_errors": 13264,
+      "second_arm_errors": 13325,
+      "improvement_ratio": 1.004598914354644,
+      "interval_95": [
+        0.9900158838211935,
+        1.0190591438511571
+      ],
+      "interval_excludes_one": false
+    },
+    "d7_p0.003_O1_factor1/ising_accurate_against_correlated_pymatching": {
+      "first_arm_errors": 779,
+      "second_arm_errors": 619,
+      "improvement_ratio": 0.7946084724005135,
+      "interval_95": [
+        0.7348484848484849,
+        0.8551099611901681
+      ],
+      "interval_excludes_one": true
+    },
+    "d7_p0.006_O1_factor1/ising_accurate_against_correlated_pymatching": {
+      "first_arm_errors": 11329,
+      "second_arm_errors": 10149,
+      "improvement_ratio": 0.8958425280254215,
+      "interval_95": [
+        0.8795542978422356,
+        0.9124094042778859
+      ],
+      "interval_excludes_one": true
+    },
+    "d3_p0.003_O1_factor1/ising_fast_against_pymatching_only": {
+      "first_arm_errors": 4089,
+      "second_arm_errors": 4297,
+      "improvement_ratio": 1.0508681829298117,
+      "interval_95": [
+        1.0313613684960798,
+        1.0709914320685434
+      ],
+      "interval_excludes_one": true
+    },
+    "d3_p0.006_O1_factor1/ising_fast_against_pymatching_only": {
+      "first_arm_errors": 14681,
+      "second_arm_errors": 15261,
+      "improvement_ratio": 1.0395068455827259,
+      "interval_95": [
+        1.0290803589501383,
+        1.050143855322647
+      ],
+      "interval_excludes_one": true
+    },
+    "d5_p0.003_O1_factor1/ising_fast_against_pymatching_only": {
+      "first_arm_errors": 2078,
+      "second_arm_errors": 2725,
+      "improvement_ratio": 1.311357074109721,
+      "interval_95": [
+        1.2632066728452271,
+        1.361
+      ],
+      "interval_excludes_one": true
+    },
+    "d5_p0.006_O1_factor1/ising_fast_against_pymatching_only": {
+      "first_arm_errors": 14981,
+      "second_arm_errors": 18222,
+      "improvement_ratio": 1.2163406982177425,
+      "interval_95": [
+        1.2002672903441363,
+        1.232573726541555
+      ],
+      "interval_excludes_one": true
+    },
+    "d7_p0.003_O1_factor1/ising_fast_against_pymatching_only": {
+      "first_arm_errors": 1192,
+      "second_arm_errors": 1436,
+      "improvement_ratio": 1.2046979865771812,
+      "interval_95": [
+        1.1346309813463098,
+        1.279111111111111
+      ],
+      "interval_excludes_one": true
+    },
+    "d7_p0.006_O1_factor1/ising_fast_against_pymatching_only": {
+      "first_arm_errors": 14290,
+      "second_arm_errors": 17368,
+      "improvement_ratio": 1.2153953813855842,
+      "interval_95": [
+        1.1958483754512634,
+        1.2348409893992933
+      ],
+      "interval_excludes_one": true
+    },
+    "d3_p0.003_O1_factor1/ising_accurate_against_pymatching_only": {
+      "first_arm_errors": 4019,
+      "second_arm_errors": 4297,
+      "improvement_ratio": 1.0691714356805175,
+      "interval_95": [
+        1.049126361104077,
+        1.089957637677548
+      ],
+      "interval_excludes_one": true
+    },
+    "d3_p0.006_O1_factor1/ising_accurate_against_pymatching_only": {
+      "first_arm_errors": 14503,
+      "second_arm_errors": 15261,
+      "improvement_ratio": 1.0522650486106322,
+      "interval_95": [
+        1.041899441340782,
+        1.0627908592067792
+      ],
+      "interval_excludes_one": true
+    },
+    "d5_p0.003_O1_factor1/ising_accurate_against_pymatching_only": {
+      "first_arm_errors": 1756,
+      "second_arm_errors": 2725,
+      "improvement_ratio": 1.5518223234624147,
+      "interval_95": [
+        1.4929338609383833,
+        1.6144293317563572
+      ],
+      "interval_excludes_one": true
+    },
+    "d5_p0.006_O1_factor1/ising_accurate_against_pymatching_only": {
+      "first_arm_errors": 13264,
+      "second_arm_errors": 18222,
+      "improvement_ratio": 1.3737937273823884,
+      "interval_95": [
+        1.3549251731069913,
+        1.3933348620347015
+      ],
+      "interval_excludes_one": true
+    },
+    "d7_p0.003_O1_factor1/ising_accurate_against_pymatching_only": {
+      "first_arm_errors": 779,
+      "second_arm_errors": 1436,
+      "improvement_ratio": 1.8433889602053914,
+      "interval_95": [
+        1.7226107226107226,
+        1.9753246753246754
+      ],
+      "interval_excludes_one": true
+    },
+    "d7_p0.006_O1_factor1/ising_accurate_against_pymatching_only": {
+      "first_arm_errors": 11329,
+      "second_arm_errors": 17368,
+      "improvement_ratio": 1.5330567569953217,
+      "interval_95": [
+        1.506367234555154,
+        1.5597786647314948
+      ],
+      "interval_excludes_one": true
+    }
+  },
+  "families": [
+    "ising_fast_correlated_against_correlated_pymatching",
+    "ising_accurate_correlated_against_correlated_pymatching",
+    "ising_fast_correlated_against_ising_fast",
+    "ising_accurate_correlated_against_ising_accurate",
+    "ising_fast_against_correlated_pymatching",
+    "ising_accurate_against_correlated_pymatching",
+    "ising_fast_against_pymatching_only",
+    "ising_accurate_against_pymatching_only"
+  ],
+  "processor_hours_of_repository_runs": 3.9337325647222223
+}

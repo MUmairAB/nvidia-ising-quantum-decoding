@@ -1,0 +1,194 @@
+{
+  "date": "2026-12-02",
+  "checkpoints": {
+    "ising_fast": {
+      "file_name": "ising_decoder_surface_code_1_fast_r9_v1.0.77_fp16.safetensors",
+      "sha256": "22db7ad25b584d7588493d6ef815381c8d1263cfb29f212391a591b285ad0a05",
+      "stored_metadata": {
+        "quant_format": "fp16",
+        "kernel_size": "[3, 3, 3, 3]",
+        "model_id": "1",
+        "model_version": "predecoder_memory_v1",
+        "receptive_field": "9",
+        "num_filters": "[128, 128, 128, 4]"
+      },
+      "parameter_count": 912772,
+      "full_precision_file_name": "ising_decoder_surface_code_1_fast_r9_v1.0.77_fp32.safetensors",
+      "full_precision_sha256": "77dba02d8e772ecf77046bc0722b19b5062ab9da59be803f919b6554cd6b2bd8"
+    },
+    "ising_accurate": {
+      "file_name": "ising_decoder_surface_code_1_accurate_r13_v1.0.86_fp16.safetensors",
+      "sha256": "a78bc059543aca37a56ca6c7c4ebb791df7830f274a3bfc773e6605ce07e925b",
+      "stored_metadata": {
+        "model_version": "predecoder_memory_v1",
+        "num_filters": "[128, 128, 128, 128, 128, 4]",
+        "model_id": "4",
+        "kernel_size": "[3, 3, 3, 3, 3, 3]",
+        "receptive_field": "13",
+        "quant_format": "fp16"
+      },
+      "parameter_count": 1797764,
+      "full_precision_file_name": "ising_decoder_surface_code_1_accurate_r13_v1.0.86_fp32.safetensors",
+      "full_precision_sha256": "44339b26a61bcbaf78a6af0b723a1f80bb0d376afe6e4e9440e35c6f78e51d13"
+    }
+  },
+  "precision_comparison": {
+    "ising_fast": {
+      "shots": 1024,
+      "predictions_differing": 0,
+      "residual_detector_bits": 344064,
+      "residual_detector_bits_differing": 2,
+      "default_path_wall_seconds": 53.52584316697903,
+      "full_precision_wall_seconds": 8.113421000307426
+    },
+    "ising_accurate": {
+      "shots": 1024,
+      "predictions_differing": 0,
+      "residual_detector_bits": 344064,
+      "residual_detector_bits_differing": 1,
+      "default_path_wall_seconds": 94.80619162507355,
+      "full_precision_wall_seconds": 7.6525086250621825
+    }
+  },
+  "observable_shuffle_test": {
+    "ising_fast": {
+      "X": {
+        "shots": 10000,
+        "observables_changed": 4314,
+        "predictions_changed": 0
+      },
+      "Z": {
+        "shots": 10000,
+        "observables_changed": 4374,
+        "predictions_changed": 0
+      }
+    },
+    "ising_accurate": {
+      "X": {
+        "shots": 10000,
+        "observables_changed": 4314,
+        "predictions_changed": 0
+      },
+      "Z": {
+        "shots": 10000,
+        "observables_changed": 4374,
+        "predictions_changed": 0
+      }
+    }
+  },
+  "observable_shuffle_test_passed": true,
+  "timing": {
+    "shots_per_basis": 10000,
+    "rows": [
+      {
+        "code_distance": 3,
+        "arm": "ising_fast",
+        "shots": 20000,
+        "predictions_returned": 20000,
+        "wall_seconds": 6.3090920420363545,
+        "cpu_seconds": 16.592889000000127,
+        "wall_milliseconds_per_shot": 0.31545460210181775,
+        "cpu_milliseconds_per_shot": 0.8296444500000064
+      },
+      {
+        "code_distance": 3,
+        "arm": "ising_accurate",
+        "shots": 20000,
+        "predictions_returned": 20000,
+        "wall_seconds": 7.998010084265843,
+        "cpu_seconds": 26.151062000000138,
+        "wall_milliseconds_per_shot": 0.39990050421329215,
+        "cpu_milliseconds_per_shot": 1.307553100000007
+      },
+      {
+        "code_distance": 5,
+        "arm": "ising_fast",
+        "shots": 20000,
+        "predictions_returned": 20000,
+        "wall_seconds": 12.383744333172217,
+        "cpu_seconds": 46.22943099999998,
+        "wall_milliseconds_per_shot": 0.6191872166586109,
+        "cpu_milliseconds_per_shot": 2.311471549999999
+      },
+      {
+        "code_distance": 5,
+        "arm": "ising_accurate",
+        "shots": 20000,
+        "predictions_returned": 20000,
+        "wall_seconds": 18.407923749880865,
+        "cpu_seconds": 77.10938299999975,
+        "wall_milliseconds_per_shot": 0.9203961874940433,
+        "cpu_milliseconds_per_shot": 3.8554691499999874
+      },
+      {
+        "code_distance": 7,
+        "arm": "ising_fast",
+        "shots": 20000,
+        "predictions_returned": 20000,
+        "wall_seconds": 77.76482166722417,
+        "cpu_seconds": 221.74674299999998,
+        "wall_milliseconds_per_shot": 3.8882410833612084,
+        "cpu_milliseconds_per_shot": 11.08733715
+      },
+      {
+        "code_distance": 7,
+        "arm": "ising_accurate",
+        "shots": 20000,
+        "predictions_returned": 20000,
+        "wall_seconds": 164.79184462479316,
+        "cpu_seconds": 424.24554200000006,
+        "wall_milliseconds_per_shot": 8.239592231239659,
+        "cpu_milliseconds_per_shot": 21.2122771
+      }
+    ]
+  },
+  "all_pre_decoder_arms_run_at_every_distance": true,
+  "example_ising_fast": {
+    "per_basis": {
+      "X": {
+        "shots": 262144,
+        "ising_fast_errors": 589,
+        "pymatching_only_errors": 745,
+        "ising_fast_wilson_95_interval": [
+          0.002072755550139339,
+          0.0024355457665676413
+        ],
+        "only_pymatching_wrong": 485,
+        "only_ising_wrong": 329,
+        "exact_mcnemar_p_value_unadjusted": 5.070566274226239e-08
+      },
+      "Z": {
+        "shots": 262144,
+        "ising_fast_errors": 576,
+        "pymatching_only_errors": 683,
+        "ising_fast_wilson_95_interval": [
+          0.0020251704421643904,
+          0.0023839501990302026
+        ],
+        "only_pymatching_wrong": 431,
+        "only_ising_wrong": 324,
+        "exact_mcnemar_p_value_unadjusted": 0.00011168768216713807
+      }
+    },
+    "shots": 524288,
+    "ising_fast_errors": 1165,
+    "pymatching_only_errors": 1428,
+    "ising_fast_logical_error_rate": 0.0022220611572265625,
+    "ising_fast_wilson_95_interval": [
+      0.0020982012900948237,
+      0.002353215410052322
+    ],
+    "published_logical_error_rate": 0.002285,
+    "published_errors_implied": 1198,
+    "two_sample_p_value_against_published": 0.49673932562914147,
+    "agrees_with_published": true,
+    "only_pymatching_wrong": 916,
+    "only_ising_wrong": 653,
+    "pooled_exact_mcnemar_p_value": 3.3668467186432886e-11,
+    "fewer_errors_than_pymatching": true,
+    "same_detectors_read_as_pymatching_only_run": true,
+    "positive_control_passed": true,
+    "wall_seconds": 2447.865017123986,
+    "cpu_seconds": 6280.688814000001
+  }
+}

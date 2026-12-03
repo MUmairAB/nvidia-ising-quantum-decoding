@@ -1,0 +1,2 @@
+d13_p0.006_O1_factor1 ising_fast outputs/extension_development/timing_d13_p0.006_O1_factor1_4096/samples_blinded outputs/extension_development/preflight_d13/ising_fast
+d13_p0.006_O1_factor1 ising_accurate outputs/extension_development/timing_d13_p0.006_O1_factor1_4096/samples_blinded outputs/extension_development/preflight_d13/ising_accurate

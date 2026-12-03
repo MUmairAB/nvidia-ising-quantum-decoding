@@ -1,0 +1,2 @@
+d7_p0.003_O1_factor1 pymatching_only outputs/stage1_pipeline_check/example_d7/samples_blinded outputs/cluster_control/pymatching_only
+d7_p0.003_O1_factor1 ising_fast outputs/stage1_pipeline_check/example_d7/samples_blinded outputs/cluster_control/ising_fast

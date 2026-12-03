@@ -1,0 +1,171 @@
+{
+  "date": "2026-12-02",
+  "cluster": "Fir (Digital Research Alliance of Canada)",
+  "run_records": {
+    "pymatching_only": {
+      "setting": "d7_p0.003_O1_factor1",
+      "arm": "pymatching_only",
+      "shots_per_basis": 262144,
+      "threads": 8,
+      "machine": {
+        "node": "fc30554",
+        "machine": "x86_64",
+        "python": "3.11.5",
+        "available_cores": 8,
+        "package_versions": {
+          "torch": "2.14.1+computecanada",
+          "stim": "1.16.0",
+          "PyMatching": "2.4.0",
+          "numpy": "2.4.2+computecanada",
+          "scipy": "1.17.1+computecanada"
+        }
+      },
+      "checkpoint_sha256": null,
+      "sample_sha256": {
+        "X": "a2206f254333e7b03db5704e000f3f4e337e12f6fe487ea37846dc7db469806d",
+        "Z": "27f4bfe1b510eccc939fd426c99119c9c678cc3ba7cf84c18d7c0e1a7e98f49c"
+      },
+      "predictions_returned": {
+        "X": 262144,
+        "Z": 262144
+      },
+      "timing": {
+        "X": {
+          "wall_seconds": 10.820740686962381,
+          "cpu_seconds": 10.278811000000001,
+          "log_path": "outputs/cluster_control/pymatching_only/inference_pymatching_only.log"
+        },
+        "Z": {
+          "wall_seconds": 6.434963500825688,
+          "cpu_seconds": 8.821037999999998,
+          "log_path": "outputs/cluster_control/pymatching_only/inference_pymatching_only.log"
+        }
+      }
+    },
+    "ising_fast": {
+      "setting": "d7_p0.003_O1_factor1",
+      "arm": "ising_fast",
+      "shots_per_basis": 262144,
+      "threads": 8,
+      "machine": {
+        "node": "fc30555",
+        "machine": "x86_64",
+        "python": "3.11.5",
+        "available_cores": 8,
+        "package_versions": {
+          "torch": "2.14.1+computecanada",
+          "stim": "1.16.0",
+          "PyMatching": "2.4.0",
+          "numpy": "2.4.2+computecanada",
+          "scipy": "1.17.1+computecanada"
+        }
+      },
+      "checkpoint_sha256": "77dba02d8e772ecf77046bc0722b19b5062ab9da59be803f919b6554cd6b2bd8",
+      "sample_sha256": {
+        "X": "a2206f254333e7b03db5704e000f3f4e337e12f6fe487ea37846dc7db469806d",
+        "Z": "27f4bfe1b510eccc939fd426c99119c9c678cc3ba7cf84c18d7c0e1a7e98f49c"
+      },
+      "predictions_returned": {
+        "X": 262144,
+        "Z": 262144
+      },
+      "timing": {
+        "X": {
+          "wall_seconds": 118.81913329707459,
+          "cpu_seconds": 763.223811,
+          "log_path": "outputs/cluster_control/ising_fast/inference_ising_decoding_pymatching.log"
+        },
+        "Z": {
+          "wall_seconds": 113.10995131591335,
+          "cpu_seconds": 768.439686,
+          "log_path": "outputs/cluster_control/ising_fast/inference_ising_decoding_pymatching.log"
+        }
+      }
+    }
+  },
+  "per_basis": {
+    "X": {
+      "pymatching_only": {
+        "errors": 745,
+        "shots": 262144,
+        "logical_error_rate": 0.002841949462890625,
+        "wilson_95_interval": [
+          0.0026453228552560477,
+          0.003053146567599578
+        ]
+      },
+      "ising_fast": {
+        "errors": 589,
+        "shots": 262144,
+        "logical_error_rate": 0.002246856689453125,
+        "wilson_95_interval": [
+          0.002072755550139339,
+          0.0024355457665676413
+        ]
+      },
+      "paired_comparison": {
+        "only_reference_wrong": 485,
+        "only_tested_wrong": 329,
+        "exact_mcnemar_p_value": 5.070566274226239e-08
+      },
+      "pymatching_predictions_differing_from_laptop": 0,
+      "ising_fast_predictions_differing_from_laptop": 0,
+      "own_pymatching_predictions_differing": 0
+    },
+    "Z": {
+      "pymatching_only": {
+        "errors": 683,
+        "shots": 262144,
+        "logical_error_rate": 0.002605438232421875,
+        "wilson_95_interval": [
+          0.0024174497342774365,
+          0.00280800415921142
+        ]
+      },
+      "ising_fast": {
+        "errors": 576,
+        "shots": 262144,
+        "logical_error_rate": 0.002197265625,
+        "wilson_95_interval": [
+          0.0020251704421643904,
+          0.0023839501990302026
+        ]
+      },
+      "paired_comparison": {
+        "only_reference_wrong": 431,
+        "only_tested_wrong": 324,
+        "exact_mcnemar_p_value": 0.00011168768216713807
+      },
+      "pymatching_predictions_differing_from_laptop": 0,
+      "ising_fast_predictions_differing_from_laptop": 0,
+      "own_pymatching_predictions_differing": 0
+    }
+  },
+  "totals": {
+    "pymatching_errors": 1428,
+    "ising_fast_errors": 1165,
+    "only_pymatching_wrong": 916,
+    "only_ising_wrong": 653,
+    "pymatching_differs_from_laptop": 0,
+    "ising_fast_differs_from_laptop": 0,
+    "own_pymatching_differs": 0
+  },
+  "correlated_pymatching_development": {
+    "errors": 594,
+    "only_pymatching_wrong": 1058,
+    "only_correlated_wrong": 224,
+    "exact_mcnemar_p_value_unadjusted": 7.97980601374409e-130
+  },
+  "verdict": {
+    "pymatching_two_sample_p_value": 0.6515587060772001,
+    "ising_fast_two_sample_p_value": 0.49673932562914147,
+    "pooled_exact_mcnemar_p_value": 3.3668467186432886e-11,
+    "checks": {
+      "pymatching_alone_agrees_with_published_rate": true,
+      "ising_fast_has_fewer_errors_than_pymatching_alone": true,
+      "ising_fast_agrees_with_published_rate": true,
+      "pre_decoder_process_read_the_same_detectors": true
+    },
+    "control_passed": true
+  }
+}

@@ -1,0 +1,1115 @@
+{
+  "date": "2026-12-03",
+  "status": "Extension beyond the proposal (E7); deterministic analysis of the repository's input transform, done before the freeze of the second extension protocol",
+  "protocol": "docs/protocol/decoder_extensions_v2.md",
+  "repository_commit": "12bbeb1",
+  "method": {
+    "random_shots": 64,
+    "random_seed": 20261203,
+    "code_distances": [
+      3,
+      5,
+      7,
+      9,
+      11,
+      13
+    ],
+    "syndrome_rounds": "equal to the distance",
+    "channels": [
+      "X-type syndromes",
+      "Z-type syndromes",
+      "X-type presence",
+      "Z-type presence"
+    ]
+  },
+  "comparisons": [
+    {
+      "source_orientation": "O3",
+      "target_orientation": "O1",
+      "code_distance": 3,
+      "basis": "X",
+      "target_basis": "Z",
+      "syndrome_cells_per_type": 4,
+      "x_channel_to_z_channel": {
+        "occupied_cells": 4,
+        "matched_cells": 4,
+        "row_and_column_displacements": {
+          "0,1": 4
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 4,
+        "matched_cells": 4,
+        "row_and_column_displacements": {
+          "0,-1": 2,
+          "0,0": 2
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_x_channel": {
+        "occupied_cells": 4,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 4,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "checks": {
+        "all_cells_found_in_the_other_channel": true,
+        "no_cell_found_in_the_same_channel": true,
+        "presence_channels_follow": true,
+        "x_channel_moves_one_column_right": true,
+        "z_channel_cells_in_place": 2,
+        "z_channel_cells_one_column_left": 2
+      }
+    },
+    {
+      "source_orientation": "O3",
+      "target_orientation": "O1",
+      "code_distance": 3,
+      "basis": "Z",
+      "target_basis": "X",
+      "syndrome_cells_per_type": 4,
+      "x_channel_to_z_channel": {
+        "occupied_cells": 4,
+        "matched_cells": 4,
+        "row_and_column_displacements": {
+          "0,1": 4
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 4,
+        "matched_cells": 4,
+        "row_and_column_displacements": {
+          "0,-1": 2,
+          "0,0": 2
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_x_channel": {
+        "occupied_cells": 4,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 4,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "checks": {
+        "all_cells_found_in_the_other_channel": true,
+        "no_cell_found_in_the_same_channel": true,
+        "presence_channels_follow": true,
+        "x_channel_moves_one_column_right": true,
+        "z_channel_cells_in_place": 2,
+        "z_channel_cells_one_column_left": 2
+      }
+    },
+    {
+      "source_orientation": "O3",
+      "target_orientation": "O1",
+      "code_distance": 5,
+      "basis": "X",
+      "target_basis": "Z",
+      "syndrome_cells_per_type": 12,
+      "x_channel_to_z_channel": {
+        "occupied_cells": 12,
+        "matched_cells": 12,
+        "row_and_column_displacements": {
+          "0,1": 12
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 12,
+        "matched_cells": 12,
+        "row_and_column_displacements": {
+          "0,-1": 8,
+          "0,0": 4
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_x_channel": {
+        "occupied_cells": 12,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 12,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "checks": {
+        "all_cells_found_in_the_other_channel": true,
+        "no_cell_found_in_the_same_channel": true,
+        "presence_channels_follow": true,
+        "x_channel_moves_one_column_right": true,
+        "z_channel_cells_in_place": 4,
+        "z_channel_cells_one_column_left": 8
+      }
+    },
+    {
+      "source_orientation": "O3",
+      "target_orientation": "O1",
+      "code_distance": 5,
+      "basis": "Z",
+      "target_basis": "X",
+      "syndrome_cells_per_type": 12,
+      "x_channel_to_z_channel": {
+        "occupied_cells": 12,
+        "matched_cells": 12,
+        "row_and_column_displacements": {
+          "0,1": 12
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 12,
+        "matched_cells": 12,
+        "row_and_column_displacements": {
+          "0,-1": 8,
+          "0,0": 4
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_x_channel": {
+        "occupied_cells": 12,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 12,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "checks": {
+        "all_cells_found_in_the_other_channel": true,
+        "no_cell_found_in_the_same_channel": true,
+        "presence_channels_follow": true,
+        "x_channel_moves_one_column_right": true,
+        "z_channel_cells_in_place": 4,
+        "z_channel_cells_one_column_left": 8
+      }
+    },
+    {
+      "source_orientation": "O3",
+      "target_orientation": "O1",
+      "code_distance": 7,
+      "basis": "X",
+      "target_basis": "Z",
+      "syndrome_cells_per_type": 24,
+      "x_channel_to_z_channel": {
+        "occupied_cells": 24,
+        "matched_cells": 24,
+        "row_and_column_displacements": {
+          "0,1": 24
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 24,
+        "matched_cells": 24,
+        "row_and_column_displacements": {
+          "0,-1": 18,
+          "0,0": 6
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_x_channel": {
+        "occupied_cells": 24,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 24,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "checks": {
+        "all_cells_found_in_the_other_channel": true,
+        "no_cell_found_in_the_same_channel": true,
+        "presence_channels_follow": true,
+        "x_channel_moves_one_column_right": true,
+        "z_channel_cells_in_place": 6,
+        "z_channel_cells_one_column_left": 18
+      }
+    },
+    {
+      "source_orientation": "O3",
+      "target_orientation": "O1",
+      "code_distance": 7,
+      "basis": "Z",
+      "target_basis": "X",
+      "syndrome_cells_per_type": 24,
+      "x_channel_to_z_channel": {
+        "occupied_cells": 24,
+        "matched_cells": 24,
+        "row_and_column_displacements": {
+          "0,1": 24
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 24,
+        "matched_cells": 24,
+        "row_and_column_displacements": {
+          "0,-1": 18,
+          "0,0": 6
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_x_channel": {
+        "occupied_cells": 24,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 24,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "checks": {
+        "all_cells_found_in_the_other_channel": true,
+        "no_cell_found_in_the_same_channel": true,
+        "presence_channels_follow": true,
+        "x_channel_moves_one_column_right": true,
+        "z_channel_cells_in_place": 6,
+        "z_channel_cells_one_column_left": 18
+      }
+    },
+    {
+      "source_orientation": "O3",
+      "target_orientation": "O1",
+      "code_distance": 9,
+      "basis": "X",
+      "target_basis": "Z",
+      "syndrome_cells_per_type": 40,
+      "x_channel_to_z_channel": {
+        "occupied_cells": 40,
+        "matched_cells": 40,
+        "row_and_column_displacements": {
+          "0,1": 40
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 40,
+        "matched_cells": 40,
+        "row_and_column_displacements": {
+          "0,-1": 32,
+          "0,0": 8
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_x_channel": {
+        "occupied_cells": 40,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 40,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "checks": {
+        "all_cells_found_in_the_other_channel": true,
+        "no_cell_found_in_the_same_channel": true,
+        "presence_channels_follow": true,
+        "x_channel_moves_one_column_right": true,
+        "z_channel_cells_in_place": 8,
+        "z_channel_cells_one_column_left": 32
+      }
+    },
+    {
+      "source_orientation": "O3",
+      "target_orientation": "O1",
+      "code_distance": 9,
+      "basis": "Z",
+      "target_basis": "X",
+      "syndrome_cells_per_type": 40,
+      "x_channel_to_z_channel": {
+        "occupied_cells": 40,
+        "matched_cells": 40,
+        "row_and_column_displacements": {
+          "0,1": 40
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 40,
+        "matched_cells": 40,
+        "row_and_column_displacements": {
+          "0,-1": 32,
+          "0,0": 8
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_x_channel": {
+        "occupied_cells": 40,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 40,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "checks": {
+        "all_cells_found_in_the_other_channel": true,
+        "no_cell_found_in_the_same_channel": true,
+        "presence_channels_follow": true,
+        "x_channel_moves_one_column_right": true,
+        "z_channel_cells_in_place": 8,
+        "z_channel_cells_one_column_left": 32
+      }
+    },
+    {
+      "source_orientation": "O3",
+      "target_orientation": "O1",
+      "code_distance": 11,
+      "basis": "X",
+      "target_basis": "Z",
+      "syndrome_cells_per_type": 60,
+      "x_channel_to_z_channel": {
+        "occupied_cells": 60,
+        "matched_cells": 60,
+        "row_and_column_displacements": {
+          "0,1": 60
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 60,
+        "matched_cells": 60,
+        "row_and_column_displacements": {
+          "0,-1": 50,
+          "0,0": 10
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_x_channel": {
+        "occupied_cells": 60,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 60,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "checks": {
+        "all_cells_found_in_the_other_channel": true,
+        "no_cell_found_in_the_same_channel": true,
+        "presence_channels_follow": true,
+        "x_channel_moves_one_column_right": true,
+        "z_channel_cells_in_place": 10,
+        "z_channel_cells_one_column_left": 50
+      }
+    },
+    {
+      "source_orientation": "O3",
+      "target_orientation": "O1",
+      "code_distance": 11,
+      "basis": "Z",
+      "target_basis": "X",
+      "syndrome_cells_per_type": 60,
+      "x_channel_to_z_channel": {
+        "occupied_cells": 60,
+        "matched_cells": 60,
+        "row_and_column_displacements": {
+          "0,1": 60
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 60,
+        "matched_cells": 60,
+        "row_and_column_displacements": {
+          "0,-1": 50,
+          "0,0": 10
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_x_channel": {
+        "occupied_cells": 60,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 60,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "checks": {
+        "all_cells_found_in_the_other_channel": true,
+        "no_cell_found_in_the_same_channel": true,
+        "presence_channels_follow": true,
+        "x_channel_moves_one_column_right": true,
+        "z_channel_cells_in_place": 10,
+        "z_channel_cells_one_column_left": 50
+      }
+    },
+    {
+      "source_orientation": "O3",
+      "target_orientation": "O1",
+      "code_distance": 13,
+      "basis": "X",
+      "target_basis": "Z",
+      "syndrome_cells_per_type": 84,
+      "x_channel_to_z_channel": {
+        "occupied_cells": 84,
+        "matched_cells": 84,
+        "row_and_column_displacements": {
+          "0,1": 84
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 84,
+        "matched_cells": 84,
+        "row_and_column_displacements": {
+          "0,-1": 72,
+          "0,0": 12
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_x_channel": {
+        "occupied_cells": 84,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 84,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "checks": {
+        "all_cells_found_in_the_other_channel": true,
+        "no_cell_found_in_the_same_channel": true,
+        "presence_channels_follow": true,
+        "x_channel_moves_one_column_right": true,
+        "z_channel_cells_in_place": 12,
+        "z_channel_cells_one_column_left": 72
+      }
+    },
+    {
+      "source_orientation": "O3",
+      "target_orientation": "O1",
+      "code_distance": 13,
+      "basis": "Z",
+      "target_basis": "X",
+      "syndrome_cells_per_type": 84,
+      "x_channel_to_z_channel": {
+        "occupied_cells": 84,
+        "matched_cells": 84,
+        "row_and_column_displacements": {
+          "0,1": 84
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 84,
+        "matched_cells": 84,
+        "row_and_column_displacements": {
+          "0,-1": 72,
+          "0,0": 12
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_x_channel": {
+        "occupied_cells": 84,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 84,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "checks": {
+        "all_cells_found_in_the_other_channel": true,
+        "no_cell_found_in_the_same_channel": true,
+        "presence_channels_follow": true,
+        "x_channel_moves_one_column_right": true,
+        "z_channel_cells_in_place": 12,
+        "z_channel_cells_one_column_left": 72
+      }
+    },
+    {
+      "source_orientation": "O2",
+      "target_orientation": "O4",
+      "code_distance": 3,
+      "basis": "X",
+      "target_basis": "Z",
+      "syndrome_cells_per_type": 4,
+      "x_channel_to_z_channel": {
+        "occupied_cells": 4,
+        "matched_cells": 4,
+        "row_and_column_displacements": {
+          "0,1": 4
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 4,
+        "matched_cells": 4,
+        "row_and_column_displacements": {
+          "0,0": 2,
+          "0,-1": 2
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_x_channel": {
+        "occupied_cells": 4,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 4,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "checks": {
+        "all_cells_found_in_the_other_channel": true,
+        "no_cell_found_in_the_same_channel": true,
+        "presence_channels_follow": true,
+        "x_channel_moves_one_column_right": true,
+        "z_channel_cells_in_place": 2,
+        "z_channel_cells_one_column_left": 2
+      }
+    },
+    {
+      "source_orientation": "O2",
+      "target_orientation": "O4",
+      "code_distance": 3,
+      "basis": "Z",
+      "target_basis": "X",
+      "syndrome_cells_per_type": 4,
+      "x_channel_to_z_channel": {
+        "occupied_cells": 4,
+        "matched_cells": 4,
+        "row_and_column_displacements": {
+          "0,1": 4
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 4,
+        "matched_cells": 4,
+        "row_and_column_displacements": {
+          "0,0": 2,
+          "0,-1": 2
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_x_channel": {
+        "occupied_cells": 4,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 4,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "checks": {
+        "all_cells_found_in_the_other_channel": true,
+        "no_cell_found_in_the_same_channel": true,
+        "presence_channels_follow": true,
+        "x_channel_moves_one_column_right": true,
+        "z_channel_cells_in_place": 2,
+        "z_channel_cells_one_column_left": 2
+      }
+    },
+    {
+      "source_orientation": "O2",
+      "target_orientation": "O4",
+      "code_distance": 5,
+      "basis": "X",
+      "target_basis": "Z",
+      "syndrome_cells_per_type": 12,
+      "x_channel_to_z_channel": {
+        "occupied_cells": 12,
+        "matched_cells": 12,
+        "row_and_column_displacements": {
+          "0,1": 12
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 12,
+        "matched_cells": 12,
+        "row_and_column_displacements": {
+          "0,0": 4,
+          "0,-1": 8
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_x_channel": {
+        "occupied_cells": 12,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 12,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "checks": {
+        "all_cells_found_in_the_other_channel": true,
+        "no_cell_found_in_the_same_channel": true,
+        "presence_channels_follow": true,
+        "x_channel_moves_one_column_right": true,
+        "z_channel_cells_in_place": 4,
+        "z_channel_cells_one_column_left": 8
+      }
+    },
+    {
+      "source_orientation": "O2",
+      "target_orientation": "O4",
+      "code_distance": 5,
+      "basis": "Z",
+      "target_basis": "X",
+      "syndrome_cells_per_type": 12,
+      "x_channel_to_z_channel": {
+        "occupied_cells": 12,
+        "matched_cells": 12,
+        "row_and_column_displacements": {
+          "0,1": 12
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 12,
+        "matched_cells": 12,
+        "row_and_column_displacements": {
+          "0,0": 4,
+          "0,-1": 8
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_x_channel": {
+        "occupied_cells": 12,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 12,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "checks": {
+        "all_cells_found_in_the_other_channel": true,
+        "no_cell_found_in_the_same_channel": true,
+        "presence_channels_follow": true,
+        "x_channel_moves_one_column_right": true,
+        "z_channel_cells_in_place": 4,
+        "z_channel_cells_one_column_left": 8
+      }
+    },
+    {
+      "source_orientation": "O2",
+      "target_orientation": "O4",
+      "code_distance": 7,
+      "basis": "X",
+      "target_basis": "Z",
+      "syndrome_cells_per_type": 24,
+      "x_channel_to_z_channel": {
+        "occupied_cells": 24,
+        "matched_cells": 24,
+        "row_and_column_displacements": {
+          "0,1": 24
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 24,
+        "matched_cells": 24,
+        "row_and_column_displacements": {
+          "0,0": 6,
+          "0,-1": 18
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_x_channel": {
+        "occupied_cells": 24,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 24,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "checks": {
+        "all_cells_found_in_the_other_channel": true,
+        "no_cell_found_in_the_same_channel": true,
+        "presence_channels_follow": true,
+        "x_channel_moves_one_column_right": true,
+        "z_channel_cells_in_place": 6,
+        "z_channel_cells_one_column_left": 18
+      }
+    },
+    {
+      "source_orientation": "O2",
+      "target_orientation": "O4",
+      "code_distance": 7,
+      "basis": "Z",
+      "target_basis": "X",
+      "syndrome_cells_per_type": 24,
+      "x_channel_to_z_channel": {
+        "occupied_cells": 24,
+        "matched_cells": 24,
+        "row_and_column_displacements": {
+          "0,1": 24
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 24,
+        "matched_cells": 24,
+        "row_and_column_displacements": {
+          "0,0": 6,
+          "0,-1": 18
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_x_channel": {
+        "occupied_cells": 24,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 24,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "checks": {
+        "all_cells_found_in_the_other_channel": true,
+        "no_cell_found_in_the_same_channel": true,
+        "presence_channels_follow": true,
+        "x_channel_moves_one_column_right": true,
+        "z_channel_cells_in_place": 6,
+        "z_channel_cells_one_column_left": 18
+      }
+    },
+    {
+      "source_orientation": "O2",
+      "target_orientation": "O4",
+      "code_distance": 9,
+      "basis": "X",
+      "target_basis": "Z",
+      "syndrome_cells_per_type": 40,
+      "x_channel_to_z_channel": {
+        "occupied_cells": 40,
+        "matched_cells": 40,
+        "row_and_column_displacements": {
+          "0,1": 40
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 40,
+        "matched_cells": 40,
+        "row_and_column_displacements": {
+          "0,0": 8,
+          "0,-1": 32
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_x_channel": {
+        "occupied_cells": 40,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 40,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "checks": {
+        "all_cells_found_in_the_other_channel": true,
+        "no_cell_found_in_the_same_channel": true,
+        "presence_channels_follow": true,
+        "x_channel_moves_one_column_right": true,
+        "z_channel_cells_in_place": 8,
+        "z_channel_cells_one_column_left": 32
+      }
+    },
+    {
+      "source_orientation": "O2",
+      "target_orientation": "O4",
+      "code_distance": 9,
+      "basis": "Z",
+      "target_basis": "X",
+      "syndrome_cells_per_type": 40,
+      "x_channel_to_z_channel": {
+        "occupied_cells": 40,
+        "matched_cells": 40,
+        "row_and_column_displacements": {
+          "0,1": 40
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 40,
+        "matched_cells": 40,
+        "row_and_column_displacements": {
+          "0,0": 8,
+          "0,-1": 32
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_x_channel": {
+        "occupied_cells": 40,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 40,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "checks": {
+        "all_cells_found_in_the_other_channel": true,
+        "no_cell_found_in_the_same_channel": true,
+        "presence_channels_follow": true,
+        "x_channel_moves_one_column_right": true,
+        "z_channel_cells_in_place": 8,
+        "z_channel_cells_one_column_left": 32
+      }
+    },
+    {
+      "source_orientation": "O2",
+      "target_orientation": "O4",
+      "code_distance": 11,
+      "basis": "X",
+      "target_basis": "Z",
+      "syndrome_cells_per_type": 60,
+      "x_channel_to_z_channel": {
+        "occupied_cells": 60,
+        "matched_cells": 60,
+        "row_and_column_displacements": {
+          "0,1": 60
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 60,
+        "matched_cells": 60,
+        "row_and_column_displacements": {
+          "0,0": 10,
+          "0,-1": 50
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_x_channel": {
+        "occupied_cells": 60,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 60,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "checks": {
+        "all_cells_found_in_the_other_channel": true,
+        "no_cell_found_in_the_same_channel": true,
+        "presence_channels_follow": true,
+        "x_channel_moves_one_column_right": true,
+        "z_channel_cells_in_place": 10,
+        "z_channel_cells_one_column_left": 50
+      }
+    },
+    {
+      "source_orientation": "O2",
+      "target_orientation": "O4",
+      "code_distance": 11,
+      "basis": "Z",
+      "target_basis": "X",
+      "syndrome_cells_per_type": 60,
+      "x_channel_to_z_channel": {
+        "occupied_cells": 60,
+        "matched_cells": 60,
+        "row_and_column_displacements": {
+          "0,1": 60
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 60,
+        "matched_cells": 60,
+        "row_and_column_displacements": {
+          "0,0": 10,
+          "0,-1": 50
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_x_channel": {
+        "occupied_cells": 60,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 60,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "checks": {
+        "all_cells_found_in_the_other_channel": true,
+        "no_cell_found_in_the_same_channel": true,
+        "presence_channels_follow": true,
+        "x_channel_moves_one_column_right": true,
+        "z_channel_cells_in_place": 10,
+        "z_channel_cells_one_column_left": 50
+      }
+    },
+    {
+      "source_orientation": "O2",
+      "target_orientation": "O4",
+      "code_distance": 13,
+      "basis": "X",
+      "target_basis": "Z",
+      "syndrome_cells_per_type": 84,
+      "x_channel_to_z_channel": {
+        "occupied_cells": 84,
+        "matched_cells": 84,
+        "row_and_column_displacements": {
+          "0,1": 84
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 84,
+        "matched_cells": 84,
+        "row_and_column_displacements": {
+          "0,0": 12,
+          "0,-1": 72
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_x_channel": {
+        "occupied_cells": 84,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 84,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "checks": {
+        "all_cells_found_in_the_other_channel": true,
+        "no_cell_found_in_the_same_channel": true,
+        "presence_channels_follow": true,
+        "x_channel_moves_one_column_right": true,
+        "z_channel_cells_in_place": 12,
+        "z_channel_cells_one_column_left": 72
+      }
+    },
+    {
+      "source_orientation": "O2",
+      "target_orientation": "O4",
+      "code_distance": 13,
+      "basis": "Z",
+      "target_basis": "X",
+      "syndrome_cells_per_type": 84,
+      "x_channel_to_z_channel": {
+        "occupied_cells": 84,
+        "matched_cells": 84,
+        "row_and_column_displacements": {
+          "0,1": 84
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 84,
+        "matched_cells": 84,
+        "row_and_column_displacements": {
+          "0,0": 12,
+          "0,-1": 72
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_x_channel": {
+        "occupied_cells": 84,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 84,
+        "matched_cells": 0,
+        "row_and_column_displacements": {},
+        "presence_weights_agree": null
+      },
+      "checks": {
+        "all_cells_found_in_the_other_channel": true,
+        "no_cell_found_in_the_same_channel": true,
+        "presence_channels_follow": true,
+        "x_channel_moves_one_column_right": true,
+        "z_channel_cells_in_place": 12,
+        "z_channel_cells_one_column_left": 72
+      }
+    }
+  ],
+  "summary": {
+    "comparisons": 24,
+    "all_cells_found_in_the_other_channel": 24,
+    "no_cell_found_in_the_same_channel": 24,
+    "presence_channels_follow": 24,
+    "x_channel_moves_one_column_right": 24,
+    "z_channel_boundary_cells_in_place_and_others_one_column_left": 24
+  }
+}

@@ -1,0 +1,287 @@
+{
+  "date": "2026-12-02",
+  "environment": {
+    "repository_commit": "12bbeb13c5cfc1a064171ac91b07aea61f2eaae8",
+    "python_version": "3.11.16",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "processor": "Apple M3 Pro",
+    "logical_cores": 11,
+    "torch_threads": 5,
+    "cuda_available": false,
+    "package_versions": {
+      "torch": "2.15.0",
+      "stim": "1.16.0",
+      "pymatching": "2.4.0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "safetensors": "0.8.0",
+      "hydra-core": "1.3.8",
+      "qiskit": "2.6.2",
+      "qiskit-aer": "0.18.4"
+    }
+  },
+  "example_samples": {
+    "settings": {
+      "code_distance": 7,
+      "syndrome_rounds": 7,
+      "orientation": "O1",
+      "physical_error_rate": 0.003,
+      "preparation_and_measurement_factor": 1.0,
+      "noise_model_parameters": {
+        "p_prep_X": 0.002,
+        "p_prep_Z": 0.002,
+        "p_meas_X": 0.002,
+        "p_meas_Z": 0.002,
+        "p_idle_cnot_X": 0.001,
+        "p_idle_cnot_Y": 0.001,
+        "p_idle_cnot_Z": 0.001,
+        "p_idle_spam_X": 0.001996,
+        "p_idle_spam_Y": 0.001996,
+        "p_idle_spam_Z": 0.001996,
+        "p_cnot_IX": 0.0002,
+        "p_cnot_IY": 0.0002,
+        "p_cnot_IZ": 0.0002,
+        "p_cnot_XI": 0.0002,
+        "p_cnot_XX": 0.0002,
+        "p_cnot_XY": 0.0002,
+        "p_cnot_XZ": 0.0002,
+        "p_cnot_YI": 0.0002,
+        "p_cnot_YX": 0.0002,
+        "p_cnot_YY": 0.0002,
+        "p_cnot_YZ": 0.0002,
+        "p_cnot_ZI": 0.0002,
+        "p_cnot_ZX": 0.0002,
+        "p_cnot_ZY": 0.0002,
+        "p_cnot_ZZ": 0.0002
+      }
+    },
+    "shots_per_basis": 262144,
+    "detector_count": 336,
+    "sha256": {
+      "X": "fd6e3572b03edb53249ca0294d91929f18d050ee37c065698a1fad50c9479273",
+      "Z": "8e6c5bb8e51a0fce707b9821218073c01183832f2b102ab0b59d3ac625112cee"
+    },
+    "noise_model_sha256": "94753bfb8ff82aaccfb9a4bab40f1c8e1f565d05cb9c78bff8acab3389b27d7a",
+    "generation_wall_seconds": 7.7
+  },
+  "example_pymatching_only": {
+    "per_basis": {
+      "X": {
+        "logical_errors": 745,
+        "shots": 262144,
+        "logical_error_rate": 0.002841949462890625,
+        "wilson_95_interval": [
+          0.0026453228552560477,
+          0.003053146567599578
+        ]
+      },
+      "Z": {
+        "logical_errors": 683,
+        "shots": 262144,
+        "logical_error_rate": 0.002605438232421875,
+        "wilson_95_interval": [
+          0.0024174497342774365,
+          0.00280800415921142
+        ]
+      }
+    },
+    "logical_errors": 1428,
+    "shots": 524288,
+    "logical_error_rate": 0.00272369384765625,
+    "wilson_95_interval": [
+      0.0025862158495224405,
+      0.002868458880611261
+    ],
+    "published_logical_error_rate": 0.002678,
+    "published_errors_implied": 1404,
+    "published_shots": 524288,
+    "test": "two-sided pooled two-proportion z-test",
+    "significance_level": 0.05,
+    "p_value": 0.6515587060772001,
+    "rates_agree": true
+  },
+  "rebuilt_circuit_differing_predictions": {
+    "X": 0,
+    "Z": 0
+  },
+  "observable_shuffle_test_pymatching_only": {
+    "shuffled": {
+      "X": {
+        "observables_changed": 112526,
+        "predictions_changed": 0,
+        "shots": 262144
+      },
+      "Z": {
+        "observables_changed": 112484,
+        "predictions_changed": 0,
+        "shots": 262144
+      }
+    },
+    "blinded": {
+      "X": {
+        "observables_changed": 81262,
+        "predictions_changed": 0,
+        "shots": 262144
+      },
+      "Z": {
+        "observables_changed": 81759,
+        "predictions_changed": 0,
+        "shots": 262144
+      }
+    }
+  },
+  "precision_comparison": {
+    "architecture": "fast_architecture",
+    "code_distance": 7,
+    "shots": 32,
+    "half_precision_milliseconds_per_shot": 93.69729558966355,
+    "full_precision_milliseconds_per_shot": 1.8308880316908471,
+    "ratio": 51.175874203040685
+  },
+  "timing": {
+    "shots_per_basis": 10000,
+    "precision": "full precision (32-bit floats), CPU",
+    "batch_size": 2048,
+    "weights": "untrained, released architectures",
+    "rows": [
+      {
+        "code_distance": 3,
+        "arm": "pymatching_only",
+        "shots": 20000,
+        "predictions_returned": 20000,
+        "wall_seconds": 3.1939250831492245,
+        "cpu_seconds": 3.1768239999999954,
+        "wall_milliseconds_per_shot": 0.15969625415746122,
+        "cpu_milliseconds_per_shot": 0.15884119999999977
+      },
+      {
+        "code_distance": 3,
+        "arm": "fast_architecture",
+        "shots": 20000,
+        "predictions_returned": 20000,
+        "wall_seconds": 5.970290333963931,
+        "cpu_seconds": 16.323723,
+        "wall_milliseconds_per_shot": 0.29851451669819656,
+        "cpu_milliseconds_per_shot": 0.81618615
+      },
+      {
+        "code_distance": 3,
+        "arm": "accurate_architecture",
+        "shots": 20000,
+        "predictions_returned": 20000,
+        "wall_seconds": 7.925912208855152,
+        "cpu_seconds": 26.076794000000014,
+        "wall_milliseconds_per_shot": 0.39629561044275763,
+        "cpu_milliseconds_per_shot": 1.3038397000000006
+      },
+      {
+        "code_distance": 3,
+        "arm": "correlated_pymatching",
+        "shots": 20000,
+        "predictions_returned": 20000,
+        "wall_seconds": 0.005033625056967139,
+        "cpu_seconds": 0.005037999999998988,
+        "wall_milliseconds_per_shot": 0.00025168125284835696,
+        "cpu_milliseconds_per_shot": 0.00025189999999994936
+      },
+      {
+        "code_distance": 5,
+        "arm": "pymatching_only",
+        "shots": 20000,
+        "predictions_returned": 20000,
+        "wall_seconds": 3.1745555840898305,
+        "cpu_seconds": 3.1787179999999884,
+        "wall_milliseconds_per_shot": 0.15872777920449155,
+        "cpu_milliseconds_per_shot": 0.1589358999999994
+      },
+      {
+        "code_distance": 5,
+        "arm": "fast_architecture",
+        "shots": 20000,
+        "predictions_returned": 20000,
+        "wall_seconds": 12.022967749973759,
+        "cpu_seconds": 45.747403999999996,
+        "wall_milliseconds_per_shot": 0.601148387498688,
+        "cpu_milliseconds_per_shot": 2.2873702
+      },
+      {
+        "code_distance": 5,
+        "arm": "accurate_architecture",
+        "shots": 20000,
+        "predictions_returned": 20000,
+        "wall_seconds": 18.26355616701767,
+        "cpu_seconds": 76.671094,
+        "wall_milliseconds_per_shot": 0.9131778083508835,
+        "cpu_milliseconds_per_shot": 3.8335546999999996
+      },
+      {
+        "code_distance": 5,
+        "arm": "correlated_pymatching",
+        "shots": 20000,
+        "predictions_returned": 20000,
+        "wall_seconds": 0.0443032500334084,
+        "cpu_seconds": 0.044318000000000524,
+        "wall_milliseconds_per_shot": 0.00221516250167042,
+        "cpu_milliseconds_per_shot": 0.0022159000000000263
+      },
+      {
+        "code_distance": 7,
+        "arm": "pymatching_only",
+        "shots": 20000,
+        "predictions_returned": 20000,
+        "wall_seconds": 3.30486616701819,
+        "cpu_seconds": 3.3568379999999998,
+        "wall_milliseconds_per_shot": 0.1652433083509095,
+        "cpu_milliseconds_per_shot": 0.1678419
+      },
+      {
+        "code_distance": 7,
+        "arm": "fast_architecture",
+        "shots": 20000,
+        "predictions_returned": 20000,
+        "wall_seconds": 69.42553770891391,
+        "cpu_seconds": 203.14110300000002,
+        "wall_milliseconds_per_shot": 3.471276885445695,
+        "cpu_milliseconds_per_shot": 10.15705515
+      },
+      {
+        "code_distance": 7,
+        "arm": "accurate_architecture",
+        "shots": 20000,
+        "predictions_returned": 20000,
+        "wall_seconds": 125.52730770781636,
+        "cpu_seconds": 361.256874,
+        "wall_milliseconds_per_shot": 6.276365385390818,
+        "cpu_milliseconds_per_shot": 18.0628437
+      },
+      {
+        "code_distance": 7,
+        "arm": "correlated_pymatching",
+        "shots": 20000,
+        "predictions_returned": 20000,
+        "wall_seconds": 0.14835512498393655,
+        "cpu_seconds": 0.14671900000000093,
+        "wall_milliseconds_per_shot": 0.007417756249196827,
+        "cpu_milliseconds_per_shot": 0.007335950000000046
+      }
+    ]
+  },
+  "plan_cost_estimates": {
+    "first 262144, second 262144, second question with Fast and Accurate": {
+      "cpu_hours": 30.965200511886223,
+      "wall_hours": 10.381332165144181
+    },
+    "first 262144, second 262144, second question with Fast only": {
+      "cpu_hours": 18.20962392928711,
+      "wall_hours": 6.193119696299235
+    },
+    "first 262144, second 131072, second question with Fast and Accurate": {
+      "cpu_hours": 20.86474751089778,
+      "wall_hours": 7.003876886966283
+    },
+    "first 262144, second 131072, second question with Fast only": {
+      "cpu_hours": 14.48695921959822,
+      "wall_hours": 4.909770652543811
+    }
+  }
+}

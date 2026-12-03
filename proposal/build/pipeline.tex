@@ -1,0 +1,34 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners, align=center, font=\small, minimum height=2.3em, inner sep=5pt, fill=white},
+  eval/.style={draw, dashed, rounded corners, align=center, font=\small, minimum height=2.3em, inner sep=5pt},
+  arr/.style={-{Latex[length=2mm]}},
+  node distance=0.6cm and 0.7cm]
+  \node[box] (stim) {Stim memory experiment\\$d$, $T{=}d$ rounds, error rate $p$\\(NVIDIA circuit and noise)};
+  \coordinate (split) at ($(stim.east)+(0.9,0)$);
+  \node[box, right=1.6cm of stim, yshift=1.0cm] (pm1) {PyMatching};
+  \node[box, right=1.6cm of stim, yshift=-1.0cm] (ising) {Ising CNN\\pre-decoder};
+  \node[box, right=of ising] (pm2) {PyMatching on\\residual detectors};
+  \node[box, right=of pm2] (xor) {combine\\(XOR)};
+  \node[box, right=of xor] (pred2) {prediction A2 / A3};
+  \node[box] (pred1) at (pred2 |- pm1) {prediction A1};
+  \node[eval, below=1.0cm of pred2] (cmp) {compare per shot:\\logical error or not};
+  \node[eval] (obs) at (stim |- cmp) {recorded observable flip\\(evaluator only)};
+  \draw (stim.east) -- node[above, font=\scriptsize] {detectors} (split);
+  \draw[arr] (split) |- (pm1);
+  \draw[arr] (split) |- (ising);
+  \draw[arr] (pm1) -- (pred1);
+  \draw[arr] (ising) -- (pm2);
+  \draw[arr] (pm2) -- (xor);
+  \draw[arr] (ising.north) -- ++(0,0.4) -| node[pos=0.25, above, font=\scriptsize] {correction bit} (xor.north);
+  \draw[arr] (xor) -- (pred2);
+  \draw[arr] (stim) -- (obs);
+  \draw[arr] (obs) -- (cmp);
+  \draw[arr] (pred2) -- (cmp);
+  \draw[arr] (pred1.east) -- ++(0.45,0) |- (cmp.east);
+\end{tikzpicture}
+\end{document}

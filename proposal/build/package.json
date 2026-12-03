@@ -1,0 +1,13 @@
+{
+  "name": "proposal-build",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Builds proposal/proposal.docx",
+  "scripts": {
+    "build": "node build.js ../proposal.docx"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "docx": "^9.15.4"
+  }
+}
