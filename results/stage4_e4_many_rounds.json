@@ -1,0 +1,2287 @@
+{
+  "date": "2026-12-03",
+  "protocol": "docs/protocol/decoder_extensions_v2.md",
+  "manifest": "configs/2026-12-03_decoder_second_extensions_manifest_v2.json",
+  "status": "extension beyond the proposal",
+  "validity": {
+    "d13_p0.003_O1_factor1_rounds104/pymatching_only": {
+      "present": true,
+      "valid": true,
+      "reasons": [],
+      "wall_seconds": 55.64169137110002,
+      "cpu_seconds": 93.365821
+    },
+    "d13_p0.003_O1_factor1_rounds104/ising_fast": {
+      "present": true,
+      "valid": true,
+      "reasons": [],
+      "wall_seconds": 1894.736523247091,
+      "cpu_seconds": 12709.001822
+    },
+    "d13_p0.003_O1_factor1_rounds104/ising_accurate": {
+      "present": true,
+      "valid": true,
+      "reasons": [],
+      "wall_seconds": 3115.028482319787,
+      "cpu_seconds": 21336.087423999998
+    },
+    "d13_p0.003_O1_factor1_rounds104_part2/pymatching_only": {
+      "present": true,
+      "valid": true,
+      "reasons": [],
+      "wall_seconds": 46.25884590786882,
+      "cpu_seconds": 79.56596199999998
+    },
+    "d13_p0.003_O1_factor1_rounds104_part2/ising_fast": {
+      "present": true,
+      "valid": true,
+      "reasons": [],
+      "wall_seconds": 1520.4213562291116,
+      "cpu_seconds": 10605.762831
+    },
+    "d13_p0.003_O1_factor1_rounds104_part2/ising_accurate": {
+      "present": true,
+      "valid": true,
+      "reasons": [],
+      "wall_seconds": 2850.2443125690334,
+      "cpu_seconds": 20632.04536
+    },
+    "d13_p0.003_O1_factor1_rounds104_part3/pymatching_only": {
+      "present": true,
+      "valid": true,
+      "reasons": [],
+      "wall_seconds": 45.62956052203663,
+      "cpu_seconds": 77.528296
+    },
+    "d13_p0.003_O1_factor1_rounds104_part3/ising_fast": {
+      "present": true,
+      "valid": true,
+      "reasons": [],
+      "wall_seconds": 1698.6690880889073,
+      "cpu_seconds": 11814.284968
+    },
+    "d13_p0.003_O1_factor1_rounds104_part3/ising_accurate": {
+      "present": true,
+      "valid": true,
+      "reasons": [],
+      "wall_seconds": 3098.230865502963,
+      "cpu_seconds": 21571.057809
+    },
+    "d13_p0.003_O1_factor1_rounds104_part4/pymatching_only": {
+      "present": true,
+      "valid": true,
+      "reasons": [],
+      "wall_seconds": 46.64719903189689,
+      "cpu_seconds": 83.776048
+    },
+    "d13_p0.003_O1_factor1_rounds104_part4/ising_fast": {
+      "present": true,
+      "valid": true,
+      "reasons": [],
+      "wall_seconds": 1599.4152495721355,
+      "cpu_seconds": 11311.163035
+    },
+    "d13_p0.003_O1_factor1_rounds104_part4/ising_accurate": {
+      "present": true,
+      "valid": true,
+      "reasons": [],
+      "wall_seconds": 3394.0978081300855,
+      "cpu_seconds": 22660.671806
+    },
+    "d13_p0.006_O1_factor1_rounds104/pymatching_only": {
+      "present": true,
+      "valid": true,
+      "reasons": [],
+      "wall_seconds": 104.46018682676367,
+      "cpu_seconds": 143.36186
+    },
+    "d13_p0.006_O1_factor1_rounds104/ising_fast": {
+      "present": true,
+      "valid": true,
+      "reasons": [],
+      "wall_seconds": 12665.665166374994,
+      "cpu_seconds": 83428.25852999999
+    },
+    "d13_p0.006_O1_factor1_rounds104/ising_accurate": {
+      "present": true,
+      "valid": true,
+      "reasons": [],
+      "wall_seconds": 22302.07051653322,
+      "cpu_seconds": 147422.07127299998
+    }
+  },
+  "basis_rule": {
+    "ising_accurate_against_pymatching_only": {
+      "d13_p0.003_O1_factor1_rounds104": {
+        "statement": "the first arm has the lower error rate",
+        "verdict": "confirmed",
+        "bases": [
+          "improvement",
+          "improvement"
+        ]
+      },
+      "d13_p0.006_O1_factor1_rounds104": {
+        "statement": "the first arm has the lower error rate",
+        "verdict": "confirmed",
+        "bases": [
+          "improvement",
+          "improvement"
+        ]
+      }
+    },
+    "ising_fast_against_pymatching_only": {
+      "d13_p0.003_O1_factor1_rounds104": {
+        "statement": "the first arm has the lower error rate",
+        "verdict": "undecided",
+        "bases": [
+          "no difference",
+          "no difference"
+        ]
+      },
+      "d13_p0.006_O1_factor1_rounds104": {
+        "statement": "the first arm has the lower error rate",
+        "verdict": "confirmed",
+        "bases": [
+          "improvement",
+          "improvement"
+        ]
+      }
+    },
+    "ising_fast_against_correlated_pymatching": {
+      "d13_p0.003_O1_factor1_rounds104": {
+        "statement": "the first arm has the lower error rate",
+        "verdict": "contradicted",
+        "bases": [
+          "deterioration",
+          "deterioration"
+        ]
+      },
+      "d13_p0.006_O1_factor1_rounds104": {
+        "statement": "the first arm has the lower error rate",
+        "verdict": "contradicted",
+        "bases": [
+          "deterioration",
+          "deterioration"
+        ]
+      }
+    },
+    "ising_accurate_against_correlated_pymatching": {
+      "d13_p0.003_O1_factor1_rounds104": {
+        "statement": "the first arm has the lower error rate",
+        "verdict": "contradicted",
+        "bases": [
+          "deterioration",
+          "deterioration"
+        ]
+      },
+      "d13_p0.006_O1_factor1_rounds104": {
+        "statement": "the first arm has the lower error rate",
+        "verdict": "contradicted",
+        "bases": [
+          "deterioration",
+          "deterioration"
+        ]
+      }
+    },
+    "ising_fast_correlated_against_correlated_pymatching": {
+      "d13_p0.003_O1_factor1_rounds104": {
+        "statement": "the first arm has the higher error rate",
+        "verdict": "confirmed",
+        "bases": [
+          "deterioration",
+          "deterioration"
+        ]
+      },
+      "d13_p0.006_O1_factor1_rounds104": {
+        "statement": "the first arm has the higher error rate",
+        "verdict": "confirmed",
+        "bases": [
+          "deterioration",
+          "deterioration"
+        ]
+      }
+    },
+    "ising_accurate_correlated_against_correlated_pymatching": {
+      "d13_p0.003_O1_factor1_rounds104": {
+        "statement": "the first arm has the higher error rate",
+        "verdict": "confirmed",
+        "bases": [
+          "deterioration",
+          "deterioration"
+        ]
+      },
+      "d13_p0.006_O1_factor1_rounds104": {
+        "statement": "the first arm has the higher error rate",
+        "verdict": "confirmed",
+        "bases": [
+          "deterioration",
+          "deterioration"
+        ]
+      }
+    }
+  },
+  "h6": {
+    "setting": "d13_p0.003_O1_factor1_rounds104",
+    "statement": "the first arm has the lower error rate",
+    "verdict": "confirmed",
+    "bases": [
+      "improvement",
+      "improvement"
+    ]
+  },
+  "improvement_ratios": {
+    "d13_p0.003_O1_factor1_rounds104/ising_accurate_against_pymatching_only": {
+      "both_bases": {
+        "first_arm_errors": 398,
+        "second_arm_errors": 650,
+        "improvement_ratio": 1.6331658291457287,
+        "interval_95": [
+          1.457142857142857,
+          1.8342541436464088
+        ],
+        "interval_excludes_one": true
+      },
+      "both_bases_per_round": {
+        "syndrome_rounds": 104,
+        "first_arm_rate_per_round": 1.4620548448862625e-05,
+        "second_arm_rate_per_round": 2.390059998419458e-05,
+        "per_round_ratio": 1.634726636130663,
+        "interval_95": [
+          1.4582036978037842,
+          1.8363549962555143
+        ]
+      },
+      "x_basis": {
+        "first_arm_errors": 190,
+        "second_arm_errors": 350,
+        "improvement_ratio": 1.8421052631578947,
+        "interval_95": [
+          1.5694444444444444,
+          2.181318681318681
+        ],
+        "interval_excludes_one": true
+      },
+      "x_basis_per_round": {
+        "syndrome_rounds": 104,
+        "first_arm_rate_per_round": 1.39583660035969e-05,
+        "second_arm_rate_per_round": 2.5743991201310212e-05,
+        "per_round_ratio": 1.8443413215183138,
+        "interval_95": [
+          1.5709089138281254,
+          2.1848783125209597
+        ]
+      }
+    },
+    "d13_p0.006_O1_factor1_rounds104/ising_accurate_against_pymatching_only": {
+      "both_bases": {
+        "first_arm_errors": 7806,
+        "second_arm_errors": 13035,
+        "improvement_ratio": 1.669869331283628,
+        "interval_95": [
+          1.631220864306413,
+          1.7093188574382836
+        ],
+        "interval_excludes_one": true
+      },
+      "both_bases_per_round": {
+        "syndrome_rounds": 104,
+        "first_arm_rate_per_round": 0.001306452514937495,
+        "second_arm_rate_per_round": 0.0024323340525179704,
+        "per_round_ratio": 1.8617852732552942,
+        "interval_95": [
+          1.810211497980231,
+          1.9146497818379864
+        ]
+      },
+      "x_basis": {
+        "first_arm_errors": 3898,
+        "second_arm_errors": 6506,
+        "improvement_ratio": 1.6690610569522832,
+        "interval_95": [
+          1.6142367906066537,
+          1.7247340425531914
+        ],
+        "interval_excludes_one": true
+      },
+      "x_basis_per_round": {
+        "syndrome_rounds": 104,
+        "first_arm_rate_per_round": 0.0013045319239325948,
+        "second_arm_rate_per_round": 0.0024267608735692447,
+        "per_round_ratio": 1.8602541103429797,
+        "interval_95": [
+          1.7867577267782342,
+          1.9351625680831483
+        ]
+      }
+    },
+    "d13_p0.003_O1_factor1_rounds104/ising_fast_against_pymatching_only": {
+      "both_bases": {
+        "first_arm_errors": 620,
+        "second_arm_errors": 650,
+        "improvement_ratio": 1.0483870967741935,
+        "interval_95": [
+          0.947136563876652,
+          1.1610169491525424
+        ],
+        "interval_excludes_one": false
+      },
+      "both_bases_per_round": {
+        "syndrome_rounds": 104,
+        "first_arm_rate_per_round": 2.2794901179901128e-05,
+        "second_arm_rate_per_round": 2.390059998419458e-05,
+        "per_round_ratio": 1.0485064091994563,
+        "interval_95": [
+          0.9470072095302483,
+          1.1614354201839299
+        ]
+      },
+      "x_basis": {
+        "first_arm_errors": 316,
+        "second_arm_errors": 350,
+        "improvement_ratio": 1.1075949367088607,
+        "interval_95": [
+          0.9631901840490797,
+          1.2727272727272727
+        ],
+        "interval_excludes_one": false
+      },
+      "x_basis_per_round": {
+        "syndrome_rounds": 104,
+        "first_arm_rate_per_round": 2.3237150478749857e-05,
+        "second_arm_rate_per_round": 2.5743991201310212e-05,
+        "per_round_ratio": 1.1078807285279164,
+        "interval_95": [
+          0.9631024970080319,
+          1.2736263718689786
+        ]
+      }
+    },
+    "d13_p0.006_O1_factor1_rounds104/ising_fast_against_pymatching_only": {
+      "both_bases": {
+        "first_arm_errors": 10621,
+        "second_arm_errors": 13035,
+        "improvement_ratio": 1.227285566330854,
+        "interval_95": [
+          1.2021316033364227,
+          1.25342596117244
+        ],
+        "interval_excludes_one": true
+      },
+      "both_bases_per_round": {
+        "syndrome_rounds": 104,
+        "first_arm_rate_per_round": 0.0018798724960059077,
+        "second_arm_rate_per_round": 0.0024323340525179704,
+        "per_round_ratio": 1.2938824615423952,
+        "interval_95": [
+          1.260454161362131,
+          1.3286558340988646
+        ]
+      },
+      "x_basis": {
+        "first_arm_errors": 5358,
+        "second_arm_errors": 6506,
+        "improvement_ratio": 1.2142590518850318,
+        "interval_95": [
+          1.1795636770464293,
+          1.2510082581140771
+        ],
+        "interval_excludes_one": true
+      },
+      "x_basis_per_round": {
+        "syndrome_rounds": 104,
+        "first_arm_rate_per_round": 0.0019004614177021706,
+        "second_arm_rate_per_round": 0.0024267608735692447,
+        "per_round_ratio": 1.2769324601724448,
+        "interval_95": [
+          1.2314159026514173,
+          1.325650541671136
+        ]
+      }
+    },
+    "d13_p0.003_O1_factor1_rounds104/ising_fast_against_correlated_pymatching": {
+      "both_bases": {
+        "first_arm_errors": 620,
+        "second_arm_errors": 87,
+        "improvement_ratio": 0.1403225806451613,
+        "interval_95": [
+          0.1116584564860427,
+          0.17114093959731544
+        ],
+        "interval_excludes_one": true
+      },
+      "both_bases_per_round": {
+        "syndrome_rounds": 104,
+        "first_arm_rate_per_round": 2.2794901179901128e-05,
+        "second_arm_rate_per_round": 3.1921903321796563e-06,
+        "per_round_ratio": 0.1400396653175358,
+        "interval_95": [
+          0.11142997941271943,
+          0.1708182445346737
+        ]
+      },
+      "x_basis": {
+        "first_arm_errors": 316,
+        "second_arm_errors": 48,
+        "improvement_ratio": 0.1518987341772152,
+        "interval_95": [
+          0.1111111111111111,
+          0.1972318339100346
+        ],
+        "interval_excludes_one": true
+      },
+      "x_basis_per_round": {
+        "syndrome_rounds": 104,
+        "first_arm_rate_per_round": 2.3237150478749857e-05,
+        "second_arm_rate_per_round": 3.5225367596702917e-06,
+        "per_round_ratio": 0.15159073669086992,
+        "interval_95": [
+          0.11088249237914412,
+          0.19688562949605962
+        ]
+      }
+    },
+    "d13_p0.006_O1_factor1_rounds104/ising_fast_against_correlated_pymatching": {
+      "both_bases": {
+        "first_arm_errors": 10621,
+        "second_arm_errors": 4572,
+        "improvement_ratio": 0.43046794087185763,
+        "interval_95": [
+          0.417771509167842,
+          0.4432979841406325
+        ],
+        "interval_excludes_one": true
+      },
+      "both_bases_per_round": {
+        "syndrome_rounds": 104,
+        "first_arm_rate_per_round": 0.0018798724960059077,
+        "second_arm_rate_per_round": 0.0007219413057443225,
+        "per_round_ratio": 0.38403737874680505,
+        "interval_95": [
+          0.3715429290955891,
+          0.39679875311773616
+        ]
+      },
+      "x_basis": {
+        "first_arm_errors": 5358,
+        "second_arm_errors": 2266,
+        "improvement_ratio": 0.4229189996267264,
+        "interval_95": [
+          0.4054548782720117,
+          0.44112611755754233
+        ],
+        "interval_excludes_one": true
+      },
+      "x_basis_per_round": {
+        "syndrome_rounds": 104,
+        "first_arm_rate_per_round": 0.0019004614177021706,
+        "second_arm_rate_per_round": 0.0007151355443489327,
+        "per_round_ratio": 0.3762957446479477,
+        "interval_95": [
+          0.3588702496186242,
+          0.39443125180637956
+        ]
+      }
+    },
+    "d13_p0.003_O1_factor1_rounds104/ising_accurate_against_correlated_pymatching": {
+      "both_bases": {
+        "first_arm_errors": 398,
+        "second_arm_errors": 87,
+        "improvement_ratio": 0.2185929648241206,
+        "interval_95": [
+          0.17349397590361446,
+          0.26756756756756755
+        ],
+        "interval_excludes_one": true
+      },
+      "both_bases_per_round": {
+        "syndrome_rounds": 104,
+        "first_arm_rate_per_round": 1.4620548448862625e-05,
+        "second_arm_rate_per_round": 3.1921903321796563e-06,
+        "per_round_ratio": 0.21833588140313478,
+        "interval_95": [
+          0.1732689499926478,
+          0.2672933526930951
+        ]
+      },
+      "x_basis": {
+        "first_arm_errors": 190,
+        "second_arm_errors": 48,
+        "improvement_ratio": 0.25263157894736843,
+        "interval_95": [
+          0.18446601941747573,
+          0.3314285714285714
+        ],
+        "interval_excludes_one": true
+      },
+      "x_basis_per_round": {
+        "syndrome_rounds": 104,
+        "first_arm_rate_per_round": 1.39583660035969e-05,
+        "second_arm_rate_per_round": 3.5225367596702917e-06,
+        "per_round_ratio": 0.2523602518204908,
+        "interval_95": [
+          0.1842316414509144,
+          0.33113526587856257
+        ]
+      }
+    },
+    "d13_p0.006_O1_factor1_rounds104/ising_accurate_against_correlated_pymatching": {
+      "both_bases": {
+        "first_arm_errors": 7806,
+        "second_arm_errors": 4572,
+        "improvement_ratio": 0.5857033051498847,
+        "interval_95": [
+          0.567923322683706,
+          0.6033782899044128
+        ],
+        "interval_excludes_one": true
+      },
+      "both_bases_per_round": {
+        "syndrome_rounds": 104,
+        "first_arm_rate_per_round": 0.001306452514937495,
+        "second_arm_rate_per_round": 0.0007219413057443225,
+        "per_round_ratio": 0.5525966673031836,
+        "interval_95": [
+          0.5341981292038605,
+          0.5709407859941467
+        ]
+      },
+      "x_basis": {
+        "first_arm_errors": 3898,
+        "second_arm_errors": 2266,
+        "improvement_ratio": 0.5813237557721909,
+        "interval_95": [
+          0.556984821198868,
+          0.6062003586984371
+        ],
+        "interval_excludes_one": true
+      },
+      "x_basis_per_round": {
+        "syndrome_rounds": 104,
+        "first_arm_rate_per_round": 0.0013045319239325948,
+        "second_arm_rate_per_round": 0.0007151355443489327,
+        "per_round_ratio": 0.5481932110891629,
+        "interval_95": [
+          0.5230162143783127,
+          0.5739985503306324
+        ]
+      }
+    },
+    "d13_p0.003_O1_factor1_rounds104/ising_fast_correlated_against_correlated_pymatching": {
+      "both_bases": {
+        "first_arm_errors": 593,
+        "second_arm_errors": 87,
+        "improvement_ratio": 0.1467116357504216,
+        "interval_95": [
+          0.1166077738515901,
+          0.17766497461928935
+        ],
+        "interval_excludes_one": true
+      },
+      "both_bases_per_round": {
+        "syndrome_rounds": 104,
+        "first_arm_rate_per_round": 2.179998755130752e-05,
+        "second_arm_rate_per_round": 3.1921903321796563e-06,
+        "per_round_ratio": 0.14643083280055336,
+        "interval_95": [
+          0.11636949824590047,
+          0.17733833928184575
+        ]
+      },
+      "x_basis": {
+        "first_arm_errors": 296,
+        "second_arm_errors": 48,
+        "improvement_ratio": 0.16216216216216217,
+        "interval_95": [
+          0.11824324324324324,
+          0.21140939597315436
+        ],
+        "interval_excludes_one": true
+      },
+      "x_basis_per_round": {
+        "syndrome_rounds": 104,
+        "first_arm_rate_per_round": 2.1763142814268388e-05,
+        "second_arm_rate_per_round": 3.5225367596702917e-06,
+        "per_round_ratio": 0.16185790764378205,
+        "interval_95": [
+          0.11800979239040987,
+          0.21103347527551322
+        ]
+      }
+    },
+    "d13_p0.006_O1_factor1_rounds104/ising_fast_correlated_against_correlated_pymatching": {
+      "both_bases": {
+        "first_arm_errors": 10346,
+        "second_arm_errors": 4572,
+        "improvement_ratio": 0.4419099168760874,
+        "interval_95": [
+          0.4288735101883891,
+          0.4553353509713951
+        ],
+        "interval_excludes_one": true
+      },
+      "both_bases_per_round": {
+        "syndrome_rounds": 104,
+        "first_arm_rate_per_round": 0.0018207623776118065,
+        "second_arm_rate_per_round": 0.0007219413057443225,
+        "per_round_ratio": 0.3965049556281216,
+        "interval_95": [
+          0.3836109884093983,
+          0.41002011637819763
+        ]
+      },
+      "x_basis": {
+        "first_arm_errors": 5206,
+        "second_arm_errors": 2266,
+        "improvement_ratio": 0.4352669996158279,
+        "interval_95": [
+          0.417607223476298,
+          0.4541634835752483
+        ],
+        "interval_excludes_one": true
+      },
+      "x_basis_per_round": {
+        "syndrome_rounds": 104,
+        "first_arm_rate_per_round": 0.0018348830599474453,
+        "second_arm_rate_per_round": 0.0007151355443489327,
+        "per_round_ratio": 0.38974448015745244,
+        "interval_95": [
+          0.37218135644908545,
+          0.4087820151374159
+        ]
+      }
+    },
+    "d13_p0.003_O1_factor1_rounds104/ising_accurate_correlated_against_correlated_pymatching": {
+      "both_bases": {
+        "first_arm_errors": 387,
+        "second_arm_errors": 87,
+        "improvement_ratio": 0.2248062015503876,
+        "interval_95": [
+          0.17899761336515513,
+          0.27466666666666667
+        ],
+        "interval_excludes_one": true
+      },
+      "both_bases_per_round": {
+        "syndrome_rounds": 104,
+        "first_arm_rate_per_round": 1.4215870665357233e-05,
+        "second_arm_rate_per_round": 3.1921903321796563e-06,
+        "per_round_ratio": 0.22455116589930224,
+        "interval_95": [
+          0.1787647675016439,
+          0.2743841300700938
+        ]
+      },
+      "x_basis": {
+        "first_arm_errors": 182,
+        "second_arm_errors": 48,
+        "improvement_ratio": 0.26373626373626374,
+        "interval_95": [
+          0.192090395480226,
+          0.34444444444444444
+        ],
+        "interval_excludes_one": true
+      },
+      "x_basis_per_round": {
+        "syndrome_rounds": 104,
+        "first_arm_rate_per_round": 1.336983520899837e-05,
+        "second_arm_rate_per_round": 3.5225367596702917e-06,
+        "per_round_ratio": 0.26346897359658555,
+        "interval_95": [
+          0.19187993727497932,
+          0.3441369984368051
+        ]
+      }
+    },
+    "d13_p0.006_O1_factor1_rounds104/ising_accurate_correlated_against_correlated_pymatching": {
+      "both_bases": {
+        "first_arm_errors": 7665,
+        "second_arm_errors": 4572,
+        "improvement_ratio": 0.596477495107632,
+        "interval_95": [
+          0.5788167689695703,
+          0.6146458583433373
+        ],
+        "interval_excludes_one": true
+      },
+      "both_bases_per_round": {
+        "syndrome_rounds": 104,
+        "first_arm_rate_per_round": 0.0012794422896478808,
+        "second_arm_rate_per_round": 0.0007219413057443225,
+        "per_round_ratio": 0.564262500611114,
+        "interval_95": [
+          0.5460112865226435,
+          0.5832534902988621
+        ]
+      },
+      "x_basis": {
+        "first_arm_errors": 3836,
+        "second_arm_errors": 2266,
+        "improvement_ratio": 0.5907194994786236,
+        "interval_95": [
+          0.565474659120144,
+          0.6164712153518124
+        ],
+        "interval_excludes_one": true
+      },
+      "x_basis_per_round": {
+        "syndrome_rounds": 104,
+        "first_arm_rate_per_round": 0.0012807796742593802,
+        "second_arm_rate_per_round": 0.0007151355443489327,
+        "per_round_ratio": 0.5583595357745389,
+        "interval_95": [
+          0.5324241120279626,
+          0.5852160612164912
+        ]
+      }
+    }
+  },
+  "batch_size_control": {
+    "sample": "d13_p0.006_O1_factor1",
+    "batch_size": 256,
+    "arms": {
+      "ising_fast": {
+        "pre-decoder then PyMatching": {
+          "compared": 524288,
+          "differing": 0
+        },
+        "pre-decoder then correlated PyMatching": {
+          "compared": 524288,
+          "differing": 0
+        },
+        "PyMatching on the original detectors": {
+          "compared": 524288,
+          "differing": 0
+        },
+        "correlated PyMatching on the original detectors": {
+          "compared": 524288,
+          "differing": 0
+        }
+      },
+      "ising_accurate": {
+        "pre-decoder then PyMatching": {
+          "compared": 524288,
+          "differing": 0
+        },
+        "pre-decoder then correlated PyMatching": {
+          "compared": 524288,
+          "differing": 0
+        },
+        "PyMatching on the original detectors": {
+          "compared": 524288,
+          "differing": 0
+        },
+        "correlated PyMatching on the original detectors": {
+          "compared": 524288,
+          "differing": 0
+        }
+      }
+    },
+    "any_difference": false,
+    "passed": true
+  },
+  "published_values": {
+    "setting": "d13_p0.003_O1_factor1_rounds104",
+    "values": {
+      "ising_accurate": {
+        "blog post": 1.53,
+        "paper, Table 5 (X basis)": 1.32
+      },
+      "ising_fast": {
+        "blog post": 1.11,
+        "paper, Table 5 (X basis)": 0.91
+      }
+    },
+    "comparison": {
+      "ising_accurate": {
+        "both_bases": {
+          "ratio": 1.6331658291457287,
+          "interval_95": [
+            1.457142857142857,
+            1.8342541436464088
+          ],
+          "contains": {
+            "blog post": true,
+            "paper, Table 5 (X basis)": false
+          }
+        },
+        "both_bases_per_round": {
+          "ratio": 1.634726636130663,
+          "interval_95": [
+            1.4582036978037842,
+            1.8363549962555143
+          ],
+          "contains": {
+            "blog post": true,
+            "paper, Table 5 (X basis)": false
+          }
+        },
+        "x_basis": {
+          "ratio": 1.8421052631578947,
+          "interval_95": [
+            1.5694444444444444,
+            2.181318681318681
+          ],
+          "contains": {
+            "blog post": false,
+            "paper, Table 5 (X basis)": false
+          }
+        },
+        "x_basis_per_round": {
+          "ratio": 1.8443413215183138,
+          "interval_95": [
+            1.5709089138281254,
+            2.1848783125209597
+          ],
+          "contains": {
+            "blog post": false,
+            "paper, Table 5 (X basis)": false
+          }
+        }
+      },
+      "ising_fast": {
+        "both_bases": {
+          "ratio": 1.0483870967741935,
+          "interval_95": [
+            0.947136563876652,
+            1.1610169491525424
+          ],
+          "contains": {
+            "blog post": true,
+            "paper, Table 5 (X basis)": false
+          }
+        },
+        "both_bases_per_round": {
+          "ratio": 1.0485064091994563,
+          "interval_95": [
+            0.9470072095302483,
+            1.1614354201839299
+          ],
+          "contains": {
+            "blog post": true,
+            "paper, Table 5 (X basis)": false
+          }
+        },
+        "x_basis": {
+          "ratio": 1.1075949367088607,
+          "interval_95": [
+            0.9631901840490797,
+            1.2727272727272727
+          ],
+          "contains": {
+            "blog post": true,
+            "paper, Table 5 (X basis)": false
+          }
+        },
+        "x_basis_per_round": {
+          "ratio": 1.1078807285279164,
+          "interval_95": [
+            0.9631024970080319,
+            1.2736263718689786
+          ],
+          "contains": {
+            "blog post": true,
+            "paper, Table 5 (X basis)": false
+          }
+        }
+      }
+    }
+  },
+  "rounds_comparison": {
+    "d13_p0.003_O1_factor1_rounds104/ising_fast": {
+      "confidence_level": 0.975,
+      "interval": [
+        1.0260522960394274,
+        1.453393730844321
+      ],
+      "position": "above one",
+      "point_estimate": 1.2186350561257522,
+      "per_round_ratio_104_rounds": 1.0485064091994563,
+      "per_round_ratio_13_rounds": {
+        "syndrome_rounds": 13,
+        "first_arm_rate_per_round": 2.0765930170862923e-05,
+        "second_arm_rate_per_round": 1.7866883746442408e-05,
+        "per_round_ratio": 0.8603940974198101,
+        "interval_95": [
+          0.7716963147163208,
+          0.9593252721302407
+        ]
+      },
+      "rank": "secondary"
+    },
+    "d13_p0.003_O1_factor1_rounds104/ising_accurate": {
+      "confidence_level": 0.975,
+      "interval": [
+        0.950129011652182,
+        1.408139980410954
+      ],
+      "position": "contains one",
+      "point_estimate": 1.1613558571145908,
+      "per_round_ratio_104_rounds": 1.634726636130663,
+      "per_round_ratio_13_rounds": {
+        "syndrome_rounds": 13,
+        "first_arm_rate_per_round": 1.2693137573405178e-05,
+        "second_arm_rate_per_round": 1.7866883746442408e-05,
+        "per_round_ratio": 1.4076018354892275,
+        "interval_95": [
+          1.2402704261527446,
+          1.59950288898407
+        ]
+      },
+      "rank": "secondary"
+    },
+    "d13_p0.006_O1_factor1_rounds104/ising_fast": {
+      "confidence_level": 0.95,
+      "interval": [
+        1.040499007526819,
+        1.1165015703880792
+      ],
+      "position": "above one",
+      "point_estimate": 1.077364456883079,
+      "per_round_ratio_104_rounds": 1.2938824615423952,
+      "per_round_ratio_13_rounds": {
+        "syndrome_rounds": 13,
+        "first_arm_rate_per_round": 0.0014678269309832959,
+        "second_arm_rate_per_round": 0.0017628162043450413,
+        "per_round_ratio": 1.2009700647501627,
+        "interval_95": [
+          1.1736148716728017,
+          1.2286844177083973
+        ]
+      },
+      "rank": "descriptive"
+    },
+    "d13_p0.006_O1_factor1_rounds104/ising_accurate": {
+      "confidence_level": 0.95,
+      "interval": [
+        1.0452153035825045,
+        1.128938753306792
+      ],
+      "position": "above one",
+      "point_estimate": 1.086540535158902,
+      "per_round_ratio_104_rounds": 1.8617852732552942,
+      "per_round_ratio_13_rounds": {
+        "syndrome_rounds": 13,
+        "first_arm_rate_per_round": 0.0010287820456904018,
+        "second_arm_rate_per_round": 0.0017628162043450413,
+        "per_round_ratio": 1.7134982202785616,
+        "interval_95": [
+          1.6695554966125157,
+          1.758597779849456
+        ]
+      },
+      "rank": "descriptive"
+    }
+  },
+  "matching_time_plausibility": [
+    {
+      "setting": "d13_p0.003_O1_factor1_rounds104",
+      "call": "original_uncorrelated",
+      "microseconds_per_shot_and_round": 3.8875604505538943,
+      "published_microseconds_per_round": 3.38
+    },
+    {
+      "setting": "d13_p0.003_O1_factor1_rounds104",
+      "call": "original_correlated",
+      "microseconds_per_shot_and_round": 15.717780023868265,
+      "published_microseconds_per_round": 9.14
+    },
+    {
+      "setting": "d13_p0.006_O1_factor1_rounds104",
+      "call": "original_uncorrelated",
+      "microseconds_per_shot_and_round": 69.79372819768466,
+      "published_microseconds_per_round": 9.97
+    },
+    {
+      "setting": "d13_p0.006_O1_factor1_rounds104",
+      "call": "original_correlated",
+      "microseconds_per_shot_and_round": 205.10109040553755,
+      "published_microseconds_per_round": 21.51
+    }
+  ],
+  "residual_and_matching": {
+    "d13_p0.003_O1_factor1_rounds104/ising_fast": {
+      "X": {
+        "original_events_per_shot": 929.8833618164062,
+        "residual_events_per_shot": 15.447776794433594,
+        "reduction_factor": 60.19528726952332,
+        "share_of_shots_without_residual_events": 0.0003814697265625,
+        "matching_microseconds_per_shot_and_round": {
+          "residual_uncorrelated": 0.40827271153376654,
+          "residual_correlated": 1.1180800397579487,
+          "original_uncorrelated": 3.729449039312509,
+          "original_correlated": 14.604941554216236
+        },
+        "uncorrelated_time_ratio": 9.134700737901417,
+        "correlated_time_ratio": 13.06251881339196,
+        "process_microseconds_per_shot_and_round": 1692.1950621238122
+      },
+      "Z": {
+        "original_events_per_shot": 930.121337890625,
+        "residual_events_per_shot": 15.430023193359375,
+        "reduction_factor": 60.27997017469952,
+        "share_of_shots_without_residual_events": 0.00026702880859375,
+        "matching_microseconds_per_shot_and_round": {
+          "residual_uncorrelated": 0.44240170640211834,
+          "residual_correlated": 1.1910312124399052,
+          "original_uncorrelated": 4.045671861795279,
+          "original_correlated": 16.830618493520294
+        },
+        "uncorrelated_time_ratio": 9.144792624551929,
+        "correlated_time_ratio": 14.131131340413551,
+        "process_microseconds_per_shot_and_round": 1714.6386346817017
+      }
+    },
+    "d13_p0.003_O1_factor1_rounds104/ising_accurate": {
+      "X": {
+        "original_events_per_shot": 929.8833618164062,
+        "residual_events_per_shot": 8.360122680664062,
+        "reduction_factor": 111.22843495671569,
+        "share_of_shots_without_residual_events": 0.01050567626953125,
+        "matching_microseconds_per_shot_and_round": {
+          "residual_uncorrelated": 0.2587670442874615,
+          "residual_correlated": 0.654413688146151,
+          "original_uncorrelated": 3.4332887530693634,
+          "original_correlated": 14.539983082551224
+        },
+        "uncorrelated_time_ratio": 13.267874827427255,
+        "correlated_time_ratio": 22.21833581100766,
+        "process_microseconds_per_shot_and_round": 3149.000408025888
+      },
+      "Z": {
+        "original_events_per_shot": 930.121337890625,
+        "residual_events_per_shot": 8.347496032714844,
+        "reduction_factor": 111.42519076922795,
+        "share_of_shots_without_residual_events": 0.010009765625,
+        "matching_microseconds_per_shot_and_round": {
+          "residual_uncorrelated": 0.2629571208220259,
+          "residual_correlated": 0.6814393195372352,
+          "original_uncorrelated": 3.7531247864503126,
+          "original_correlated": 16.28830335521698
+        },
+        "uncorrelated_time_ratio": 14.272763463175028,
+        "correlated_time_ratio": 23.902793525736595,
+        "process_microseconds_per_shot_and_round": 3174.583811026353
+      }
+    },
+    "d13_p0.006_O1_factor1_rounds104/ising_fast": {
+      "X": {
+        "original_events_per_shot": 1762.6939086914062,
+        "residual_events_per_shot": 97.3438720703125,
+        "reduction_factor": 18.107908296663954,
+        "share_of_shots_without_residual_events": 0.0,
+        "matching_microseconds_per_shot_and_round": {
+          "residual_uncorrelated": 6.85062054149921,
+          "residual_correlated": 51.97733197168203,
+          "original_uncorrelated": 71.64844411468506,
+          "original_correlated": 218.88378076788098
+        },
+        "uncorrelated_time_ratio": 10.458679426288192,
+        "correlated_time_ratio": 4.211139211361058,
+        "process_microseconds_per_shot_and_round": 11221.189178173356
+      },
+      "Z": {
+        "original_events_per_shot": 1762.4626770019531,
+        "residual_events_per_shot": 97.30178833007812,
+        "reduction_factor": 18.113363662167522,
+        "share_of_shots_without_residual_events": 0.0,
+        "matching_microseconds_per_shot_and_round": {
+          "residual_uncorrelated": 16.695130056234476,
+          "residual_correlated": 46.333000050764845,
+          "original_uncorrelated": 67.93901228068424,
+          "original_correlated": 191.31840004319412
+        },
+        "uncorrelated_time_ratio": 4.0693910171315935,
+        "correlated_time_ratio": 4.129203803629718,
+        "process_microseconds_per_shot_and_round": 13259.85310569176
+      }
+    },
+    "d13_p0.006_O1_factor1_rounds104/ising_accurate": {
+      "X": {
+        "original_events_per_shot": 1762.6939086914062,
+        "residual_events_per_shot": 58.1412353515625,
+        "reduction_factor": 30.317448503337232,
+        "share_of_shots_without_residual_events": 0.0,
+        "matching_microseconds_per_shot_and_round": {
+          "residual_uncorrelated": 4.954613748990574,
+          "residual_correlated": 31.863184846731333,
+          "original_uncorrelated": 70.71081618470411,
+          "original_correlated": 203.2627398487972
+        },
+        "uncorrelated_time_ratio": 14.271711129673903,
+        "correlated_time_ratio": 6.37923487016549,
+        "process_microseconds_per_shot_and_round": 22606.3895671551
+      },
+      "Z": {
+        "original_events_per_shot": 1762.4626770019531,
+        "residual_events_per_shot": 58.073333740234375,
+        "reduction_factor": 30.3489151300588,
+        "share_of_shots_without_residual_events": 0.0,
+        "matching_microseconds_per_shot_and_round": {
+          "residual_uncorrelated": 13.067619660010688,
+          "residual_correlated": 23.108345058441202,
+          "original_uncorrelated": 57.35462469834552,
+          "original_correlated": 56.84888831270661
+        },
+        "uncorrelated_time_ratio": 4.389064434884126,
+        "correlated_time_ratio": 2.4601021046265013,
+        "process_microseconds_per_shot_and_round": 20652.885215759274
+      }
+    }
+  },
+  "timing_noise": {
+    "median_relative_difference": 0.074515659185429,
+    "largest_relative_difference": 1.083700536209612
+  },
+  "processors": [
+    "AMD EPYC 9655 96-Core Processor"
+  ],
+  "conditions": [
+    {
+      "setting": "d13_p0.003_O1_factor1_rounds104",
+      "sample_files": [
+        "d13_p0.003_O1_factor1_rounds104",
+        "d13_p0.003_O1_factor1_rounds104_part2",
+        "d13_p0.003_O1_factor1_rounds104_part3",
+        "d13_p0.003_O1_factor1_rounds104_part4"
+      ],
+      "code_distance": 13,
+      "syndrome_rounds": 104,
+      "physical_error_rate": 0.003,
+      "basis": "X",
+      "shots": 131072,
+      "arms": {
+        "pymatching_only": {
+          "errors": 350,
+          "shots": 131072,
+          "logical_error_rate": 0.0026702880859375,
+          "wilson_95_interval": [
+            0.0024051099558409935,
+            0.002964616844973143
+          ]
+        },
+        "ising_fast": {
+          "errors": 316,
+          "shots": 131072,
+          "logical_error_rate": 0.002410888671875,
+          "wilson_95_interval": [
+            0.0021595795365805305,
+            0.0026913636406215983
+          ]
+        },
+        "ising_accurate": {
+          "errors": 190,
+          "shots": 131072,
+          "logical_error_rate": 0.0014495849609375,
+          "wilson_95_interval": [
+            0.0012577133662100045,
+            0.0016706787352535081
+          ]
+        },
+        "correlated_pymatching": {
+          "errors": 48,
+          "shots": 131072,
+          "logical_error_rate": 0.0003662109375,
+          "wilson_95_interval": [
+            0.00027624460149647695,
+            0.00048546295429335737
+          ]
+        },
+        "ising_fast_correlated": {
+          "errors": 296,
+          "shots": 131072,
+          "logical_error_rate": 0.00225830078125,
+          "wilson_95_interval": [
+            0.002015501926261796,
+            0.002530274413521505
+          ]
+        },
+        "ising_accurate_correlated": {
+          "errors": 182,
+          "shots": 131072,
+          "logical_error_rate": 0.0013885498046875,
+          "wilson_95_interval": [
+            0.0012010452376689908,
+            0.001605280128826991
+          ]
+        },
+        "no_flip": {
+          "errors": 65617,
+          "shots": 131072,
+          "logical_error_rate": 0.5006179809570312,
+          "wilson_95_interval": [
+            0.4979111611714576,
+            0.5033247645200886
+          ]
+        }
+      },
+      "cluster_correlated_predictions_differing": 0,
+      "rebuilt_circuit_predictions_differing": 0,
+      "ising_accurate_against_pymatching_only": {
+        "only_reference_wrong": 308,
+        "only_tested_wrong": 148,
+        "exact_mcnemar_p_value": 5.337026520344734e-14,
+        "paired_outcomes": [
+          130574,
+          308,
+          148,
+          42
+        ],
+        "paired_outcomes_by_file": [
+          [
+            32658,
+            66,
+            32,
+            12
+          ],
+          [
+            32633,
+            89,
+            38,
+            8
+          ],
+          [
+            32638,
+            81,
+            37,
+            12
+          ],
+          [
+            32645,
+            72,
+            41,
+            10
+          ]
+        ],
+        "first_arm": "ising_accurate",
+        "second_arm": "pymatching_only",
+        "second_arm_errors": 350,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.0674053040689468e-13,
+        "verdict": "improvement"
+      },
+      "ising_fast_against_pymatching_only": {
+        "only_reference_wrong": 295,
+        "only_tested_wrong": 261,
+        "exact_mcnemar_p_value": 0.16159939211596103,
+        "paired_outcomes": [
+          130461,
+          295,
+          261,
+          55
+        ],
+        "paired_outcomes_by_file": [
+          [
+            32633,
+            61,
+            57,
+            17
+          ],
+          [
+            32604,
+            85,
+            67,
+            12
+          ],
+          [
+            32608,
+            84,
+            67,
+            9
+          ],
+          [
+            32616,
+            65,
+            70,
+            17
+          ]
+        ],
+        "first_arm": "ising_fast",
+        "second_arm": "pymatching_only",
+        "second_arm_errors": 350,
+        "low_powered": false,
+        "holm_adjusted_p_value": 0.32319878423192205,
+        "verdict": "no difference"
+      },
+      "ising_fast_against_correlated_pymatching": {
+        "only_reference_wrong": 26,
+        "only_tested_wrong": 294,
+        "exact_mcnemar_p_value": 1.2199083107602604e-58,
+        "paired_outcomes": [
+          130730,
+          26,
+          294,
+          22
+        ],
+        "paired_outcomes_by_file": [
+          [
+            32684,
+            10,
+            67,
+            7
+          ],
+          [
+            32687,
+            2,
+            76,
+            3
+          ],
+          [
+            32683,
+            9,
+            73,
+            3
+          ],
+          [
+            32676,
+            5,
+            78,
+            9
+          ]
+        ],
+        "first_arm": "ising_fast",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 48,
+        "low_powered": true,
+        "holm_adjusted_p_value": 1.2199083107602604e-58,
+        "verdict": "deterioration"
+      },
+      "ising_accurate_against_correlated_pymatching": {
+        "only_reference_wrong": 28,
+        "only_tested_wrong": 170,
+        "exact_mcnemar_p_value": 5.323048999600937e-26,
+        "paired_outcomes": [
+          130854,
+          28,
+          170,
+          20
+        ],
+        "paired_outcomes_by_file": [
+          [
+            32714,
+            10,
+            37,
+            7
+          ],
+          [
+            32719,
+            3,
+            44,
+            2
+          ],
+          [
+            32712,
+            7,
+            44,
+            5
+          ],
+          [
+            32709,
+            8,
+            45,
+            6
+          ]
+        ],
+        "first_arm": "ising_accurate",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 48,
+        "low_powered": true,
+        "holm_adjusted_p_value": 5.323048999600937e-26,
+        "verdict": "deterioration"
+      },
+      "ising_fast_correlated_against_correlated_pymatching": {
+        "only_reference_wrong": 26,
+        "only_tested_wrong": 274,
+        "exact_mcnemar_p_value": 2.23917814169759e-53,
+        "paired_outcomes": [
+          130750,
+          26,
+          274,
+          22
+        ],
+        "paired_outcomes_by_file": [
+          [
+            32690,
+            10,
+            61,
+            7
+          ],
+          [
+            32689,
+            2,
+            74,
+            3
+          ],
+          [
+            32688,
+            9,
+            68,
+            3
+          ],
+          [
+            32683,
+            5,
+            71,
+            9
+          ]
+        ],
+        "first_arm": "ising_fast_correlated",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 48,
+        "low_powered": true,
+        "holm_adjusted_p_value": 2.23917814169759e-53,
+        "verdict": "deterioration"
+      },
+      "ising_accurate_correlated_against_correlated_pymatching": {
+        "only_reference_wrong": 28,
+        "only_tested_wrong": 162,
+        "exact_mcnemar_p_value": 3.966226225708072e-24,
+        "paired_outcomes": [
+          130862,
+          28,
+          162,
+          20
+        ],
+        "paired_outcomes_by_file": [
+          [
+            32717,
+            10,
+            34,
+            7
+          ],
+          [
+            32720,
+            3,
+            43,
+            2
+          ],
+          [
+            32716,
+            7,
+            40,
+            5
+          ],
+          [
+            32709,
+            8,
+            45,
+            6
+          ]
+        ],
+        "first_arm": "ising_accurate_correlated",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 48,
+        "low_powered": true,
+        "holm_adjusted_p_value": 3.966226225708072e-24,
+        "verdict": "deterioration"
+      }
+    },
+    {
+      "setting": "d13_p0.003_O1_factor1_rounds104",
+      "sample_files": [
+        "d13_p0.003_O1_factor1_rounds104",
+        "d13_p0.003_O1_factor1_rounds104_part2",
+        "d13_p0.003_O1_factor1_rounds104_part3",
+        "d13_p0.003_O1_factor1_rounds104_part4"
+      ],
+      "code_distance": 13,
+      "syndrome_rounds": 104,
+      "physical_error_rate": 0.003,
+      "basis": "Z",
+      "shots": 131072,
+      "arms": {
+        "pymatching_only": {
+          "errors": 300,
+          "shots": 131072,
+          "logical_error_rate": 0.002288818359375,
+          "wilson_95_interval": [
+            0.002044294899043065,
+            0.0025625148082240017
+          ]
+        },
+        "ising_fast": {
+          "errors": 304,
+          "shots": 131072,
+          "logical_error_rate": 0.0023193359375,
+          "wilson_95_interval": [
+            0.0020730993678064764,
+            0.0025947437069443555
+          ]
+        },
+        "ising_accurate": {
+          "errors": 208,
+          "shots": 131072,
+          "logical_error_rate": 0.0015869140625,
+          "wilson_95_interval": [
+            0.0013855408405782142,
+            0.0018175014145622437
+          ]
+        },
+        "correlated_pymatching": {
+          "errors": 39,
+          "shots": 131072,
+          "logical_error_rate": 0.00029754638671875,
+          "wilson_95_interval": [
+            0.00021768138585971962,
+            0.00040670109309164207
+          ]
+        },
+        "ising_fast_correlated": {
+          "errors": 297,
+          "shots": 131072,
+          "logical_error_rate": 0.00226593017578125,
+          "wilson_95_interval": [
+            0.0020226990791253263,
+            0.0025383356025289157
+          ]
+        },
+        "ising_accurate_correlated": {
+          "errors": 205,
+          "shots": 131072,
+          "logical_error_rate": 0.00156402587890625,
+          "wilson_95_interval": [
+            0.0013642068668082942,
+            0.0017930603627193398
+          ]
+        },
+        "no_flip": {
+          "errors": 65820,
+          "shots": 131072,
+          "logical_error_rate": 0.502166748046875,
+          "wilson_95_interval": [
+            0.49945990621912195,
+            0.5048734628722255
+          ]
+        }
+      },
+      "cluster_correlated_predictions_differing": 0,
+      "rebuilt_circuit_predictions_differing": 0,
+      "ising_accurate_against_pymatching_only": {
+        "only_reference_wrong": 263,
+        "only_tested_wrong": 171,
+        "exact_mcnemar_p_value": 1.1676030610904485e-05,
+        "paired_outcomes": [
+          130601,
+          263,
+          171,
+          37
+        ],
+        "paired_outcomes_by_file": [
+          [
+            32662,
+            62,
+            35,
+            9
+          ],
+          [
+            32627,
+            75,
+            54,
+            12
+          ],
+          [
+            32653,
+            65,
+            41,
+            9
+          ],
+          [
+            32659,
+            61,
+            41,
+            7
+          ]
+        ],
+        "first_arm": "ising_accurate",
+        "second_arm": "pymatching_only",
+        "second_arm_errors": 300,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.1676030610904485e-05,
+        "verdict": "improvement"
+      },
+      "ising_fast_against_pymatching_only": {
+        "only_reference_wrong": 253,
+        "only_tested_wrong": 257,
+        "exact_mcnemar_p_value": 0.8943350654318886,
+        "paired_outcomes": [
+          130515,
+          253,
+          257,
+          47
+        ],
+        "paired_outcomes_by_file": [
+          [
+            32643,
+            58,
+            54,
+            13
+          ],
+          [
+            32615,
+            72,
+            66,
+            15
+          ],
+          [
+            32620,
+            61,
+            74,
+            13
+          ],
+          [
+            32637,
+            62,
+            63,
+            6
+          ]
+        ],
+        "first_arm": "ising_fast",
+        "second_arm": "pymatching_only",
+        "second_arm_errors": 300,
+        "low_powered": false,
+        "holm_adjusted_p_value": 0.8943350654318886,
+        "verdict": "no difference"
+      },
+      "ising_fast_against_correlated_pymatching": {
+        "only_reference_wrong": 20,
+        "only_tested_wrong": 285,
+        "exact_mcnemar_p_value": 3.480221056339219e-61,
+        "paired_outcomes": [
+          130748,
+          20,
+          285,
+          19
+        ],
+        "paired_outcomes_by_file": [
+          [
+            32696,
+            5,
+            62,
+            5
+          ],
+          [
+            32682,
+            5,
+            75,
+            6
+          ],
+          [
+            32674,
+            7,
+            82,
+            5
+          ],
+          [
+            32696,
+            3,
+            66,
+            3
+          ]
+        ],
+        "first_arm": "ising_fast",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 39,
+        "low_powered": true,
+        "holm_adjusted_p_value": 6.960442112678438e-61,
+        "verdict": "deterioration"
+      },
+      "ising_accurate_against_correlated_pymatching": {
+        "only_reference_wrong": 20,
+        "only_tested_wrong": 189,
+        "exact_mcnemar_p_value": 1.103678938512764e-35,
+        "paired_outcomes": [
+          130844,
+          20,
+          189,
+          19
+        ],
+        "paired_outcomes_by_file": [
+          [
+            32718,
+            6,
+            40,
+            4
+          ],
+          [
+            32698,
+            4,
+            59,
+            7
+          ],
+          [
+            32710,
+            8,
+            46,
+            4
+          ],
+          [
+            32718,
+            2,
+            44,
+            4
+          ]
+        ],
+        "first_arm": "ising_accurate",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 39,
+        "low_powered": true,
+        "holm_adjusted_p_value": 2.207357877025528e-35,
+        "verdict": "deterioration"
+      },
+      "ising_fast_correlated_against_correlated_pymatching": {
+        "only_reference_wrong": 20,
+        "only_tested_wrong": 278,
+        "exact_mcnemar_p_value": 2.7625804275884467e-59,
+        "paired_outcomes": [
+          130755,
+          20,
+          278,
+          19
+        ],
+        "paired_outcomes_by_file": [
+          [
+            32698,
+            5,
+            60,
+            5
+          ],
+          [
+            32682,
+            5,
+            75,
+            6
+          ],
+          [
+            32672,
+            7,
+            84,
+            5
+          ],
+          [
+            32703,
+            3,
+            59,
+            3
+          ]
+        ],
+        "first_arm": "ising_fast_correlated",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 39,
+        "low_powered": true,
+        "holm_adjusted_p_value": 5.525160855176893e-59,
+        "verdict": "deterioration"
+      },
+      "ising_accurate_correlated_against_correlated_pymatching": {
+        "only_reference_wrong": 20,
+        "only_tested_wrong": 186,
+        "exact_mcnemar_p_value": 6.531641356087069e-35,
+        "paired_outcomes": [
+          130847,
+          20,
+          186,
+          19
+        ],
+        "paired_outcomes_by_file": [
+          [
+            32717,
+            6,
+            41,
+            4
+          ],
+          [
+            32700,
+            4,
+            57,
+            7
+          ],
+          [
+            32710,
+            8,
+            46,
+            4
+          ],
+          [
+            32720,
+            2,
+            42,
+            4
+          ]
+        ],
+        "first_arm": "ising_accurate_correlated",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 39,
+        "low_powered": true,
+        "holm_adjusted_p_value": 1.3063282712174138e-34,
+        "verdict": "deterioration"
+      }
+    },
+    {
+      "setting": "d13_p0.006_O1_factor1_rounds104",
+      "sample_files": [
+        "d13_p0.006_O1_factor1_rounds104"
+      ],
+      "code_distance": 13,
+      "syndrome_rounds": 104,
+      "physical_error_rate": 0.006,
+      "basis": "X",
+      "shots": 32768,
+      "arms": {
+        "pymatching_only": {
+          "errors": 6506,
+          "shots": 32768,
+          "logical_error_rate": 0.19854736328125,
+          "wilson_95_interval": [
+            0.19426369911050398,
+            0.20290169896990876
+          ]
+        },
+        "ising_fast": {
+          "errors": 5358,
+          "shots": 32768,
+          "logical_error_rate": 0.16351318359375,
+          "wilson_95_interval": [
+            0.15954834381086164,
+            0.16755690818697505
+          ]
+        },
+        "ising_accurate": {
+          "errors": 3898,
+          "shots": 32768,
+          "logical_error_rate": 0.11895751953125,
+          "wilson_95_interval": [
+            0.11549686765117198,
+            0.12250750169809235
+          ]
+        },
+        "correlated_pymatching": {
+          "errors": 2266,
+          "shots": 32768,
+          "logical_error_rate": 0.06915283203125,
+          "wilson_95_interval": [
+            0.06645597732431692,
+            0.07195069306435149
+          ]
+        },
+        "ising_fast_correlated": {
+          "errors": 5206,
+          "shots": 32768,
+          "logical_error_rate": 0.15887451171875,
+          "wilson_95_interval": [
+            0.15495648370485282,
+            0.16287251201724207
+          ]
+        },
+        "ising_accurate_correlated": {
+          "errors": 3836,
+          "shots": 32768,
+          "logical_error_rate": 0.1170654296875,
+          "wilson_95_interval": [
+            0.11362924972356779,
+            0.12059138351322292
+          ]
+        },
+        "no_flip": {
+          "errors": 16445,
+          "shots": 32768,
+          "logical_error_rate": 0.501861572265625,
+          "wilson_95_interval": [
+            0.4964480220575541,
+            0.5072746860531053
+          ]
+        }
+      },
+      "cluster_correlated_predictions_differing": 0,
+      "rebuilt_circuit_predictions_differing": 0,
+      "ising_accurate_against_pymatching_only": {
+        "only_reference_wrong": 4947,
+        "only_tested_wrong": 2339,
+        "exact_mcnemar_p_value": 1.9935150689942832e-209,
+        "paired_outcomes": [
+          23923,
+          4947,
+          2339,
+          1559
+        ],
+        "paired_outcomes_by_file": [
+          [
+            23923,
+            4947,
+            2339,
+            1559
+          ]
+        ],
+        "first_arm": "ising_accurate",
+        "second_arm": "pymatching_only",
+        "second_arm_errors": 6506,
+        "low_powered": false,
+        "holm_adjusted_p_value": 5.98054520698285e-209,
+        "verdict": "improvement"
+      },
+      "ising_fast_against_pymatching_only": {
+        "only_reference_wrong": 4539,
+        "only_tested_wrong": 3391,
+        "exact_mcnemar_p_value": 4.3395110407746085e-38,
+        "paired_outcomes": [
+          22871,
+          4539,
+          3391,
+          1967
+        ],
+        "paired_outcomes_by_file": [
+          [
+            22871,
+            4539,
+            3391,
+            1967
+          ]
+        ],
+        "first_arm": "ising_fast",
+        "second_arm": "pymatching_only",
+        "second_arm_errors": 6506,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.3018533122323826e-37,
+        "verdict": "improvement"
+      },
+      "ising_fast_against_correlated_pymatching": {
+        "only_reference_wrong": 1249,
+        "only_tested_wrong": 4341,
+        "exact_mcnemar_p_value": 0.0,
+        "paired_outcomes": [
+          26161,
+          1249,
+          4341,
+          1017
+        ],
+        "paired_outcomes_by_file": [
+          [
+            26161,
+            1249,
+            4341,
+            1017
+          ]
+        ],
+        "first_arm": "ising_fast",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 2266,
+        "low_powered": false,
+        "holm_adjusted_p_value": 0.0,
+        "verdict": "deterioration"
+      },
+      "ising_accurate_against_correlated_pymatching": {
+        "only_reference_wrong": 1316,
+        "only_tested_wrong": 2948,
+        "exact_mcnemar_p_value": 3.3087888485104687e-141,
+        "paired_outcomes": [
+          27554,
+          1316,
+          2948,
+          950
+        ],
+        "paired_outcomes_by_file": [
+          [
+            27554,
+            1316,
+            2948,
+            950
+          ]
+        ],
+        "first_arm": "ising_accurate",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 2266,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.3235155394041875e-140,
+        "verdict": "deterioration"
+      },
+      "ising_fast_correlated_against_correlated_pymatching": {
+        "only_reference_wrong": 1261,
+        "only_tested_wrong": 4201,
+        "exact_mcnemar_p_value": 0.0,
+        "paired_outcomes": [
+          26301,
+          1261,
+          4201,
+          1005
+        ],
+        "paired_outcomes_by_file": [
+          [
+            26301,
+            1261,
+            4201,
+            1005
+          ]
+        ],
+        "first_arm": "ising_fast_correlated",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 2266,
+        "low_powered": false,
+        "holm_adjusted_p_value": 0.0,
+        "verdict": "deterioration"
+      },
+      "ising_accurate_correlated_against_correlated_pymatching": {
+        "only_reference_wrong": 1329,
+        "only_tested_wrong": 2899,
+        "exact_mcnemar_p_value": 1.0222666629597219e-131,
+        "paired_outcomes": [
+          27603,
+          1329,
+          2899,
+          937
+        ],
+        "paired_outcomes_by_file": [
+          [
+            27603,
+            1329,
+            2899,
+            937
+          ]
+        ],
+        "first_arm": "ising_accurate_correlated",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 2266,
+        "low_powered": false,
+        "holm_adjusted_p_value": 4.0890666518388876e-131,
+        "verdict": "deterioration"
+      }
+    },
+    {
+      "setting": "d13_p0.006_O1_factor1_rounds104",
+      "sample_files": [
+        "d13_p0.006_O1_factor1_rounds104"
+      ],
+      "code_distance": 13,
+      "syndrome_rounds": 104,
+      "physical_error_rate": 0.006,
+      "basis": "Z",
+      "shots": 32768,
+      "arms": {
+        "pymatching_only": {
+          "errors": 6529,
+          "shots": 32768,
+          "logical_error_rate": 0.199249267578125,
+          "wilson_95_interval": [
+            0.19495978968476646,
+            0.20360925243737032
+          ]
+        },
+        "ising_fast": {
+          "errors": 5263,
+          "shots": 32768,
+          "logical_error_rate": 0.160614013671875,
+          "wilson_95_interval": [
+            0.15667829379929538,
+            0.1646292980262027
+          ]
+        },
+        "ising_accurate": {
+          "errors": 3908,
+          "shots": 32768,
+          "logical_error_rate": 0.1192626953125,
+          "wilson_95_interval": [
+            0.11579812324121601,
+            0.12281652612618922
+          ]
+        },
+        "correlated_pymatching": {
+          "errors": 2306,
+          "shots": 32768,
+          "logical_error_rate": 0.07037353515625,
+          "wilson_95_interval": [
+            0.06765422288488492,
+            0.07319356757634714
+          ]
+        },
+        "ising_fast_correlated": {
+          "errors": 5140,
+          "shots": 32768,
+          "logical_error_rate": 0.1568603515625,
+          "wilson_95_interval": [
+            0.15296301840825413,
+            0.16083812919411075
+          ]
+        },
+        "ising_accurate_correlated": {
+          "errors": 3829,
+          "shots": 32768,
+          "logical_error_rate": 0.116851806640625,
+          "wilson_95_interval": [
+            0.11341840783528137,
+            0.1203750293888107
+          ]
+        },
+        "no_flip": {
+          "errors": 16499,
+          "shots": 32768,
+          "logical_error_rate": 0.503509521484375,
+          "wilson_95_interval": [
+            0.4980958739274177,
+            0.5089223462812027
+          ]
+        }
+      },
+      "cluster_correlated_predictions_differing": 0,
+      "rebuilt_circuit_predictions_differing": 0,
+      "ising_accurate_against_pymatching_only": {
+        "only_reference_wrong": 4957,
+        "only_tested_wrong": 2336,
+        "exact_mcnemar_p_value": 2.4463148924722963e-211,
+        "paired_outcomes": [
+          23903,
+          4957,
+          2336,
+          1572
+        ],
+        "paired_outcomes_by_file": [
+          [
+            23903,
+            4957,
+            2336,
+            1572
+          ]
+        ],
+        "first_arm": "ising_accurate",
+        "second_arm": "pymatching_only",
+        "second_arm_errors": 6529,
+        "low_powered": false,
+        "holm_adjusted_p_value": 9.785259569889185e-211,
+        "verdict": "improvement"
+      },
+      "ising_fast_against_pymatching_only": {
+        "only_reference_wrong": 4500,
+        "only_tested_wrong": 3234,
+        "exact_mcnemar_p_value": 4.0740215574371637e-47,
+        "paired_outcomes": [
+          23005,
+          4500,
+          3234,
+          2029
+        ],
+        "paired_outcomes_by_file": [
+          [
+            23005,
+            4500,
+            3234,
+            2029
+          ]
+        ],
+        "first_arm": "ising_fast",
+        "second_arm": "pymatching_only",
+        "second_arm_errors": 6529,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.6296086229748655e-46,
+        "verdict": "improvement"
+      },
+      "ising_fast_against_correlated_pymatching": {
+        "only_reference_wrong": 1227,
+        "only_tested_wrong": 4184,
+        "exact_mcnemar_p_value": 0.0,
+        "paired_outcomes": [
+          26278,
+          1227,
+          4184,
+          1079
+        ],
+        "paired_outcomes_by_file": [
+          [
+            26278,
+            1227,
+            4184,
+            1079
+          ]
+        ],
+        "first_arm": "ising_fast",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 2306,
+        "low_powered": false,
+        "holm_adjusted_p_value": 0.0,
+        "verdict": "deterioration"
+      },
+      "ising_accurate_against_correlated_pymatching": {
+        "only_reference_wrong": 1285,
+        "only_tested_wrong": 2887,
+        "exact_mcnemar_p_value": 4.089300608511315e-139,
+        "paired_outcomes": [
+          27575,
+          1285,
+          2887,
+          1021
+        ],
+        "paired_outcomes_by_file": [
+          [
+            27575,
+            1285,
+            2887,
+            1021
+          ]
+        ],
+        "first_arm": "ising_accurate",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 2306,
+        "low_powered": false,
+        "holm_adjusted_p_value": 1.2267901825533946e-138,
+        "verdict": "deterioration"
+      },
+      "ising_fast_correlated_against_correlated_pymatching": {
+        "only_reference_wrong": 1252,
+        "only_tested_wrong": 4086,
+        "exact_mcnemar_p_value": 0.0,
+        "paired_outcomes": [
+          26376,
+          1252,
+          4086,
+          1054
+        ],
+        "paired_outcomes_by_file": [
+          [
+            26376,
+            1252,
+            4086,
+            1054
+          ]
+        ],
+        "first_arm": "ising_fast_correlated",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 2306,
+        "low_powered": false,
+        "holm_adjusted_p_value": 0.0,
+        "verdict": "deterioration"
+      },
+      "ising_accurate_correlated_against_correlated_pymatching": {
+        "only_reference_wrong": 1314,
+        "only_tested_wrong": 2837,
+        "exact_mcnemar_p_value": 2.9865233693337455e-126,
+        "paired_outcomes": [
+          27625,
+          1314,
+          2837,
+          992
+        ],
+        "paired_outcomes_by_file": [
+          [
+            27625,
+            1314,
+            2837,
+            992
+          ]
+        ],
+        "first_arm": "ising_accurate_correlated",
+        "second_arm": "correlated_pymatching",
+        "second_arm_errors": 2306,
+        "low_powered": false,
+        "holm_adjusted_p_value": 8.959570108001237e-126,
+        "verdict": "deterioration"
+      }
+    }
+  ],
+  "families": [
+    "ising_accurate_against_pymatching_only",
+    "ising_fast_against_pymatching_only",
+    "ising_fast_against_correlated_pymatching",
+    "ising_accurate_against_correlated_pymatching",
+    "ising_fast_correlated_against_correlated_pymatching",
+    "ising_accurate_correlated_against_correlated_pymatching"
+  ],
+  "bootstrap": {
+    "resamples": 10000,
+    "seed_stream": "[20261204, setting index, comparison index]; X basis: fourth element 1"
+  },
+  "processor_hours_of_repository_runs": 101.1022230125
+}

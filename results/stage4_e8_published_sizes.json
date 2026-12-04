@@ -1,0 +1,792 @@
+{
+  "date": "2026-12-03",
+  "protocol": "docs/protocol/decoder_extensions_v2.md",
+  "status": "extension beyond the proposal; descriptive",
+  "basis": "X",
+  "bootstrap": {
+    "resamples": 10000,
+    "seed_stream": "[20261205, cell index, comparison index]"
+  },
+  "cells": [
+    [
+      5,
+      0.003
+    ],
+    [
+      5,
+      0.006
+    ],
+    [
+      9,
+      0.003
+    ],
+    [
+      9,
+      0.006
+    ],
+    [
+      13,
+      0.003
+    ],
+    [
+      13,
+      0.006
+    ]
+  ],
+  "table": [
+    {
+      "code_distance": 5,
+      "physical_error_rate": 0.003,
+      "arm": "ising_fast",
+      "files": [
+        "first protocol: d5_p0.003_O1_factor1",
+        "extension protocol: d5_p0.003_O1_factor1",
+        "second extension protocol: d5_p0.003_O1_factor1"
+      ],
+      "shots": 655360,
+      "paired_outcomes_by_file": [
+        [
+          260443,
+          716,
+          327,
+          658
+        ],
+        [
+          260423,
+          661,
+          354,
+          706
+        ],
+        [
+          130255,
+          336,
+          160,
+          321
+        ]
+      ],
+      "ratio": {
+        "first_arm_errors": 2526,
+        "second_arm_errors": 3398,
+        "improvement_ratio": 1.3452098178939034,
+        "interval_95": [
+          1.3012917933130699,
+          1.3927565392354124
+        ],
+        "interval_excludes_one": true
+      },
+      "per_round_ratio": {
+        "syndrome_rounds": 5,
+        "first_arm_rate_per_round": 0.0007732620642983412,
+        "second_arm_rate_per_round": 0.0010413156339812435,
+        "per_round_ratio": 1.3466529422028926,
+        "interval_95": [
+          1.3025614874567637,
+          1.3944290227448468
+        ]
+      },
+      "published_value": 1.43,
+      "published_value_inside_interval_of_ratio": false,
+      "published_value_inside_interval_of_per_round_ratio": false,
+      "per_round_ratio_over_published_value": 0.941715344197827
+    },
+    {
+      "code_distance": 5,
+      "physical_error_rate": 0.003,
+      "arm": "ising_accurate",
+      "files": [
+        "first protocol: d5_p0.003_O1_factor1",
+        "extension protocol: d5_p0.003_O1_factor1",
+        "second extension protocol: d5_p0.003_O1_factor1"
+      ],
+      "shots": 655360,
+      "paired_outcomes_by_file": [
+        [
+          260538,
+          773,
+          232,
+          601
+        ],
+        [
+          260525,
+          732,
+          252,
+          635
+        ],
+        [
+          130312,
+          373,
+          103,
+          284
+        ]
+      ],
+      "ratio": {
+        "first_arm_errors": 2107,
+        "second_arm_errors": 3398,
+        "improvement_ratio": 1.612719506407214,
+        "interval_95": [
+          1.5553479682391407,
+          1.6719961240310077
+        ],
+        "interval_excludes_one": true
+      },
+      "per_round_ratio": {
+        "syndrome_rounds": 5,
+        "first_arm_rate_per_round": 0.000644665604087602,
+        "second_arm_rate_per_round": 0.0010413156339812435,
+        "per_round_ratio": 1.6152802745774253,
+        "interval_95": [
+          1.55762227546795,
+          1.6748486390902673
+        ]
+      },
+      "published_value": 1.71,
+      "published_value_inside_interval_of_ratio": false,
+      "published_value_inside_interval_of_per_round_ratio": false,
+      "per_round_ratio_over_published_value": 0.9446083477060967
+    },
+    {
+      "code_distance": 5,
+      "physical_error_rate": 0.006,
+      "arm": "ising_fast",
+      "files": [
+        "first protocol: d5_p0.006_O1_factor1",
+        "extension protocol: d5_p0.006_O1_factor1",
+        "second extension protocol: d5_p0.006_O1_factor1"
+      ],
+      "shots": 655360,
+      "paired_outcomes_by_file": [
+        [
+          250569,
+          4120,
+          2357,
+          5098
+        ],
+        [
+          250613,
+          4015,
+          2406,
+          5110
+        ],
+        [
+          125308,
+          2020,
+          1211,
+          2533
+        ]
+      ],
+      "ratio": {
+        "first_arm_errors": 18715,
+        "second_arm_errors": 22896,
+        "improvement_ratio": 1.22340368688218,
+        "interval_95": [
+          1.2088763084810938,
+          1.2382495948136143
+        ],
+        "interval_excludes_one": true
+      },
+      "per_round_ratio": {
+        "syndrome_rounds": 5,
+        "first_arm_rate_per_round": 0.005846501656361913,
+        "second_arm_rate_per_round": 0.0071912046636899984,
+        "per_round_ratio": 1.2300013044321705,
+        "interval_95": [
+          1.2150120879226076,
+          1.245322975529929
+        ]
+      },
+      "published_value": 1.29,
+      "published_value_inside_interval_of_ratio": false,
+      "published_value_inside_interval_of_per_round_ratio": false,
+      "per_round_ratio_over_published_value": 0.9534893832807523
+    },
+    {
+      "code_distance": 5,
+      "physical_error_rate": 0.006,
+      "arm": "ising_accurate",
+      "files": [
+        "first protocol: d5_p0.006_O1_factor1",
+        "extension protocol: d5_p0.006_O1_factor1",
+        "second extension protocol: d5_p0.006_O1_factor1"
+      ],
+      "shots": 655360,
+      "paired_outcomes_by_file": [
+        [
+          251006,
+          4423,
+          1920,
+          4795
+        ],
+        [
+          251163,
+          4393,
+          1856,
+          4732
+        ],
+        [
+          125556,
+          2197,
+          963,
+          2356
+        ]
+      ],
+      "ratio": {
+        "first_arm_errors": 16622,
+        "second_arm_errors": 22896,
+        "improvement_ratio": 1.3774515702081578,
+        "interval_95": [
+          1.3601311555042808,
+          1.3953089595198727
+        ],
+        "interval_excludes_one": true
+      },
+      "per_round_ratio": {
+        "syndrome_rounds": 5,
+        "first_arm_rate_per_round": 0.005178806561867477,
+        "second_arm_rate_per_round": 0.0071912046636899984,
+        "per_round_ratio": 1.3885833691183187,
+        "interval_95": [
+          1.3707038108106702,
+          1.407010931494455
+        ]
+      },
+      "published_value": 1.44,
+      "published_value_inside_interval_of_ratio": false,
+      "published_value_inside_interval_of_per_round_ratio": false,
+      "per_round_ratio_over_published_value": 0.9642940063321658
+    },
+    {
+      "code_distance": 9,
+      "physical_error_rate": 0.003,
+      "arm": "ising_fast",
+      "files": [
+        "extension protocol: d9_p0.003_O1_factor1",
+        "second extension protocol: d9_p0.003_O1_factor1"
+      ],
+      "shots": 393216,
+      "paired_outcomes_by_file": [
+        [
+          261568,
+          241,
+          239,
+          96
+        ],
+        [
+          130799,
+          102,
+          120,
+          51
+        ]
+      ],
+      "ratio": {
+        "first_arm_errors": 506,
+        "second_arm_errors": 490,
+        "improvement_ratio": 0.9683794466403162,
+        "interval_95": [
+          0.8715083798882681,
+          1.0764331210191083
+        ],
+        "interval_excludes_one": false
+      },
+      "per_round_ratio": {
+        "syndrome_rounds": 9,
+        "first_arm_rate_per_round": 0.00014314431783052362,
+        "second_arm_rate_per_round": 0.00013861299133810512,
+        "per_round_ratio": 0.9683443495271438,
+        "interval_95": [
+          0.8713721700232753,
+          1.0765209028725207
+        ]
+      },
+      "published_value": 1.1,
+      "published_value_inside_interval_of_ratio": false,
+      "published_value_inside_interval_of_per_round_ratio": false,
+      "per_round_ratio_over_published_value": 0.8803130450246761
+    },
+    {
+      "code_distance": 9,
+      "physical_error_rate": 0.003,
+      "arm": "ising_accurate",
+      "files": [
+        "extension protocol: d9_p0.003_O1_factor1",
+        "second extension protocol: d9_p0.003_O1_factor1"
+      ],
+      "shots": 393216,
+      "paired_outcomes_by_file": [
+        [
+          261687,
+          265,
+          120,
+          72
+        ],
+        [
+          130859,
+          116,
+          60,
+          37
+        ]
+      ],
+      "ratio": {
+        "first_arm_errors": 289,
+        "second_arm_errors": 490,
+        "improvement_ratio": 1.6955017301038062,
+        "interval_95": [
+          1.4953846153846153,
+          1.9210526315789473
+        ],
+        "interval_excludes_one": true
+      },
+      "per_round_ratio": {
+        "syndrome_rounds": 9,
+        "first_arm_rate_per_round": 8.171617840524448e-05,
+        "second_arm_rate_per_round": 0.00013861299133810512,
+        "per_round_ratio": 1.696273541460782,
+        "interval_95": [
+          1.49592987688674,
+          1.9221185944127837
+        ]
+      },
+      "published_value": 1.9,
+      "published_value_inside_interval_of_ratio": true,
+      "published_value_inside_interval_of_per_round_ratio": true,
+      "per_round_ratio_over_published_value": 0.8927755481372537
+    },
+    {
+      "code_distance": 9,
+      "physical_error_rate": 0.006,
+      "arm": "ising_fast",
+      "files": [
+        "extension protocol: d9_p0.006_O1_factor1",
+        "second extension protocol: d9_p0.006_O1_factor1"
+      ],
+      "shots": 393216,
+      "paired_outcomes_by_file": [
+        [
+          250621,
+          4946,
+          3846,
+          2731
+        ],
+        [
+          125379,
+          2379,
+          1914,
+          1400
+        ]
+      ],
+      "ratio": {
+        "first_arm_errors": 9891,
+        "second_arm_errors": 11456,
+        "improvement_ratio": 1.1582246486705086,
+        "interval_95": [
+          1.1340965654554505,
+          1.1830637684145462
+        ],
+        "interval_excludes_one": true
+      },
+      "per_round_ratio": {
+        "syndrome_rounds": 9,
+        "first_arm_rate_per_round": 0.0028594476443718486,
+        "second_arm_rate_per_round": 0.0033241667651164875,
+        "per_round_ratio": 1.1625205908768181,
+        "interval_95": [
+          1.1377168439333682,
+          1.1880971061133925
+        ]
+      },
+      "published_value": 1.24,
+      "published_value_inside_interval_of_ratio": false,
+      "published_value_inside_interval_of_per_round_ratio": false,
+      "per_round_ratio_over_published_value": 0.9375166055458211
+    },
+    {
+      "code_distance": 9,
+      "physical_error_rate": 0.006,
+      "arm": "ising_accurate",
+      "files": [
+        "extension protocol: d9_p0.006_O1_factor1",
+        "second extension protocol: d9_p0.006_O1_factor1"
+      ],
+      "shots": 393216,
+      "paired_outcomes_by_file": [
+        [
+          251775,
+          5329,
+          2692,
+          2348
+        ],
+        [
+          125982,
+          2617,
+          1311,
+          1162
+        ]
+      ],
+      "ratio": {
+        "first_arm_errors": 7513,
+        "second_arm_errors": 11456,
+        "improvement_ratio": 1.5248236390256888,
+        "interval_95": [
+          1.489954633830201,
+          1.5611587982832618
+        ],
+        "interval_excludes_one": true
+      },
+      "per_round_ratio": {
+        "syndrome_rounds": 9,
+        "first_arm_rate_per_round": 0.002159897163707458,
+        "second_arm_rate_per_round": 0.0033241667651164875,
+        "per_round_ratio": 1.5390393676940448,
+        "interval_95": [
+          1.5031892807822083,
+          1.5765739969431407
+        ]
+      },
+      "published_value": 1.66,
+      "published_value_inside_interval_of_ratio": false,
+      "published_value_inside_interval_of_per_round_ratio": false,
+      "per_round_ratio_over_published_value": 0.92713214921328
+    },
+    {
+      "code_distance": 13,
+      "physical_error_rate": 0.003,
+      "arm": "ising_fast",
+      "files": [
+        "extension protocol: d13_p0.003_O1_factor1",
+        "extension protocol: d13_p0.003_O1_factor1_part2",
+        "extension protocol: d13_p0.003_O1_factor1_part3",
+        "extension protocol: d13_p0.003_O1_factor1_part4",
+        "second extension protocol: d13_p0.003_O1_factor1"
+      ],
+      "shots": 1179648,
+      "paired_outcomes_by_file": [
+        [
+          262044,
+          47,
+          44,
+          9
+        ],
+        [
+          262029,
+          54,
+          56,
+          5
+        ],
+        [
+          262015,
+          55,
+          65,
+          9
+        ],
+        [
+          262024,
+          39,
+          64,
+          17
+        ],
+        [
+          131010,
+          26,
+          28,
+          8
+        ]
+      ],
+      "ratio": {
+        "first_arm_errors": 305,
+        "second_arm_errors": 269,
+        "improvement_ratio": 0.8819672131147541,
+        "interval_95": [
+          0.7581120943952803,
+          1.022950819672131
+        ],
+        "interval_excludes_one": false
+      },
+      "per_round_ratio": {
+        "syndrome_rounds": 13,
+        "first_arm_rate_per_round": 1.9893340828858186e-05,
+        "second_arm_rate_per_round": 1.7544779928269083e-05,
+        "per_round_ratio": 0.8819423584608688,
+        "interval_95": [
+          0.7580634313958181,
+          1.0229564253198193
+        ]
+      },
+      "published_value": 0.91,
+      "published_value_inside_interval_of_ratio": true,
+      "published_value_inside_interval_of_per_round_ratio": true,
+      "per_round_ratio_over_published_value": 0.9691674268800755
+    },
+    {
+      "code_distance": 13,
+      "physical_error_rate": 0.003,
+      "arm": "ising_accurate",
+      "files": [
+        "extension protocol: d13_p0.003_O1_factor1",
+        "extension protocol: d13_p0.003_O1_factor1_part2",
+        "extension protocol: d13_p0.003_O1_factor1_part3",
+        "extension protocol: d13_p0.003_O1_factor1_part4",
+        "second extension protocol: d13_p0.003_O1_factor1"
+      ],
+      "shots": 1179648,
+      "paired_outcomes_by_file": [
+        [
+          262065,
+          54,
+          23,
+          2
+        ],
+        [
+          262057,
+          57,
+          28,
+          2
+        ],
+        [
+          262040,
+          54,
+          40,
+          10
+        ],
+        [
+          262048,
+          45,
+          40,
+          11
+        ],
+        [
+          131020,
+          30,
+          18,
+          4
+        ]
+      ],
+      "ratio": {
+        "first_arm_errors": 178,
+        "second_arm_errors": 269,
+        "improvement_ratio": 1.5112359550561798,
+        "interval_95": [
+          1.2694300518134716,
+          1.8181818181818181
+        ],
+        "interval_excludes_one": true
+      },
+      "per_round_ratio": {
+        "syndrome_rounds": 13,
+        "first_arm_rate_per_round": 1.1608730061229977e-05,
+        "second_arm_rate_per_round": 1.7544779928269083e-05,
+        "per_round_ratio": 1.5113436039712826,
+        "interval_95": [
+          1.269481721845897,
+          1.8183611452527413
+        ]
+      },
+      "published_value": 1.32,
+      "published_value_inside_interval_of_ratio": true,
+      "published_value_inside_interval_of_per_round_ratio": true,
+      "per_round_ratio_over_published_value": 1.1449572757358202
+    },
+    {
+      "code_distance": 13,
+      "physical_error_rate": 0.006,
+      "arm": "ising_fast",
+      "files": [
+        "extension protocol: d13_p0.006_O1_factor1",
+        "second extension protocol: d13_p0.006_O1_factor1"
+      ],
+      "shots": 393216,
+      "paired_outcomes_by_file": [
+        [
+          252861,
+          4309,
+          3365,
+          1609
+        ],
+        [
+          126436,
+          2182,
+          1651,
+          803
+        ]
+      ],
+      "ratio": {
+        "first_arm_errors": 7428,
+        "second_arm_errors": 8903,
+        "improvement_ratio": 1.1985729671513192,
+        "interval_95": [
+          1.1680386776427545,
+          1.2298305084745762
+        ],
+        "interval_excludes_one": true
+      },
+      "per_round_ratio": {
+        "syndrome_rounds": 13,
+        "first_arm_rate_per_round": 0.001479075544723596,
+        "second_arm_rate_per_round": 0.001779146997573755,
+        "per_round_ratio": 1.2028777055510274,
+        "interval_95": [
+          1.1716547458405744,
+          1.2349061434915252
+        ]
+      },
+      "published_value": 1.27,
+      "published_value_inside_interval_of_ratio": false,
+      "published_value_inside_interval_of_per_round_ratio": false,
+      "per_round_ratio_over_published_value": 0.9471477996464782
+    },
+    {
+      "code_distance": 13,
+      "physical_error_rate": 0.006,
+      "arm": "ising_accurate",
+      "files": [
+        "extension protocol: d13_p0.006_O1_factor1",
+        "second extension protocol: d13_p0.006_O1_factor1"
+      ],
+      "shots": 393216,
+      "paired_outcomes_by_file": [
+        [
+          253945,
+          4694,
+          2281,
+          1224
+        ],
+        [
+          126929,
+          2340,
+          1158,
+          645
+        ]
+      ],
+      "ratio": {
+        "first_arm_errors": 5308,
+        "second_arm_errors": 8903,
+        "improvement_ratio": 1.6772795779954786,
+        "interval_95": [
+          1.6288946587537092,
+          1.7265506807866868
+        ],
+        "interval_excludes_one": true
+      },
+      "per_round_ratio": {
+        "syndrome_rounds": 13,
+        "first_arm_rate_per_round": 0.0010515473952493193,
+        "second_arm_rate_per_round": 0.001779146997573755,
+        "per_round_ratio": 1.6919322948367188,
+        "interval_95": [
+          1.6424300365413493,
+          1.7424927849861116
+        ]
+      },
+      "published_value": 1.76,
+      "published_value_inside_interval_of_ratio": false,
+      "published_value_inside_interval_of_per_round_ratio": false,
+      "per_round_ratio_over_published_value": 0.9613251675208629
+    }
+  ],
+  "excluded_files": [],
+  "many_rounds": {
+    "setting": "d13_p0.003_O1_factor1_rounds104",
+    "values": {
+      "ising_accurate": {
+        "blog post": 1.53,
+        "paper, Table 5 (X basis)": 1.32
+      },
+      "ising_fast": {
+        "blog post": 1.11,
+        "paper, Table 5 (X basis)": 0.91
+      }
+    },
+    "comparison": {
+      "ising_accurate": {
+        "both_bases": {
+          "ratio": 1.6331658291457287,
+          "interval_95": [
+            1.457142857142857,
+            1.8342541436464088
+          ],
+          "contains": {
+            "blog post": true,
+            "paper, Table 5 (X basis)": false
+          }
+        },
+        "both_bases_per_round": {
+          "ratio": 1.634726636130663,
+          "interval_95": [
+            1.4582036978037842,
+            1.8363549962555143
+          ],
+          "contains": {
+            "blog post": true,
+            "paper, Table 5 (X basis)": false
+          }
+        },
+        "x_basis": {
+          "ratio": 1.8421052631578947,
+          "interval_95": [
+            1.5694444444444444,
+            2.181318681318681
+          ],
+          "contains": {
+            "blog post": false,
+            "paper, Table 5 (X basis)": false
+          }
+        },
+        "x_basis_per_round": {
+          "ratio": 1.8443413215183138,
+          "interval_95": [
+            1.5709089138281254,
+            2.1848783125209597
+          ],
+          "contains": {
+            "blog post": false,
+            "paper, Table 5 (X basis)": false
+          }
+        }
+      },
+      "ising_fast": {
+        "both_bases": {
+          "ratio": 1.0483870967741935,
+          "interval_95": [
+            0.947136563876652,
+            1.1610169491525424
+          ],
+          "contains": {
+            "blog post": true,
+            "paper, Table 5 (X basis)": false
+          }
+        },
+        "both_bases_per_round": {
+          "ratio": 1.0485064091994563,
+          "interval_95": [
+            0.9470072095302483,
+            1.1614354201839299
+          ],
+          "contains": {
+            "blog post": true,
+            "paper, Table 5 (X basis)": false
+          }
+        },
+        "x_basis": {
+          "ratio": 1.1075949367088607,
+          "interval_95": [
+            0.9631901840490797,
+            1.2727272727272727
+          ],
+          "contains": {
+            "blog post": true,
+            "paper, Table 5 (X basis)": false
+          }
+        },
+        "x_basis_per_round": {
+          "ratio": 1.1078807285279164,
+          "interval_95": [
+            0.9631024970080319,
+            1.2736263718689786
+          ],
+          "contains": {
+            "blog post": true,
+            "paper, Table 5 (X basis)": false
+          }
+        }
+      }
+    }
+  }
+}
