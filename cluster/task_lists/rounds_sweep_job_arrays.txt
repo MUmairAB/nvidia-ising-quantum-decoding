@@ -1,0 +1,15 @@
+1 rounds_sweep_d5_p0.003_pymatching_only 3 16 8 cluster/task_lists/rounds_sweep_d5_p0.003_pymatching_only_tasks.txt
+1 rounds_sweep_d5_p0.003_ising_fast 3 16 36 cluster/task_lists/rounds_sweep_d5_p0.003_ising_fast_tasks.txt
+1 rounds_sweep_d5_p0.003_ising_accurate 3 16 48 cluster/task_lists/rounds_sweep_d5_p0.003_ising_accurate_tasks.txt
+1 rounds_sweep_d5_p0.006_pymatching_only 3 16 8 cluster/task_lists/rounds_sweep_d5_p0.006_pymatching_only_tasks.txt
+1 rounds_sweep_d5_p0.006_ising_fast 3 16 36 cluster/task_lists/rounds_sweep_d5_p0.006_ising_fast_tasks.txt
+1 rounds_sweep_d5_p0.006_ising_accurate 3 16 48 cluster/task_lists/rounds_sweep_d5_p0.006_ising_accurate_tasks.txt
+2 rounds_sweep_d9_p0.003_pymatching_only 3 32 10 cluster/task_lists/rounds_sweep_d9_p0.003_pymatching_only_tasks.txt
+2 rounds_sweep_d9_p0.003_ising_fast 3 32 60 cluster/task_lists/rounds_sweep_d9_p0.003_ising_fast_tasks.txt
+2 rounds_sweep_d9_p0.003_ising_accurate 3 32 82 cluster/task_lists/rounds_sweep_d9_p0.003_ising_accurate_tasks.txt
+1 rounds_sweep_d9_p0.006_pymatching_only 3 16 8 cluster/task_lists/rounds_sweep_d9_p0.006_pymatching_only_tasks.txt
+1 rounds_sweep_d9_p0.006_ising_fast 3 16 18 cluster/task_lists/rounds_sweep_d9_p0.006_ising_fast_tasks.txt
+1 rounds_sweep_d9_p0.006_ising_accurate 3 16 26 cluster/task_lists/rounds_sweep_d9_p0.006_ising_accurate_tasks.txt
+1 rounds_sweep_d13_p0.006_pymatching_only 2 48 10 cluster/task_lists/rounds_sweep_d13_p0.006_pymatching_only_tasks.txt
+1 rounds_sweep_d13_p0.006_ising_fast 2 48 92 cluster/task_lists/rounds_sweep_d13_p0.006_ising_fast_tasks.txt
+1 rounds_sweep_d13_p0.006_ising_accurate 2 48 160 cluster/task_lists/rounds_sweep_d13_p0.006_ising_accurate_tasks.txt

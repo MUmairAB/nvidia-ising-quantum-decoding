@@ -31,6 +31,31 @@ MANY_ROUNDS_SHOTS_PER_BASIS = 32768
 MANY_ROUNDS_BATCH_SIZE = 256
 BATCH_CONTROL_SAMPLE_SETTING = "d13_p0.006_O1_factor1"
 MANY_ROUNDS_PARTS = {0.003: 4, 0.006: 1}
+THIRD_EXTENSION_DIRECTORY = PROJECT_DIRECTORY / "outputs" / "decoder_extensions_v3"
+# Rounds of the sweep, as multiples of the code distance; one round count per multiple.
+ROUNDS_SWEEP_MULTIPLES = (2, 4, 8)
+ROUNDS_SWEEP_BATCH_SIZE = 256
+# Shots per basis at twice the distance, for each distance and error rate; the count halves when the
+# rounds double, so every point of a cell holds the same number of rounds in total.
+ROUNDS_SWEEP_SHOTS_AT_TWICE_THE_DISTANCE = {
+    (5, 0.003): 262144,
+    (5, 0.006): 262144,
+    (9, 0.003): 262144,
+    (9, 0.006): 65536,
+    (13, 0.006): 131072,
+}
+# The second extension protocol already holds this point (104 rounds at d = 13 and p = 0.006).
+ROUNDS_SWEEP_EXISTING = ((13, 0.006, 8),)
+ROUNDS_SWEEP_CORES_PER_TASK = 8
+# Tranche, memory in GB and wall limit in minutes of a task, for each cell and arm. The wall limits bound the
+# cost of a submission; the second tranche is submitted when the ceiling of the protocol allows it.
+ROUNDS_SWEEP_TASK_LIMITS = {
+    (5, 0.003): {"tranche": 1, "memory_gigabytes": 16, "wall_minutes": {"pymatching_only": 8, "ising_fast": 36, "ising_accurate": 48}},
+    (5, 0.006): {"tranche": 1, "memory_gigabytes": 16, "wall_minutes": {"pymatching_only": 8, "ising_fast": 36, "ising_accurate": 48}},
+    (9, 0.003): {"tranche": 2, "memory_gigabytes": 32, "wall_minutes": {"pymatching_only": 10, "ising_fast": 60, "ising_accurate": 82}},
+    (9, 0.006): {"tranche": 1, "memory_gigabytes": 16, "wall_minutes": {"pymatching_only": 8, "ising_fast": 18, "ising_accurate": 26}},
+    (13, 0.006): {"tranche": 1, "memory_gigabytes": 48, "wall_minutes": {"pymatching_only": 10, "ising_fast": 92, "ising_accurate": 160}},
+}
 # Decoding arms that run in a repository process, with the checkpoint each one loads.
 REPOSITORY_ARMS = {
     "pymatching_only": None,
@@ -184,8 +209,76 @@ def list_second_extension_controls():
     ]
 
 
-def find_setting(setting_name, second_extension=False):
-    """Return the setting with the given folder name, from the second extension protocol when asked."""
+def name_rounds_setting(code_distance, physical_error_rate, syndrome_rounds):
+    """Return the folder name of one setting of the rounds sweep."""
+    return f"{name_setting(code_distance, physical_error_rate, 'O1', 1.0)}_rounds{syndrome_rounds}"
+
+
+def list_third_extension_settings():
+    """Return the settings of the third extension protocol (rounds sweep) in a fixed order."""
+    settings = []
+    for (code_distance, physical_error_rate), shots_at_twice in ROUNDS_SWEEP_SHOTS_AT_TWICE_THE_DISTANCE.items():
+        for multiple in ROUNDS_SWEEP_MULTIPLES:
+            if (code_distance, physical_error_rate, multiple) in ROUNDS_SWEEP_EXISTING:
+                continue
+            syndrome_rounds = multiple * code_distance
+            name = name_rounds_setting(code_distance, physical_error_rate, syndrome_rounds)
+            settings.append(
+                {
+                    "name": name,
+                    "role": "rounds sweep",
+                    "condition_setting": name,
+                    "part": 1,
+                    "shots_per_basis": shots_at_twice * 2 // multiple,
+                    "run_settings": build_run_settings(
+                        code_distance,
+                        physical_error_rate,
+                        "O1",
+                        1.0,
+                        syndrome_rounds=syndrome_rounds,
+                        inference_batch_size=ROUNDS_SWEEP_BATCH_SIZE,
+                    ),
+                }
+            )
+    return settings
+
+
+def list_third_extension_task_groups():
+    """Return the job arrays of the rounds sweep: one per cell and arm, with its tranche, tasks, memory and wall limit."""
+    groups = []
+    for (code_distance, physical_error_rate), limits in ROUNDS_SWEEP_TASK_LIMITS.items():
+        cell_settings = [
+            setting
+            for setting in list_third_extension_settings()
+            if setting["run_settings"]["code_distance"] == code_distance
+            and setting["run_settings"]["physical_error_rate"] == physical_error_rate
+        ]
+        for arm in REPOSITORY_ARMS:
+            wall_minutes = limits["wall_minutes"][arm]
+            groups.append(
+                {
+                    "name": f"rounds_sweep_d{code_distance}_p{physical_error_rate:.3f}_{arm}",
+                    "arm": arm,
+                    "tranche": limits["tranche"],
+                    "memory_gigabytes": limits["memory_gigabytes"],
+                    "wall_minutes": wall_minutes,
+                    "tasks": [
+                        {"setting": setting["name"], "shots_per_basis": setting["shots_per_basis"]}
+                        for setting in cell_settings
+                    ],
+                    "worst_case_core_hours": len(cell_settings) * wall_minutes * ROUNDS_SWEEP_CORES_PER_TASK / 60.0,
+                }
+            )
+    return groups
+
+
+def find_setting(setting_name, second_extension=False, third_extension=False):
+    """Return the setting with the given folder name, from the second or third extension protocol when asked."""
+    if third_extension:
+        for setting in list_third_extension_settings():
+            if setting["name"] == setting_name:
+                return setting
+        raise KeyError(f"unknown setting {setting_name}")
     if second_extension:
         for setting in list_second_extension_settings() + list_second_extension_controls():
             if setting["name"] == setting_name:

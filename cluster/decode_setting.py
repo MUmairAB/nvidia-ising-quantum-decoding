@@ -62,6 +62,11 @@ def parse_arguments():
         help="look the setting up in the second extension protocol",
     )
     parser.add_argument(
+        "--third-extension",
+        action="store_true",
+        help="look the setting up in the third extension protocol",
+    )
+    parser.add_argument(
         "--correlated-second-stage",
         action="store_true",
         help="also store the predictions with correlated PyMatching as the second stage",
@@ -75,7 +80,14 @@ def main():
     machine = describe_machine()
     # The allocation is recorded before any work.
     print(json.dumps(machine), flush=True)
-    setting = find_setting(arguments.setting, second_extension=arguments.second_extension)
+    setting = find_setting(
+        arguments.setting,
+        second_extension=arguments.second_extension,
+        third_extension=arguments.third_extension,
+    )
+    if arguments.third_extension:
+        # Each setting of the third extension protocol is one file pair with a fixed number of shots.
+        assert arguments.shots == setting["shots_per_basis"], "the shots differ from the shots of the setting"
     sample_directory = Path(arguments.sample_directory).resolve()
     run_directory = Path(arguments.run_directory).resolve()
     checkpoint_name = REPOSITORY_ARMS[arguments.arm]

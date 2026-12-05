@@ -149,6 +149,46 @@ def test_second_extension_lists_its_settings_and_its_control():
     assert all(setting["run_settings"]["inference_batch_size"] is None for setting in settings if setting["role"] == "error-rate sweep")
 
 
+def test_third_extension_lists_the_rounds_sweep():
+    """The rounds sweep has 14 sample file pairs with equal total rounds inside each cell and batches of 256."""
+    from src.experiment_grid import find_setting, list_third_extension_settings
+
+    settings = list_third_extension_settings()
+    assert len(settings) == 14
+    assert len({setting["name"] for setting in settings}) == 14
+    assert "d13_p0.006_O1_factor1_rounds104" not in {setting["name"] for setting in settings}
+    cells = {}
+    for setting in settings:
+        run_settings = setting["run_settings"]
+        assert run_settings["inference_batch_size"] == 256
+        assert run_settings["syndrome_rounds"] % run_settings["code_distance"] == 0
+        cell = (run_settings["code_distance"], run_settings["physical_error_rate"])
+        cells.setdefault(cell, set()).add(setting["shots_per_basis"] * run_settings["syndrome_rounds"])
+    assert all(len(totals) == 1 for totals in cells.values())
+    assert sorted(cells) == [(5, 0.003), (5, 0.006), (9, 0.003), (9, 0.006), (13, 0.006)]
+    found = find_setting("d9_p0.003_O1_factor1_rounds72", third_extension=True)
+    assert found["shots_per_basis"] == 65536 and found["run_settings"]["syndrome_rounds"] == 72
+
+
+def test_rounds_sweep_task_groups_bound_the_cost():
+    """The 15 job arrays hold the 42 tasks once each, and the wall limits bound the cost of each tranche."""
+    from src.experiment_grid import list_third_extension_settings, list_third_extension_task_groups
+
+    groups = list_third_extension_task_groups()
+    assert len(groups) == 15
+    tasks = [(task["setting"], group["arm"]) for group in groups for task in group["tasks"]]
+    assert len(tasks) == 42 and len(set(tasks)) == 42
+    assert {setting for setting, _ in tasks} == {setting["name"] for setting in list_third_extension_settings()}
+    worst_case = {1: 0.0, 2: 0.0}
+    for group in groups:
+        worst_case[group["tranche"]] += group["worst_case_core_hours"]
+    assert abs(worst_case[1] - 164.2667) < 0.001 and worst_case[1] <= 165.0
+    assert abs(worst_case[2] - 60.8) < 0.001
+    assert {group["name"] for group in groups if group["tranche"] == 2} == {
+        f"rounds_sweep_d9_p0.003_{arm}" for arm in ("pymatching_only", "ising_fast", "ising_accurate")
+    }
+
+
 def test_basis_rule_has_three_verdicts_in_both_directions():
     """A claim is confirmed or contradicted only when the bases do not disagree and one shows a difference."""
     from src.extension_analysis import apply_basis_rule

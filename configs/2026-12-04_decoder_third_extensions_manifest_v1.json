@@ -1,0 +1,1206 @@
+{
+  "protocol": {
+    "path": "docs/protocol/decoder_extensions_v3.md",
+    "sha256": "b4dc0361f6f5d7136ed14a3d49ff341187dae6cde8a52f3bd9001df86a707c67"
+  },
+  "repository": {
+    "name": "NVIDIA/Ising-Decoding",
+    "commit": "12bbeb13c5cfc1a064171ac91b07aea61f2eaae8"
+  },
+  "checkpoints": {
+    "ising_fast": {
+      "file_name": "ising_decoder_surface_code_1_fast_r9_v1.0.77_fp16.safetensors",
+      "sha256": "22db7ad25b584d7588493d6ef815381c8d1263cfb29f212391a591b285ad0a05",
+      "full_precision_file_name": "ising_decoder_surface_code_1_fast_r9_v1.0.77_fp32.safetensors",
+      "full_precision_sha256": "77dba02d8e772ecf77046bc0722b19b5062ab9da59be803f919b6554cd6b2bd8"
+    },
+    "ising_accurate": {
+      "file_name": "ising_decoder_surface_code_1_accurate_r13_v1.0.86_fp16.safetensors",
+      "sha256": "a78bc059543aca37a56ca6c7c4ebb791df7830f274a3bfc773e6605ce07e925b",
+      "full_precision_file_name": "ising_decoder_surface_code_1_accurate_r13_v1.0.86_fp32.safetensors",
+      "full_precision_sha256": "44339b26a61bcbaf78a6af0b723a1f80bb0d376afe6e4e9440e35c6f78e51d13"
+    }
+  },
+  "sample_generation": {
+    "machine": "laptop CPU",
+    "package_versions": {
+      "torch": "2.15.0",
+      "stim": "1.16.0",
+      "PyMatching": "2.4.0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1"
+    }
+  },
+  "execution": {
+    "cluster": "Fir (Digital Research Alliance of Canada)",
+    "node_type": "CPU node",
+    "machine": "x86_64",
+    "python": "3.11.5",
+    "cores_per_job": 8,
+    "threads_per_job": 8,
+    "package_versions": {
+      "torch": "2.14.1+computecanada",
+      "stim": "1.16.0",
+      "PyMatching": "2.4.0",
+      "numpy": "2.4.2+computecanada",
+      "scipy": "1.17.1+computecanada"
+    },
+    "precision": "32-bit floats (full-precision copies of the released checkpoints)",
+    "control": "results/stage2_cluster_control.json"
+  },
+  "execution_files": {
+    "src/repository_entry.py": "b7e8f25950c4060e6a7657156c785400ad8acbe28fa681307323a61a7b900410",
+    "src/decoding_pipeline.py": "5c4e79ff80dc6912343704843514ba273c63fdfcc7d66f44ffe79b7e88b6b669",
+    "src/experiment_grid.py": "0370b8458bd37be0f68ffb78f90ef6df60745d7ce611b29b857278ab197c607b",
+    "cluster/decode_setting.py": "939ee7b1bb982c2a497583921394abc9d472b1e6020c3756636e8333090d3b61",
+    "cluster/decode_rounds_sweep.sbatch": "543fef90baa0a711f4a808a51325daee2c46d5060cc8e0cbb461416b155bff8f",
+    "cluster/submit_rounds_sweep.sh": "d2bc97fe52ef09fef4b88e100b648c4517f1f649f7423abdb26cc5f338dc851c"
+  },
+  "cost": {
+    "ceiling_core_hours": 165.0,
+    "cores_per_task": 8,
+    "worst_case_core_hours_by_tranche": {
+      "1": 164.27,
+      "2": 60.8
+    },
+    "job_array_table": "cluster/task_lists/rounds_sweep_job_arrays.txt",
+    "job_array_table_sha256": "ccdc0411f0a23de983ade7d80201b2d78f6111339479424be3a614ea1f25c365"
+  },
+  "task_groups": [
+    {
+      "name": "rounds_sweep_d5_p0.003_pymatching_only",
+      "task_list": "cluster/task_lists/rounds_sweep_d5_p0.003_pymatching_only_tasks.txt",
+      "task_list_sha256": "c91b46c1d706a4e72ccc29f801d292de563589b219812e52c9d51946513b473f",
+      "arm": "pymatching_only",
+      "tranche": 1,
+      "tasks": [
+        {
+          "setting": "d5_p0.003_O1_factor1_rounds10",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d5_p0.003_O1_factor1_rounds20",
+          "shots_per_basis": 131072
+        },
+        {
+          "setting": "d5_p0.003_O1_factor1_rounds40",
+          "shots_per_basis": 65536
+        }
+      ],
+      "memory_gigabytes": 16,
+      "wall_minutes": 8,
+      "worst_case_core_hours": 3.2
+    },
+    {
+      "name": "rounds_sweep_d5_p0.003_ising_fast",
+      "task_list": "cluster/task_lists/rounds_sweep_d5_p0.003_ising_fast_tasks.txt",
+      "task_list_sha256": "00f5b1dc47117431bfc17f7707d0dd28e19d6b0f9b84dbe7f9ab8867b00dd015",
+      "arm": "ising_fast",
+      "tranche": 1,
+      "tasks": [
+        {
+          "setting": "d5_p0.003_O1_factor1_rounds10",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d5_p0.003_O1_factor1_rounds20",
+          "shots_per_basis": 131072
+        },
+        {
+          "setting": "d5_p0.003_O1_factor1_rounds40",
+          "shots_per_basis": 65536
+        }
+      ],
+      "memory_gigabytes": 16,
+      "wall_minutes": 36,
+      "worst_case_core_hours": 14.4
+    },
+    {
+      "name": "rounds_sweep_d5_p0.003_ising_accurate",
+      "task_list": "cluster/task_lists/rounds_sweep_d5_p0.003_ising_accurate_tasks.txt",
+      "task_list_sha256": "66bfebde424c48acdacb9b9c86931d406202719446b64243285997fb77c9117f",
+      "arm": "ising_accurate",
+      "tranche": 1,
+      "tasks": [
+        {
+          "setting": "d5_p0.003_O1_factor1_rounds10",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d5_p0.003_O1_factor1_rounds20",
+          "shots_per_basis": 131072
+        },
+        {
+          "setting": "d5_p0.003_O1_factor1_rounds40",
+          "shots_per_basis": 65536
+        }
+      ],
+      "memory_gigabytes": 16,
+      "wall_minutes": 48,
+      "worst_case_core_hours": 19.2
+    },
+    {
+      "name": "rounds_sweep_d5_p0.006_pymatching_only",
+      "task_list": "cluster/task_lists/rounds_sweep_d5_p0.006_pymatching_only_tasks.txt",
+      "task_list_sha256": "ea8abfbd059fb01872ac251f345cc509f6d058e5213d6c4f111332097737bcff",
+      "arm": "pymatching_only",
+      "tranche": 1,
+      "tasks": [
+        {
+          "setting": "d5_p0.006_O1_factor1_rounds10",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d5_p0.006_O1_factor1_rounds20",
+          "shots_per_basis": 131072
+        },
+        {
+          "setting": "d5_p0.006_O1_factor1_rounds40",
+          "shots_per_basis": 65536
+        }
+      ],
+      "memory_gigabytes": 16,
+      "wall_minutes": 8,
+      "worst_case_core_hours": 3.2
+    },
+    {
+      "name": "rounds_sweep_d5_p0.006_ising_fast",
+      "task_list": "cluster/task_lists/rounds_sweep_d5_p0.006_ising_fast_tasks.txt",
+      "task_list_sha256": "a332f1930f94735596dd901bd889b02a3fe5c7c954d325678685c3dffd316a85",
+      "arm": "ising_fast",
+      "tranche": 1,
+      "tasks": [
+        {
+          "setting": "d5_p0.006_O1_factor1_rounds10",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d5_p0.006_O1_factor1_rounds20",
+          "shots_per_basis": 131072
+        },
+        {
+          "setting": "d5_p0.006_O1_factor1_rounds40",
+          "shots_per_basis": 65536
+        }
+      ],
+      "memory_gigabytes": 16,
+      "wall_minutes": 36,
+      "worst_case_core_hours": 14.4
+    },
+    {
+      "name": "rounds_sweep_d5_p0.006_ising_accurate",
+      "task_list": "cluster/task_lists/rounds_sweep_d5_p0.006_ising_accurate_tasks.txt",
+      "task_list_sha256": "f3a91d601bc1f1bb00440e2778eabc6cb6afbdf4b16aa3408a3c8ffd2c0e4d7c",
+      "arm": "ising_accurate",
+      "tranche": 1,
+      "tasks": [
+        {
+          "setting": "d5_p0.006_O1_factor1_rounds10",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d5_p0.006_O1_factor1_rounds20",
+          "shots_per_basis": 131072
+        },
+        {
+          "setting": "d5_p0.006_O1_factor1_rounds40",
+          "shots_per_basis": 65536
+        }
+      ],
+      "memory_gigabytes": 16,
+      "wall_minutes": 48,
+      "worst_case_core_hours": 19.2
+    },
+    {
+      "name": "rounds_sweep_d9_p0.003_pymatching_only",
+      "task_list": "cluster/task_lists/rounds_sweep_d9_p0.003_pymatching_only_tasks.txt",
+      "task_list_sha256": "8790bc024742065f54d00b39b5bfc6de4cac70b0dad9982a74066f48718516c4",
+      "arm": "pymatching_only",
+      "tranche": 2,
+      "tasks": [
+        {
+          "setting": "d9_p0.003_O1_factor1_rounds18",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d9_p0.003_O1_factor1_rounds36",
+          "shots_per_basis": 131072
+        },
+        {
+          "setting": "d9_p0.003_O1_factor1_rounds72",
+          "shots_per_basis": 65536
+        }
+      ],
+      "memory_gigabytes": 32,
+      "wall_minutes": 10,
+      "worst_case_core_hours": 4.0
+    },
+    {
+      "name": "rounds_sweep_d9_p0.003_ising_fast",
+      "task_list": "cluster/task_lists/rounds_sweep_d9_p0.003_ising_fast_tasks.txt",
+      "task_list_sha256": "1c95fdcada520cbd22e009936fe4acc400c3957cc9d70387243e04aad5082286",
+      "arm": "ising_fast",
+      "tranche": 2,
+      "tasks": [
+        {
+          "setting": "d9_p0.003_O1_factor1_rounds18",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d9_p0.003_O1_factor1_rounds36",
+          "shots_per_basis": 131072
+        },
+        {
+          "setting": "d9_p0.003_O1_factor1_rounds72",
+          "shots_per_basis": 65536
+        }
+      ],
+      "memory_gigabytes": 32,
+      "wall_minutes": 60,
+      "worst_case_core_hours": 24.0
+    },
+    {
+      "name": "rounds_sweep_d9_p0.003_ising_accurate",
+      "task_list": "cluster/task_lists/rounds_sweep_d9_p0.003_ising_accurate_tasks.txt",
+      "task_list_sha256": "915e6f51c4eeb751f93250810db738f1c6b66feeedb9d26456c7ef9289b54b81",
+      "arm": "ising_accurate",
+      "tranche": 2,
+      "tasks": [
+        {
+          "setting": "d9_p0.003_O1_factor1_rounds18",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d9_p0.003_O1_factor1_rounds36",
+          "shots_per_basis": 131072
+        },
+        {
+          "setting": "d9_p0.003_O1_factor1_rounds72",
+          "shots_per_basis": 65536
+        }
+      ],
+      "memory_gigabytes": 32,
+      "wall_minutes": 82,
+      "worst_case_core_hours": 32.8
+    },
+    {
+      "name": "rounds_sweep_d9_p0.006_pymatching_only",
+      "task_list": "cluster/task_lists/rounds_sweep_d9_p0.006_pymatching_only_tasks.txt",
+      "task_list_sha256": "7a3e47db9fe1bcb551a7a7c875d96f8589fdbeb5d436ec08331725c577494dd1",
+      "arm": "pymatching_only",
+      "tranche": 1,
+      "tasks": [
+        {
+          "setting": "d9_p0.006_O1_factor1_rounds18",
+          "shots_per_basis": 65536
+        },
+        {
+          "setting": "d9_p0.006_O1_factor1_rounds36",
+          "shots_per_basis": 32768
+        },
+        {
+          "setting": "d9_p0.006_O1_factor1_rounds72",
+          "shots_per_basis": 16384
+        }
+      ],
+      "memory_gigabytes": 16,
+      "wall_minutes": 8,
+      "worst_case_core_hours": 3.2
+    },
+    {
+      "name": "rounds_sweep_d9_p0.006_ising_fast",
+      "task_list": "cluster/task_lists/rounds_sweep_d9_p0.006_ising_fast_tasks.txt",
+      "task_list_sha256": "1d4837f950468a7114faa8c9b96c4bc8cb0868bedd6e3438e9511e150fed141c",
+      "arm": "ising_fast",
+      "tranche": 1,
+      "tasks": [
+        {
+          "setting": "d9_p0.006_O1_factor1_rounds18",
+          "shots_per_basis": 65536
+        },
+        {
+          "setting": "d9_p0.006_O1_factor1_rounds36",
+          "shots_per_basis": 32768
+        },
+        {
+          "setting": "d9_p0.006_O1_factor1_rounds72",
+          "shots_per_basis": 16384
+        }
+      ],
+      "memory_gigabytes": 16,
+      "wall_minutes": 18,
+      "worst_case_core_hours": 7.2
+    },
+    {
+      "name": "rounds_sweep_d9_p0.006_ising_accurate",
+      "task_list": "cluster/task_lists/rounds_sweep_d9_p0.006_ising_accurate_tasks.txt",
+      "task_list_sha256": "0742f159cc0e307a40e8453af2771566959a4aa8a60fb7d8742f11ef402fdd22",
+      "arm": "ising_accurate",
+      "tranche": 1,
+      "tasks": [
+        {
+          "setting": "d9_p0.006_O1_factor1_rounds18",
+          "shots_per_basis": 65536
+        },
+        {
+          "setting": "d9_p0.006_O1_factor1_rounds36",
+          "shots_per_basis": 32768
+        },
+        {
+          "setting": "d9_p0.006_O1_factor1_rounds72",
+          "shots_per_basis": 16384
+        }
+      ],
+      "memory_gigabytes": 16,
+      "wall_minutes": 26,
+      "worst_case_core_hours": 10.4
+    },
+    {
+      "name": "rounds_sweep_d13_p0.006_pymatching_only",
+      "task_list": "cluster/task_lists/rounds_sweep_d13_p0.006_pymatching_only_tasks.txt",
+      "task_list_sha256": "61d63bf50ffe832a9f7cbdad57699421720049cf24941c1dd8e45294afd50f3f",
+      "arm": "pymatching_only",
+      "tranche": 1,
+      "tasks": [
+        {
+          "setting": "d13_p0.006_O1_factor1_rounds26",
+          "shots_per_basis": 131072
+        },
+        {
+          "setting": "d13_p0.006_O1_factor1_rounds52",
+          "shots_per_basis": 65536
+        }
+      ],
+      "memory_gigabytes": 48,
+      "wall_minutes": 10,
+      "worst_case_core_hours": 2.67
+    },
+    {
+      "name": "rounds_sweep_d13_p0.006_ising_fast",
+      "task_list": "cluster/task_lists/rounds_sweep_d13_p0.006_ising_fast_tasks.txt",
+      "task_list_sha256": "03323acbd3da6c4c6d5807973053a63c447b622474c752a08320f0bbddc3862b",
+      "arm": "ising_fast",
+      "tranche": 1,
+      "tasks": [
+        {
+          "setting": "d13_p0.006_O1_factor1_rounds26",
+          "shots_per_basis": 131072
+        },
+        {
+          "setting": "d13_p0.006_O1_factor1_rounds52",
+          "shots_per_basis": 65536
+        }
+      ],
+      "memory_gigabytes": 48,
+      "wall_minutes": 92,
+      "worst_case_core_hours": 24.53
+    },
+    {
+      "name": "rounds_sweep_d13_p0.006_ising_accurate",
+      "task_list": "cluster/task_lists/rounds_sweep_d13_p0.006_ising_accurate_tasks.txt",
+      "task_list_sha256": "2b40fa2eb1bb369691ed77323337620b27dba4492e18a4d87513a1062ddfc108",
+      "arm": "ising_accurate",
+      "tranche": 1,
+      "tasks": [
+        {
+          "setting": "d13_p0.006_O1_factor1_rounds26",
+          "shots_per_basis": 131072
+        },
+        {
+          "setting": "d13_p0.006_O1_factor1_rounds52",
+          "shots_per_basis": 65536
+        }
+      ],
+      "memory_gigabytes": 48,
+      "wall_minutes": 160,
+      "worst_case_core_hours": 42.67
+    }
+  ],
+  "settings": [
+    {
+      "name": "d5_p0.003_O1_factor1_rounds10",
+      "role": "rounds sweep",
+      "condition_setting": "d5_p0.003_O1_factor1_rounds10",
+      "part": 1,
+      "shots_per_basis": 262144,
+      "run_settings": {
+        "inference_batch_size": 256,
+        "code_distance": 5,
+        "syndrome_rounds": 10,
+        "orientation": "O1",
+        "physical_error_rate": 0.003,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.002,
+          "p_prep_Z": 0.002,
+          "p_meas_X": 0.002,
+          "p_meas_Z": 0.002,
+          "p_idle_cnot_X": 0.001,
+          "p_idle_cnot_Y": 0.001,
+          "p_idle_cnot_Z": 0.001,
+          "p_idle_spam_X": 0.001996,
+          "p_idle_spam_Y": 0.001996,
+          "p_idle_spam_Z": 0.001996,
+          "p_cnot_IX": 0.0002,
+          "p_cnot_IY": 0.0002,
+          "p_cnot_IZ": 0.0002,
+          "p_cnot_XI": 0.0002,
+          "p_cnot_XX": 0.0002,
+          "p_cnot_XY": 0.0002,
+          "p_cnot_XZ": 0.0002,
+          "p_cnot_YI": 0.0002,
+          "p_cnot_YX": 0.0002,
+          "p_cnot_YY": 0.0002,
+          "p_cnot_YZ": 0.0002,
+          "p_cnot_ZI": 0.0002,
+          "p_cnot_ZX": 0.0002,
+          "p_cnot_ZY": 0.0002,
+          "p_cnot_ZZ": 0.0002
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 262144,
+          "detector_count": 240,
+          "sample_sha256": "1c3a62df21dde237115978167707d9882a2e18617fd7ee1ee20d512048c76fb2",
+          "zeroed_copy_sha256": "eafdcdd0ac4a94ea3d33ca18cd460e34ef19268cff9f83b0a5f2ac731d4fdfef"
+        },
+        "Z": {
+          "shots": 262144,
+          "detector_count": 240,
+          "sample_sha256": "03b73d3b7918c24468d253f4ef6b766232512a559b242ae07bee54b06773666c",
+          "zeroed_copy_sha256": "dd58ce43b70f82b83002273b7b313ddd2e5fda17df7e8e9bc2ed3282ffb9d67a"
+        }
+      }
+    },
+    {
+      "name": "d5_p0.003_O1_factor1_rounds20",
+      "role": "rounds sweep",
+      "condition_setting": "d5_p0.003_O1_factor1_rounds20",
+      "part": 1,
+      "shots_per_basis": 131072,
+      "run_settings": {
+        "inference_batch_size": 256,
+        "code_distance": 5,
+        "syndrome_rounds": 20,
+        "orientation": "O1",
+        "physical_error_rate": 0.003,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.002,
+          "p_prep_Z": 0.002,
+          "p_meas_X": 0.002,
+          "p_meas_Z": 0.002,
+          "p_idle_cnot_X": 0.001,
+          "p_idle_cnot_Y": 0.001,
+          "p_idle_cnot_Z": 0.001,
+          "p_idle_spam_X": 0.001996,
+          "p_idle_spam_Y": 0.001996,
+          "p_idle_spam_Z": 0.001996,
+          "p_cnot_IX": 0.0002,
+          "p_cnot_IY": 0.0002,
+          "p_cnot_IZ": 0.0002,
+          "p_cnot_XI": 0.0002,
+          "p_cnot_XX": 0.0002,
+          "p_cnot_XY": 0.0002,
+          "p_cnot_XZ": 0.0002,
+          "p_cnot_YI": 0.0002,
+          "p_cnot_YX": 0.0002,
+          "p_cnot_YY": 0.0002,
+          "p_cnot_YZ": 0.0002,
+          "p_cnot_ZI": 0.0002,
+          "p_cnot_ZX": 0.0002,
+          "p_cnot_ZY": 0.0002,
+          "p_cnot_ZZ": 0.0002
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 131072,
+          "detector_count": 480,
+          "sample_sha256": "a087d19fb00850aff7f209e1d5a61d29669232bfded3739da244a6e6edb8c2fe",
+          "zeroed_copy_sha256": "4bd48cbfe0dcd6937aad84a7744d62891add71d1e09246e52804fc9e851cbb5e"
+        },
+        "Z": {
+          "shots": 131072,
+          "detector_count": 480,
+          "sample_sha256": "afcda78b5facf412b2250de88e1126e3783fcf76023974ca77b0271d172e4813",
+          "zeroed_copy_sha256": "41caa006e6b65324d4ce134430a8faf0f84e12ad7b745c694b3ec49d3fa1b4ea"
+        }
+      }
+    },
+    {
+      "name": "d5_p0.003_O1_factor1_rounds40",
+      "role": "rounds sweep",
+      "condition_setting": "d5_p0.003_O1_factor1_rounds40",
+      "part": 1,
+      "shots_per_basis": 65536,
+      "run_settings": {
+        "inference_batch_size": 256,
+        "code_distance": 5,
+        "syndrome_rounds": 40,
+        "orientation": "O1",
+        "physical_error_rate": 0.003,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.002,
+          "p_prep_Z": 0.002,
+          "p_meas_X": 0.002,
+          "p_meas_Z": 0.002,
+          "p_idle_cnot_X": 0.001,
+          "p_idle_cnot_Y": 0.001,
+          "p_idle_cnot_Z": 0.001,
+          "p_idle_spam_X": 0.001996,
+          "p_idle_spam_Y": 0.001996,
+          "p_idle_spam_Z": 0.001996,
+          "p_cnot_IX": 0.0002,
+          "p_cnot_IY": 0.0002,
+          "p_cnot_IZ": 0.0002,
+          "p_cnot_XI": 0.0002,
+          "p_cnot_XX": 0.0002,
+          "p_cnot_XY": 0.0002,
+          "p_cnot_XZ": 0.0002,
+          "p_cnot_YI": 0.0002,
+          "p_cnot_YX": 0.0002,
+          "p_cnot_YY": 0.0002,
+          "p_cnot_YZ": 0.0002,
+          "p_cnot_ZI": 0.0002,
+          "p_cnot_ZX": 0.0002,
+          "p_cnot_ZY": 0.0002,
+          "p_cnot_ZZ": 0.0002
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 65536,
+          "detector_count": 960,
+          "sample_sha256": "3942f21cec4073e13ae006e5388d7ceb856af2806b85e18ec0e49e7845ab5d61",
+          "zeroed_copy_sha256": "45bc5dfbf7bdda7dae032217ce67b10e11cfae49c58f7df6c76cb6d1f093891b"
+        },
+        "Z": {
+          "shots": 65536,
+          "detector_count": 960,
+          "sample_sha256": "ffc8a57d7821c89df62bfc3c1f7daedfea426f83b3255c3d6bd3eca9dfbbd45e",
+          "zeroed_copy_sha256": "3896c70d697a98348fff644c5abc9a4b3f3cfaa3ad87b583ee98ccedf4f31270"
+        }
+      }
+    },
+    {
+      "name": "d5_p0.006_O1_factor1_rounds10",
+      "role": "rounds sweep",
+      "condition_setting": "d5_p0.006_O1_factor1_rounds10",
+      "part": 1,
+      "shots_per_basis": 262144,
+      "run_settings": {
+        "inference_batch_size": 256,
+        "code_distance": 5,
+        "syndrome_rounds": 10,
+        "orientation": "O1",
+        "physical_error_rate": 0.006,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.004,
+          "p_prep_Z": 0.004,
+          "p_meas_X": 0.004,
+          "p_meas_Z": 0.004,
+          "p_idle_cnot_X": 0.002,
+          "p_idle_cnot_Y": 0.002,
+          "p_idle_cnot_Z": 0.002,
+          "p_idle_spam_X": 0.003984,
+          "p_idle_spam_Y": 0.003984,
+          "p_idle_spam_Z": 0.003984,
+          "p_cnot_IX": 0.0004,
+          "p_cnot_IY": 0.0004,
+          "p_cnot_IZ": 0.0004,
+          "p_cnot_XI": 0.0004,
+          "p_cnot_XX": 0.0004,
+          "p_cnot_XY": 0.0004,
+          "p_cnot_XZ": 0.0004,
+          "p_cnot_YI": 0.0004,
+          "p_cnot_YX": 0.0004,
+          "p_cnot_YY": 0.0004,
+          "p_cnot_YZ": 0.0004,
+          "p_cnot_ZI": 0.0004,
+          "p_cnot_ZX": 0.0004,
+          "p_cnot_ZY": 0.0004,
+          "p_cnot_ZZ": 0.0004
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 262144,
+          "detector_count": 240,
+          "sample_sha256": "cecc1ca8c41fb88139a5ee307c05d1649ae20b1d2cebfab6dcaf9940e4c68ff7",
+          "zeroed_copy_sha256": "89809da94a5e193900956be3153b9624db9cd34407b5aae52a60c886242bfb7c"
+        },
+        "Z": {
+          "shots": 262144,
+          "detector_count": 240,
+          "sample_sha256": "6860c3fd8b5c2086b66bae8d50b68ba90bbe842dc05abb839be2746a3e4f19d1",
+          "zeroed_copy_sha256": "cba7b280b3904441358537c1b5238a8005ceb94be27cce2c5b780a9e9dba96d3"
+        }
+      }
+    },
+    {
+      "name": "d5_p0.006_O1_factor1_rounds20",
+      "role": "rounds sweep",
+      "condition_setting": "d5_p0.006_O1_factor1_rounds20",
+      "part": 1,
+      "shots_per_basis": 131072,
+      "run_settings": {
+        "inference_batch_size": 256,
+        "code_distance": 5,
+        "syndrome_rounds": 20,
+        "orientation": "O1",
+        "physical_error_rate": 0.006,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.004,
+          "p_prep_Z": 0.004,
+          "p_meas_X": 0.004,
+          "p_meas_Z": 0.004,
+          "p_idle_cnot_X": 0.002,
+          "p_idle_cnot_Y": 0.002,
+          "p_idle_cnot_Z": 0.002,
+          "p_idle_spam_X": 0.003984,
+          "p_idle_spam_Y": 0.003984,
+          "p_idle_spam_Z": 0.003984,
+          "p_cnot_IX": 0.0004,
+          "p_cnot_IY": 0.0004,
+          "p_cnot_IZ": 0.0004,
+          "p_cnot_XI": 0.0004,
+          "p_cnot_XX": 0.0004,
+          "p_cnot_XY": 0.0004,
+          "p_cnot_XZ": 0.0004,
+          "p_cnot_YI": 0.0004,
+          "p_cnot_YX": 0.0004,
+          "p_cnot_YY": 0.0004,
+          "p_cnot_YZ": 0.0004,
+          "p_cnot_ZI": 0.0004,
+          "p_cnot_ZX": 0.0004,
+          "p_cnot_ZY": 0.0004,
+          "p_cnot_ZZ": 0.0004
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 131072,
+          "detector_count": 480,
+          "sample_sha256": "529d37dc5f4403d7ef4529bc4ece315b6f67c6b6304fc2574f9480c3e79c0d77",
+          "zeroed_copy_sha256": "9390c601b113502b1427afd4d01ea0d3c6c40322785328e41147addecf738f09"
+        },
+        "Z": {
+          "shots": 131072,
+          "detector_count": 480,
+          "sample_sha256": "91e3c943ad7d54d73c0ed517128036473d92db79907c30ce135ce0ccf14d92f6",
+          "zeroed_copy_sha256": "2bad466b0c7952739341f86cea05377e9a580c65d5e2d0ba014d0623adbbd8c7"
+        }
+      }
+    },
+    {
+      "name": "d5_p0.006_O1_factor1_rounds40",
+      "role": "rounds sweep",
+      "condition_setting": "d5_p0.006_O1_factor1_rounds40",
+      "part": 1,
+      "shots_per_basis": 65536,
+      "run_settings": {
+        "inference_batch_size": 256,
+        "code_distance": 5,
+        "syndrome_rounds": 40,
+        "orientation": "O1",
+        "physical_error_rate": 0.006,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.004,
+          "p_prep_Z": 0.004,
+          "p_meas_X": 0.004,
+          "p_meas_Z": 0.004,
+          "p_idle_cnot_X": 0.002,
+          "p_idle_cnot_Y": 0.002,
+          "p_idle_cnot_Z": 0.002,
+          "p_idle_spam_X": 0.003984,
+          "p_idle_spam_Y": 0.003984,
+          "p_idle_spam_Z": 0.003984,
+          "p_cnot_IX": 0.0004,
+          "p_cnot_IY": 0.0004,
+          "p_cnot_IZ": 0.0004,
+          "p_cnot_XI": 0.0004,
+          "p_cnot_XX": 0.0004,
+          "p_cnot_XY": 0.0004,
+          "p_cnot_XZ": 0.0004,
+          "p_cnot_YI": 0.0004,
+          "p_cnot_YX": 0.0004,
+          "p_cnot_YY": 0.0004,
+          "p_cnot_YZ": 0.0004,
+          "p_cnot_ZI": 0.0004,
+          "p_cnot_ZX": 0.0004,
+          "p_cnot_ZY": 0.0004,
+          "p_cnot_ZZ": 0.0004
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 65536,
+          "detector_count": 960,
+          "sample_sha256": "5c7ee6ebc434866675fb4003ad31360b06118057f54ccb17f3a70945bfc41375",
+          "zeroed_copy_sha256": "4e224476730fb1a804fdb9b6bc4bef20a4f121f94d6e6849d425e3f3832cd20b"
+        },
+        "Z": {
+          "shots": 65536,
+          "detector_count": 960,
+          "sample_sha256": "32c301653dd8ecf7256fe890850f00ce2c545f223bf58b35fc2f2626df0daa58",
+          "zeroed_copy_sha256": "5ea46788536b3ce22c6ef28dc63fee89551c75a222bb2ce6a95a19c590d870e0"
+        }
+      }
+    },
+    {
+      "name": "d9_p0.003_O1_factor1_rounds18",
+      "role": "rounds sweep",
+      "condition_setting": "d9_p0.003_O1_factor1_rounds18",
+      "part": 1,
+      "shots_per_basis": 262144,
+      "run_settings": {
+        "inference_batch_size": 256,
+        "code_distance": 9,
+        "syndrome_rounds": 18,
+        "orientation": "O1",
+        "physical_error_rate": 0.003,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.002,
+          "p_prep_Z": 0.002,
+          "p_meas_X": 0.002,
+          "p_meas_Z": 0.002,
+          "p_idle_cnot_X": 0.001,
+          "p_idle_cnot_Y": 0.001,
+          "p_idle_cnot_Z": 0.001,
+          "p_idle_spam_X": 0.001996,
+          "p_idle_spam_Y": 0.001996,
+          "p_idle_spam_Z": 0.001996,
+          "p_cnot_IX": 0.0002,
+          "p_cnot_IY": 0.0002,
+          "p_cnot_IZ": 0.0002,
+          "p_cnot_XI": 0.0002,
+          "p_cnot_XX": 0.0002,
+          "p_cnot_XY": 0.0002,
+          "p_cnot_XZ": 0.0002,
+          "p_cnot_YI": 0.0002,
+          "p_cnot_YX": 0.0002,
+          "p_cnot_YY": 0.0002,
+          "p_cnot_YZ": 0.0002,
+          "p_cnot_ZI": 0.0002,
+          "p_cnot_ZX": 0.0002,
+          "p_cnot_ZY": 0.0002,
+          "p_cnot_ZZ": 0.0002
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 262144,
+          "detector_count": 1440,
+          "sample_sha256": "102ed5bf8dfa2bf7a89fa5be591f6e2dbe79c97ca2458d0601c1a35911857339",
+          "zeroed_copy_sha256": "a5f30748c81c5c0c23091d74ffdb0b2124e47a8d94648f81382d1b9b1668ea61"
+        },
+        "Z": {
+          "shots": 262144,
+          "detector_count": 1440,
+          "sample_sha256": "f76663d8c7ed74388ae497f857b8307c84e643e5a586e5d117d624518d49d02b",
+          "zeroed_copy_sha256": "a4dae460dccf46569e46ce11078c7b9533d40f6f1650c4e01aca30dd96e6a95e"
+        }
+      }
+    },
+    {
+      "name": "d9_p0.003_O1_factor1_rounds36",
+      "role": "rounds sweep",
+      "condition_setting": "d9_p0.003_O1_factor1_rounds36",
+      "part": 1,
+      "shots_per_basis": 131072,
+      "run_settings": {
+        "inference_batch_size": 256,
+        "code_distance": 9,
+        "syndrome_rounds": 36,
+        "orientation": "O1",
+        "physical_error_rate": 0.003,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.002,
+          "p_prep_Z": 0.002,
+          "p_meas_X": 0.002,
+          "p_meas_Z": 0.002,
+          "p_idle_cnot_X": 0.001,
+          "p_idle_cnot_Y": 0.001,
+          "p_idle_cnot_Z": 0.001,
+          "p_idle_spam_X": 0.001996,
+          "p_idle_spam_Y": 0.001996,
+          "p_idle_spam_Z": 0.001996,
+          "p_cnot_IX": 0.0002,
+          "p_cnot_IY": 0.0002,
+          "p_cnot_IZ": 0.0002,
+          "p_cnot_XI": 0.0002,
+          "p_cnot_XX": 0.0002,
+          "p_cnot_XY": 0.0002,
+          "p_cnot_XZ": 0.0002,
+          "p_cnot_YI": 0.0002,
+          "p_cnot_YX": 0.0002,
+          "p_cnot_YY": 0.0002,
+          "p_cnot_YZ": 0.0002,
+          "p_cnot_ZI": 0.0002,
+          "p_cnot_ZX": 0.0002,
+          "p_cnot_ZY": 0.0002,
+          "p_cnot_ZZ": 0.0002
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 131072,
+          "detector_count": 2880,
+          "sample_sha256": "1e02b801e331ed9c474de80380d40a3aad9b4b1b525854a6b563298193793460",
+          "zeroed_copy_sha256": "362ca8ade02041b42bc450e7c07f8018f4a34a96fa44e3f2de593614e1ef4743"
+        },
+        "Z": {
+          "shots": 131072,
+          "detector_count": 2880,
+          "sample_sha256": "52475c47ec40d3756f41579f9050df5c4b682e09aa715502386c1b96850c501d",
+          "zeroed_copy_sha256": "b73c2e77d3a3c245778c76bff83f9c16d79a922fa0aeb516efe1e1bd5d1dc804"
+        }
+      }
+    },
+    {
+      "name": "d9_p0.003_O1_factor1_rounds72",
+      "role": "rounds sweep",
+      "condition_setting": "d9_p0.003_O1_factor1_rounds72",
+      "part": 1,
+      "shots_per_basis": 65536,
+      "run_settings": {
+        "inference_batch_size": 256,
+        "code_distance": 9,
+        "syndrome_rounds": 72,
+        "orientation": "O1",
+        "physical_error_rate": 0.003,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.002,
+          "p_prep_Z": 0.002,
+          "p_meas_X": 0.002,
+          "p_meas_Z": 0.002,
+          "p_idle_cnot_X": 0.001,
+          "p_idle_cnot_Y": 0.001,
+          "p_idle_cnot_Z": 0.001,
+          "p_idle_spam_X": 0.001996,
+          "p_idle_spam_Y": 0.001996,
+          "p_idle_spam_Z": 0.001996,
+          "p_cnot_IX": 0.0002,
+          "p_cnot_IY": 0.0002,
+          "p_cnot_IZ": 0.0002,
+          "p_cnot_XI": 0.0002,
+          "p_cnot_XX": 0.0002,
+          "p_cnot_XY": 0.0002,
+          "p_cnot_XZ": 0.0002,
+          "p_cnot_YI": 0.0002,
+          "p_cnot_YX": 0.0002,
+          "p_cnot_YY": 0.0002,
+          "p_cnot_YZ": 0.0002,
+          "p_cnot_ZI": 0.0002,
+          "p_cnot_ZX": 0.0002,
+          "p_cnot_ZY": 0.0002,
+          "p_cnot_ZZ": 0.0002
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 65536,
+          "detector_count": 5760,
+          "sample_sha256": "e6e03d24fb0f00a5374cf7cb5c9b7d35514f43340e09b2e8a3912defd9ccb39e",
+          "zeroed_copy_sha256": "afa011d1baa90d1808133016c0d3f112f13ccc641132b158646e8259bb8307ac"
+        },
+        "Z": {
+          "shots": 65536,
+          "detector_count": 5760,
+          "sample_sha256": "c15f5af8dcb284cc1e06da769c4c2eb6e7cc1add36346f4ac98dc94c47b5bc90",
+          "zeroed_copy_sha256": "9ce105108e7d83ca60957bda112582c038fa579818dff13c66b8ccab9a46ef1d"
+        }
+      }
+    },
+    {
+      "name": "d9_p0.006_O1_factor1_rounds18",
+      "role": "rounds sweep",
+      "condition_setting": "d9_p0.006_O1_factor1_rounds18",
+      "part": 1,
+      "shots_per_basis": 65536,
+      "run_settings": {
+        "inference_batch_size": 256,
+        "code_distance": 9,
+        "syndrome_rounds": 18,
+        "orientation": "O1",
+        "physical_error_rate": 0.006,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.004,
+          "p_prep_Z": 0.004,
+          "p_meas_X": 0.004,
+          "p_meas_Z": 0.004,
+          "p_idle_cnot_X": 0.002,
+          "p_idle_cnot_Y": 0.002,
+          "p_idle_cnot_Z": 0.002,
+          "p_idle_spam_X": 0.003984,
+          "p_idle_spam_Y": 0.003984,
+          "p_idle_spam_Z": 0.003984,
+          "p_cnot_IX": 0.0004,
+          "p_cnot_IY": 0.0004,
+          "p_cnot_IZ": 0.0004,
+          "p_cnot_XI": 0.0004,
+          "p_cnot_XX": 0.0004,
+          "p_cnot_XY": 0.0004,
+          "p_cnot_XZ": 0.0004,
+          "p_cnot_YI": 0.0004,
+          "p_cnot_YX": 0.0004,
+          "p_cnot_YY": 0.0004,
+          "p_cnot_YZ": 0.0004,
+          "p_cnot_ZI": 0.0004,
+          "p_cnot_ZX": 0.0004,
+          "p_cnot_ZY": 0.0004,
+          "p_cnot_ZZ": 0.0004
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 65536,
+          "detector_count": 1440,
+          "sample_sha256": "778b24c2f9106b8e158f72152cdafbcbd4a4ecb2014ea521116a7c26bd9bda68",
+          "zeroed_copy_sha256": "c2dca49d4844544f4153a2ae0c5b24a9b7c0016419924be37d1e2d2d5d78ecd8"
+        },
+        "Z": {
+          "shots": 65536,
+          "detector_count": 1440,
+          "sample_sha256": "b8b2f062dfbbb48d7880a09da607f4bebc9ead150cdafff76994578d5d3e8a80",
+          "zeroed_copy_sha256": "b63063a21bfd12227f7cb2939d08de73b7dc448729e5d1d2d727c7575e343b31"
+        }
+      }
+    },
+    {
+      "name": "d9_p0.006_O1_factor1_rounds36",
+      "role": "rounds sweep",
+      "condition_setting": "d9_p0.006_O1_factor1_rounds36",
+      "part": 1,
+      "shots_per_basis": 32768,
+      "run_settings": {
+        "inference_batch_size": 256,
+        "code_distance": 9,
+        "syndrome_rounds": 36,
+        "orientation": "O1",
+        "physical_error_rate": 0.006,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.004,
+          "p_prep_Z": 0.004,
+          "p_meas_X": 0.004,
+          "p_meas_Z": 0.004,
+          "p_idle_cnot_X": 0.002,
+          "p_idle_cnot_Y": 0.002,
+          "p_idle_cnot_Z": 0.002,
+          "p_idle_spam_X": 0.003984,
+          "p_idle_spam_Y": 0.003984,
+          "p_idle_spam_Z": 0.003984,
+          "p_cnot_IX": 0.0004,
+          "p_cnot_IY": 0.0004,
+          "p_cnot_IZ": 0.0004,
+          "p_cnot_XI": 0.0004,
+          "p_cnot_XX": 0.0004,
+          "p_cnot_XY": 0.0004,
+          "p_cnot_XZ": 0.0004,
+          "p_cnot_YI": 0.0004,
+          "p_cnot_YX": 0.0004,
+          "p_cnot_YY": 0.0004,
+          "p_cnot_YZ": 0.0004,
+          "p_cnot_ZI": 0.0004,
+          "p_cnot_ZX": 0.0004,
+          "p_cnot_ZY": 0.0004,
+          "p_cnot_ZZ": 0.0004
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 32768,
+          "detector_count": 2880,
+          "sample_sha256": "4dde4398190061eb56dbf45892f29be90d4a2f49fbe6303a0d9ee1b01dc11b58",
+          "zeroed_copy_sha256": "95d23529f9aa8bb536880b8ca075801f877115cfe906a032a5cd74da794593ee"
+        },
+        "Z": {
+          "shots": 32768,
+          "detector_count": 2880,
+          "sample_sha256": "979afb615a038ce43dfb8759839d5b06c2d2bdc0e210b7fa81dafb86d20fe3ec",
+          "zeroed_copy_sha256": "b69ceea8229f52c7f8c896dc97440f17e602160e06faa0f37a963a7309ab4ebb"
+        }
+      }
+    },
+    {
+      "name": "d9_p0.006_O1_factor1_rounds72",
+      "role": "rounds sweep",
+      "condition_setting": "d9_p0.006_O1_factor1_rounds72",
+      "part": 1,
+      "shots_per_basis": 16384,
+      "run_settings": {
+        "inference_batch_size": 256,
+        "code_distance": 9,
+        "syndrome_rounds": 72,
+        "orientation": "O1",
+        "physical_error_rate": 0.006,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.004,
+          "p_prep_Z": 0.004,
+          "p_meas_X": 0.004,
+          "p_meas_Z": 0.004,
+          "p_idle_cnot_X": 0.002,
+          "p_idle_cnot_Y": 0.002,
+          "p_idle_cnot_Z": 0.002,
+          "p_idle_spam_X": 0.003984,
+          "p_idle_spam_Y": 0.003984,
+          "p_idle_spam_Z": 0.003984,
+          "p_cnot_IX": 0.0004,
+          "p_cnot_IY": 0.0004,
+          "p_cnot_IZ": 0.0004,
+          "p_cnot_XI": 0.0004,
+          "p_cnot_XX": 0.0004,
+          "p_cnot_XY": 0.0004,
+          "p_cnot_XZ": 0.0004,
+          "p_cnot_YI": 0.0004,
+          "p_cnot_YX": 0.0004,
+          "p_cnot_YY": 0.0004,
+          "p_cnot_YZ": 0.0004,
+          "p_cnot_ZI": 0.0004,
+          "p_cnot_ZX": 0.0004,
+          "p_cnot_ZY": 0.0004,
+          "p_cnot_ZZ": 0.0004
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 16384,
+          "detector_count": 5760,
+          "sample_sha256": "d8e9cb804320cf64cc893a90a71960823181746e46f41f7f0404b52626fd9c77",
+          "zeroed_copy_sha256": "7e3c80080b407133a0de5fde52b1198f4c41a8209074675c15352f79b7abb19d"
+        },
+        "Z": {
+          "shots": 16384,
+          "detector_count": 5760,
+          "sample_sha256": "fd21d5525b73b6b8b6e537b3a20cb8c4c3090a66d3b9b7f8c20e1f53e423d51d",
+          "zeroed_copy_sha256": "c3be00e7960c5873dd36f978c571cd786abae41a39dc5b2c2808a095043e06f9"
+        }
+      }
+    },
+    {
+      "name": "d13_p0.006_O1_factor1_rounds26",
+      "role": "rounds sweep",
+      "condition_setting": "d13_p0.006_O1_factor1_rounds26",
+      "part": 1,
+      "shots_per_basis": 131072,
+      "run_settings": {
+        "inference_batch_size": 256,
+        "code_distance": 13,
+        "syndrome_rounds": 26,
+        "orientation": "O1",
+        "physical_error_rate": 0.006,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.004,
+          "p_prep_Z": 0.004,
+          "p_meas_X": 0.004,
+          "p_meas_Z": 0.004,
+          "p_idle_cnot_X": 0.002,
+          "p_idle_cnot_Y": 0.002,
+          "p_idle_cnot_Z": 0.002,
+          "p_idle_spam_X": 0.003984,
+          "p_idle_spam_Y": 0.003984,
+          "p_idle_spam_Z": 0.003984,
+          "p_cnot_IX": 0.0004,
+          "p_cnot_IY": 0.0004,
+          "p_cnot_IZ": 0.0004,
+          "p_cnot_XI": 0.0004,
+          "p_cnot_XX": 0.0004,
+          "p_cnot_XY": 0.0004,
+          "p_cnot_XZ": 0.0004,
+          "p_cnot_YI": 0.0004,
+          "p_cnot_YX": 0.0004,
+          "p_cnot_YY": 0.0004,
+          "p_cnot_YZ": 0.0004,
+          "p_cnot_ZI": 0.0004,
+          "p_cnot_ZX": 0.0004,
+          "p_cnot_ZY": 0.0004,
+          "p_cnot_ZZ": 0.0004
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 131072,
+          "detector_count": 4368,
+          "sample_sha256": "9e34339c9deecfc0829059135bc71043f0de6a1bbd569274adc558c79a6f02fb",
+          "zeroed_copy_sha256": "a6033955eade37d0f496908fe36420f5f32fb158e8470111c49b2268fbf1e38e"
+        },
+        "Z": {
+          "shots": 131072,
+          "detector_count": 4368,
+          "sample_sha256": "fb0f0cbf5a559d97391abea57fc9ffccab0ae87e133f2e60189b7131d296acce",
+          "zeroed_copy_sha256": "ba4a6a31a34f7e628e9cc93a6306ddd20d9e969aaca9797247e04c7c47ba92c8"
+        }
+      }
+    },
+    {
+      "name": "d13_p0.006_O1_factor1_rounds52",
+      "role": "rounds sweep",
+      "condition_setting": "d13_p0.006_O1_factor1_rounds52",
+      "part": 1,
+      "shots_per_basis": 65536,
+      "run_settings": {
+        "inference_batch_size": 256,
+        "code_distance": 13,
+        "syndrome_rounds": 52,
+        "orientation": "O1",
+        "physical_error_rate": 0.006,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.004,
+          "p_prep_Z": 0.004,
+          "p_meas_X": 0.004,
+          "p_meas_Z": 0.004,
+          "p_idle_cnot_X": 0.002,
+          "p_idle_cnot_Y": 0.002,
+          "p_idle_cnot_Z": 0.002,
+          "p_idle_spam_X": 0.003984,
+          "p_idle_spam_Y": 0.003984,
+          "p_idle_spam_Z": 0.003984,
+          "p_cnot_IX": 0.0004,
+          "p_cnot_IY": 0.0004,
+          "p_cnot_IZ": 0.0004,
+          "p_cnot_XI": 0.0004,
+          "p_cnot_XX": 0.0004,
+          "p_cnot_XY": 0.0004,
+          "p_cnot_XZ": 0.0004,
+          "p_cnot_YI": 0.0004,
+          "p_cnot_YX": 0.0004,
+          "p_cnot_YY": 0.0004,
+          "p_cnot_YZ": 0.0004,
+          "p_cnot_ZI": 0.0004,
+          "p_cnot_ZX": 0.0004,
+          "p_cnot_ZY": 0.0004,
+          "p_cnot_ZZ": 0.0004
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 65536,
+          "detector_count": 8736,
+          "sample_sha256": "0fb1b9e63e87f258fc6b7297d19944527c239bc51722dc4849d27f2f824239f7",
+          "zeroed_copy_sha256": "dd38dea7dc7c8a5e4c0fb1501d010b749d752fa47025de5d1d324ce8d30af653"
+        },
+        "Z": {
+          "shots": 65536,
+          "detector_count": 8736,
+          "sample_sha256": "5c6176d47e4b2c32b01d09ac72cc00ceb1023cc9dcb4cd764ca3d1813545b976",
+          "zeroed_copy_sha256": "3f4df73df025ad7f36e208d25dba2266e1d40a7dd08dca072089b32dab656dfa"
+        }
+      }
+    }
+  ],
+  "written_at_utc": "2026-12-05T03:35:02Z"
+}

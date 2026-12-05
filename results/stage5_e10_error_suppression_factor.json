@@ -1,0 +1,2586 @@
+{
+  "date": "2026-12-04",
+  "protocol": "docs/protocol/decoder_extensions_v3.md",
+  "status": "Extension beyond the proposal (E10, part at T = d); exploratory: the point estimates were seen before the protocol was frozen",
+  "source": "sample files at T = d with stored predictions of all six arms (E5 at every error rate; E2 and E3 at p = 0.003 and 0.006), both bases together",
+  "bootstrap": {
+    "resamples": 10000,
+    "seed_stream": "[20261208, distance index, error-rate index, basis index]",
+    "unit": "shots within each sample file, with the outcomes of the six arms of a shot kept together; files of the extension protocol before those of the second extension protocol"
+  },
+  "counts": [
+    {
+      "code_distance": 5,
+      "physical_error_rate": 0.002,
+      "files": [
+        "second extension protocol: d5_p0.002_O1_factor1"
+      ],
+      "shots": 262144,
+      "errors": {
+        "pymatching_only": 412,
+        "ising_fast": 317,
+        "ising_accurate": 264,
+        "correlated_pymatching": 270,
+        "ising_fast_correlated": 322,
+        "ising_accurate_correlated": 266
+      },
+      "rate_per_round": {
+        "pymatching_only": 0.00031472701775131506,
+        "ising_fast": 0.00024208611591719498,
+        "ising_accurate": 0.00020157848565438563,
+        "correlated_pymatching": 0.00020616359597014355,
+        "ising_fast_correlated": 0.0002459082684792002,
+        "ising_accurate_correlated": 0.0002031068370647593
+      }
+    },
+    {
+      "code_distance": 5,
+      "physical_error_rate": 0.003,
+      "files": [
+        "extension protocol: d5_p0.003_O1_factor1",
+        "second extension protocol: d5_p0.003_O1_factor1"
+      ],
+      "shots": 786432,
+      "errors": {
+        "pymatching_only": 4094,
+        "ising_fast": 3103,
+        "ising_accurate": 2598,
+        "correlated_pymatching": 2719,
+        "ising_fast_correlated": 3116,
+        "ising_accurate_correlated": 2612
+      },
+      "rate_per_round": {
+        "pymatching_only": 0.0010455213666319962,
+        "ising_fast": 0.0007916364953111654,
+        "ising_accurate": 0.0006624586480203365,
+        "correlated_pymatching": 0.0006933979955617287,
+        "ising_fast_correlated": 0.0007949636314136255,
+        "ising_accurate_correlated": 0.0006660380149731693
+      }
+    },
+    {
+      "code_distance": 5,
+      "physical_error_rate": 0.004,
+      "files": [
+        "second extension protocol: d5_p0.004_O1_factor1"
+      ],
+      "shots": 262144,
+      "errors": {
+        "pymatching_only": 3188,
+        "ising_fast": 2438,
+        "ising_accurate": 2087,
+        "correlated_pymatching": 2107,
+        "ising_fast_correlated": 2431,
+        "ising_accurate_correlated": 2096
+      },
+      "rate_per_round": {
+        "pymatching_only": 0.002456265677853231,
+        "ising_fast": 0.0018740419648822781,
+        "ising_accurate": 0.0016024937143599982,
+        "correlated_pymatching": 0.0016179506565200397,
+        "ising_fast_correlated": 0.0018686206830919039,
+        "ising_accurate_correlated": 0.0016094491010410494
+      }
+    },
+    {
+      "code_distance": 5,
+      "physical_error_rate": 0.005,
+      "files": [
+        "second extension protocol: d5_p0.005_O1_factor1"
+      ],
+      "shots": 262144,
+      "errors": {
+        "pymatching_only": 5703,
+        "ising_fast": 4409,
+        "ising_accurate": 3911,
+        "correlated_pymatching": 3920,
+        "ising_fast_correlated": 4428,
+        "ising_accurate_correlated": 3913
+      },
+      "rate_per_round": {
+        "pymatching_only": 0.004428809232619291,
+        "ising_fast": 0.003409996212207722,
+        "ising_accurate": 0.0030201210143392387,
+        "correlated_pymatching": 0.0030271561045702167,
+        "ising_fast_correlated": 0.0034248952375772745,
+        "ising_accurate_correlated": 0.0030216843332990795
+      }
+    },
+    {
+      "code_distance": 5,
+      "physical_error_rate": 0.006,
+      "files": [
+        "extension protocol: d5_p0.006_O1_factor1",
+        "second extension protocol: d5_p0.006_O1_factor1"
+      ],
+      "shots": 786432,
+      "errors": {
+        "pymatching_only": 27288,
+        "ising_fast": 22324,
+        "ising_accurate": 19765,
+        "correlated_pymatching": 19892,
+        "ising_fast_correlated": 22394,
+        "ising_accurate_correlated": 19788
+      },
+      "rate_per_round": {
+        "pymatching_only": 0.007140767345956922,
+        "ising_fast": 0.0058107872561275475,
+        "ising_accurate": 0.005130721681132433,
+        "correlated_pymatching": 0.005164384437032488,
+        "ising_fast_correlated": 0.005829442744387736,
+        "ising_accurate_correlated": 0.005136817406573346
+      }
+    },
+    {
+      "code_distance": 5,
+      "physical_error_rate": 0.007,
+      "files": [
+        "second extension protocol: d5_p0.007_O1_factor1"
+      ],
+      "shots": 262144,
+      "errors": {
+        "pymatching_only": 13299,
+        "ising_fast": 11076,
+        "ising_accurate": 10059,
+        "correlated_pymatching": 10188,
+        "ising_fast_correlated": 11082,
+        "ising_accurate_correlated": 10081
+      },
+      "rate_per_round": {
+        "pymatching_only": 0.010585123047450795,
+        "ising_fast": 0.008751346558635131,
+        "ising_accurate": 0.007921460991649476,
+        "correlated_pymatching": 0.008026417014493692,
+        "ising_fast_correlated": 0.008756259307183767,
+        "ising_accurate_correlated": 0.00793935413566732
+      }
+    },
+    {
+      "code_distance": 5,
+      "physical_error_rate": 0.008,
+      "files": [
+        "second extension protocol: d5_p0.008_O1_factor1"
+      ],
+      "shots": 262144,
+      "errors": {
+        "pymatching_only": 18171,
+        "ising_fast": 15529,
+        "ising_accurate": 14206,
+        "correlated_pymatching": 14262,
+        "ising_fast_correlated": 15541,
+        "ising_accurate_correlated": 14229
+      },
+      "rate_per_round": {
+        "pymatching_only": 0.014703033306681101,
+        "ising_fast": 0.01245270977409546,
+        "ising_accurate": 0.011341277818125328,
+        "correlated_pymatching": 0.011388118019805271,
+        "ising_fast_correlated": 0.012462837277358918,
+        "ising_accurate_correlated": 0.011360513584713183
+      }
+    },
+    {
+      "code_distance": 9,
+      "physical_error_rate": 0.002,
+      "files": [
+        "second extension protocol: d9_p0.002_O1_factor1",
+        "second extension protocol: d9_p0.002_O1_factor1_part2",
+        "second extension protocol: d9_p0.002_O1_factor1_part3",
+        "second extension protocol: d9_p0.002_O1_factor1_part4"
+      ],
+      "shots": 1048576,
+      "errors": {
+        "pymatching_only": 160,
+        "ising_fast": 202,
+        "ising_accurate": 104,
+        "correlated_pymatching": 40,
+        "ising_fast_correlated": 212,
+        "ising_accurate_correlated": 104
+      },
+      "rate_per_round": {
+        "pymatching_only": 1.6956510073329323e-05,
+        "ising_fast": 2.140835638819727e-05,
+        "ising_accurate": 1.1021208231432045e-05,
+        "correlated_pymatching": 4.238696246883222e-06,
+        "ising_fast_correlated": 2.246836653851947e-05,
+        "ising_accurate_correlated": 1.1021208231432045e-05
+      }
+    },
+    {
+      "code_distance": 9,
+      "physical_error_rate": 0.003,
+      "files": [
+        "extension protocol: d9_p0.003_O1_factor1",
+        "second extension protocol: d9_p0.003_O1_factor1"
+      ],
+      "shots": 786432,
+      "errors": {
+        "pymatching_only": 997,
+        "ising_fast": 1008,
+        "ising_accurate": 620,
+        "correlated_pymatching": 299,
+        "ising_fast_correlated": 1004,
+        "ising_accurate_correlated": 613
+      },
+      "rate_per_round": {
+        "pymatching_only": 0.00014102021762019135,
+        "ising_fast": 0.0001425778840472569,
+        "ising_accurate": 8.765819856398904e-05,
+        "correlated_pymatching": 4.2258523535232406e-05,
+        "ising_fast_correlated": 0.00014201145539899374,
+        "ising_accurate_correlated": 8.666782263266892e-05
+      }
+    },
+    {
+      "code_distance": 9,
+      "physical_error_rate": 0.004,
+      "files": [
+        "second extension protocol: d9_p0.004_O1_factor1"
+      ],
+      "shots": 262144,
+      "errors": {
+        "pymatching_only": 1246,
+        "ising_fast": 1159,
+        "ising_accurate": 808,
+        "correlated_pymatching": 449,
+        "ising_fast_correlated": 1171,
+        "ising_accurate_correlated": 811
+      },
+      "rate_per_round": {
+        "pymatching_only": 0.0005303684080285032,
+        "ising_fast": 0.0004931896530908086,
+        "ising_accurate": 0.0003434170148922111,
+        "correlated_pymatching": 0.00019060138075949196,
+        "ising_fast_correlated": 0.0004983164412012964,
+        "ising_accurate_correlated": 0.0003446956022157832
+      }
+    },
+    {
+      "code_distance": 9,
+      "physical_error_rate": 0.005,
+      "files": [
+        "second extension protocol: d9_p0.005_O1_factor1"
+      ],
+      "shots": 262144,
+      "errors": {
+        "pymatching_only": 3456,
+        "ising_fast": 2891,
+        "ising_accurate": 2100,
+        "correlated_pymatching": 1417,
+        "ising_fast_correlated": 2859,
+        "ising_accurate_correlated": 2109
+      },
+      "rate_per_round": {
+        "pymatching_only": 0.0014823004130983808,
+        "ising_fast": 0.001237547220743318,
+        "ising_accurate": 0.0008964988832310672,
+        "correlated_pymatching": 0.000603508480143955,
+        "ising_fast_correlated": 0.0012237138064535302,
+        "ising_accurate_correlated": 0.0009003688626160189
+      }
+    },
+    {
+      "code_distance": 9,
+      "physical_error_rate": 0.006,
+      "files": [
+        "extension protocol: d9_p0.006_O1_factor1",
+        "second extension protocol: d9_p0.006_O1_factor1"
+      ],
+      "shots": 786432,
+      "errors": {
+        "pymatching_only": 22930,
+        "ising_fast": 19588,
+        "ising_accurate": 15056,
+        "correlated_pymatching": 10962,
+        "ising_fast_correlated": 19502,
+        "ising_accurate_correlated": 15116
+      },
+      "rate_per_round": {
+        "pymatching_only": 0.0033268493532802035,
+        "ising_fast": 0.0028307580570466895,
+        "ising_accurate": 0.002164285237210073,
+        "correlated_pymatching": 0.001568300284240709,
+        "ising_fast_correlated": 0.0028180442283673446,
+        "ising_accurate_correlated": 0.0021730623125943427
+      }
+    },
+    {
+      "code_distance": 9,
+      "physical_error_rate": 0.007,
+      "files": [
+        "second extension protocol: d9_p0.007_O1_factor1"
+      ],
+      "shots": 262144,
+      "errors": {
+        "pymatching_only": 14122,
+        "ising_fast": 11934,
+        "ising_accurate": 9544,
+        "correlated_pymatching": 7440,
+        "ising_fast_correlated": 11865,
+        "ising_accurate_correlated": 9523
+      },
+      "rate_per_round": {
+        "pymatching_only": 0.00629340736541828,
+        "ising_fast": 0.005275543832510943,
+        "ising_accurate": 0.004182525069093113,
+        "correlated_pymatching": 0.0032360039506937333,
+        "ising_fast_correlated": 0.005243715939256488,
+        "ising_accurate_correlated": 0.004173006122012268
+      }
+    },
+    {
+      "code_distance": 9,
+      "physical_error_rate": 0.008,
+      "files": [
+        "second extension protocol: d9_p0.008_O1_factor1"
+      ],
+      "shots": 262144,
+      "errors": {
+        "pymatching_only": 22970,
+        "ising_fast": 20088,
+        "ising_accurate": 16349,
+        "correlated_pymatching": 13811,
+        "ising_fast_correlated": 20019,
+        "ising_accurate_correlated": 16317
+      },
+      "rate_per_round": {
+        "pymatching_only": 0.010590213965945783,
+        "ising_fast": 0.009157367996183163,
+        "ising_accurate": 0.00734694679307013,
+        "correlated_pymatching": 0.006147702569745062,
+        "ising_fast_correlated": 0.009123470430411007,
+        "ising_accurate_correlated": 0.007331680123042916
+      }
+    },
+    {
+      "code_distance": 13,
+      "physical_error_rate": 0.003,
+      "files": [
+        "extension protocol: d13_p0.003_O1_factor1",
+        "extension protocol: d13_p0.003_O1_factor1_part2",
+        "extension protocol: d13_p0.003_O1_factor1_part3",
+        "extension protocol: d13_p0.003_O1_factor1_part4",
+        "second extension protocol: d13_p0.003_O1_factor1"
+      ],
+      "shots": 2359296,
+      "errors": {
+        "pymatching_only": 547,
+        "ising_fast": 631,
+        "ising_accurate": 383,
+        "correlated_pymatching": 74,
+        "ising_fast_correlated": 610,
+        "ising_accurate_correlated": 400
+      },
+      "rate_per_round": {
+        "pymatching_only": 1.7838342801279605e-05,
+        "ising_fast": 2.0578362695644614e-05,
+        "ising_accurate": 1.2489299420936906e-05,
+        "correlated_pymatching": 2.4127843669674576e-06,
+        "ising_fast_correlated": 1.9893340828858186e-05,
+        "ising_accurate_correlated": 1.3043741528440123e-05
+      }
+    },
+    {
+      "code_distance": 13,
+      "physical_error_rate": 0.004,
+      "files": [
+        "second extension protocol: d13_p0.004_O1_factor1"
+      ],
+      "shots": 262144,
+      "errors": {
+        "pymatching_only": 430,
+        "ising_fast": 418,
+        "ising_accurate": 287,
+        "correlated_pymatching": 77,
+        "ising_fast_correlated": 402,
+        "ising_accurate_correlated": 277
+      },
+      "rate_per_round": {
+        "pymatching_only": 0.00012636990276887472,
+        "ising_fast": 0.00012283809636709497,
+        "ising_accurate": 8.430200733589022e-05,
+        "correlated_pymatching": 2.260087392075283e-05,
+        "ising_fast_correlated": 0.00011812948691364289,
+        "ising_accurate_correlated": 8.13617850868309e-05
+      }
+    },
+    {
+      "code_distance": 13,
+      "physical_error_rate": 0.005,
+      "files": [
+        "second extension protocol: d13_p0.005_O1_factor1"
+      ],
+      "shots": 262144,
+      "errors": {
+        "pymatching_only": 1867,
+        "ising_fast": 1580,
+        "ising_accurate": 1095,
+        "correlated_pymatching": 429,
+        "ising_fast_correlated": 1547,
+        "ising_accurate_correlated": 1085
+      },
+      "rate_per_round": {
+        "pymatching_only": 0.0005514841124869552,
+        "ising_fast": 0.0004662320066218806,
+        "ising_accurate": 0.00032256047962159196,
+        "correlated_pymatching": 0.00012607557413141235,
+        "ising_fast_correlated": 0.0004564406825660061,
+        "ising_accurate_correlated": 0.00031960339018843875
+      }
+    },
+    {
+      "code_distance": 13,
+      "physical_error_rate": 0.006,
+      "files": [
+        "extension protocol: d13_p0.006_O1_factor1",
+        "second extension protocol: d13_p0.006_O1_factor1"
+      ],
+      "shots": 786432,
+      "errors": {
+        "pymatching_only": 17602,
+        "ising_fast": 14758,
+        "ising_accurate": 10459,
+        "correlated_pymatching": 5390,
+        "ising_fast_correlated": 14413,
+        "ising_accurate_correlated": 10298
+      },
+      "rate_per_round": {
+        "pymatching_only": 0.001758326362075846,
+        "ising_fast": 0.0014691441787422765,
+        "ising_accurate": 0.0010358008684643316,
+        "correlated_pymatching": 0.0005305757429724389,
+        "ising_fast_correlated": 0.0014342005951498704,
+        "ising_accurate_correlated": 0.0010196593469552484
+      }
+    },
+    {
+      "code_distance": 13,
+      "physical_error_rate": 0.007,
+      "files": [
+        "second extension protocol: d13_p0.007_O1_factor1"
+      ],
+      "shots": 262144,
+      "errors": {
+        "pymatching_only": 14007,
+        "ising_fast": 11566,
+        "ising_accurate": 8524,
+        "correlated_pymatching": 5283,
+        "ising_fast_correlated": 11363,
+        "ising_accurate_correlated": 8446
+      },
+      "rate_per_round": {
+        "pymatching_only": 0.004327984918376382,
+        "ising_fast": 0.0035404904842954443,
+        "ising_accurate": 0.0025796302447509967,
+        "correlated_pymatching": 0.0015798407745008514,
+        "ising_fast_correlated": 0.003475670852342294,
+        "ising_accurate_correlated": 0.002555283492168048
+      }
+    },
+    {
+      "code_distance": 13,
+      "physical_error_rate": 0.008,
+      "files": [
+        "second extension protocol: d13_p0.008_O1_factor1"
+      ],
+      "shots": 262144,
+      "errors": {
+        "pymatching_only": 27236,
+        "ising_fast": 22989,
+        "ising_accurate": 18054,
+        "correlated_pymatching": 12701,
+        "ising_fast_correlated": 22621,
+        "ising_accurate_correlated": 17812
+      },
+      "rate_per_round": {
+        "pymatching_only": 0.008879215801094964,
+        "ising_fast": 0.007362461483075511,
+        "ising_accurate": 0.005667621417114799,
+        "correlated_pymatching": 0.003904789327154101,
+        "ising_fast_correlated": 0.007233638586462754,
+        "ising_accurate_correlated": 0.00558627945767487
+      }
+    }
+  ],
+  "suppression_factors": [
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.002,
+      "arm": "pymatching_only",
+      "suppression_factor": 4.308228974107388,
+      "interval_95": [
+        3.946115145934775,
+        4.729982579895579
+      ],
+      "fewest_errors_of_the_two_distances": 160,
+      "low_powered": false
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.002,
+      "arm": "ising_fast",
+      "suppression_factor": 3.36273991059351,
+      "interval_95": [
+        3.086745906632023,
+        3.680153163498946
+      ],
+      "fewest_errors_of_the_two_distances": 202,
+      "low_powered": false,
+      "relative_to_pymatching_only": 0.7805388085925093,
+      "relative_interval_95": [
+        0.7063239072801953,
+        0.863246162495416
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.002,
+      "arm": "ising_accurate",
+      "suppression_factor": 4.276687184042932,
+      "interval_95": [
+        3.8399422850600633,
+        4.8052977541076
+      ],
+      "fewest_errors_of_the_two_distances": 104,
+      "low_powered": false,
+      "relative_to_pymatching_only": 0.9926787108452165,
+      "relative_interval_95": [
+        0.8869761753305337,
+        1.1165804893149986
+      ],
+      "relative_interval_excludes_one": false
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.002,
+      "arm": "correlated_pymatching",
+      "suppression_factor": 6.97412685572519,
+      "interval_95": [
+        5.979102014544142,
+        8.361877538744066
+      ],
+      "fewest_errors_of_the_two_distances": 40,
+      "low_powered": true,
+      "relative_to_pymatching_only": 1.6187920599485182,
+      "relative_interval_95": [
+        1.3909515858889743,
+        1.9220034713071599
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.002,
+      "arm": "ising_fast_correlated",
+      "suppression_factor": 3.3082690032179896,
+      "interval_95": [
+        3.04150888025058,
+        3.613383329011371
+      ],
+      "fewest_errors_of_the_two_distances": 212,
+      "low_powered": false,
+      "relative_to_pymatching_only": 0.76789535168646,
+      "relative_interval_95": [
+        0.694213831900237,
+        0.84792968192093
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.002,
+      "arm": "ising_accurate_correlated",
+      "suppression_factor": 4.292869313373914,
+      "interval_95": [
+        3.8542395082867036,
+        4.828251398458746
+      ],
+      "fewest_errors_of_the_two_distances": 104,
+      "low_powered": false,
+      "relative_to_pymatching_only": 0.9964348086358022,
+      "relative_interval_95": [
+        0.8893609882202631,
+        1.120915077388915
+      ],
+      "relative_interval_excludes_one": false
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.003,
+      "arm": "pymatching_only",
+      "suppression_factor": 2.7228628467061555,
+      "interval_95": [
+        2.6315708312108153,
+        2.819330075129659
+      ],
+      "fewest_errors_of_the_two_distances": 997,
+      "low_powered": false
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.003,
+      "arm": "ising_fast",
+      "suppression_factor": 2.3563338443365573,
+      "interval_95": [
+        2.2764248314726134,
+        2.442991897971117
+      ],
+      "fewest_errors_of_the_two_distances": 1008,
+      "low_powered": false,
+      "relative_to_pymatching_only": 0.8653883713559102,
+      "relative_interval_95": [
+        0.8308681329436178,
+        0.9004601663243438
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.003,
+      "arm": "ising_accurate",
+      "suppression_factor": 2.749053021775371,
+      "interval_95": [
+        2.6359981922057587,
+        2.8742775322885574
+      ],
+      "fewest_errors_of_the_two_distances": 620,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.0096186170746344,
+      "relative_interval_95": [
+        0.9646762288616088,
+        1.0577197937948284
+      ],
+      "relative_interval_excludes_one": false
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.003,
+      "arm": "correlated_pymatching",
+      "suppression_factor": 4.050737787523294,
+      "interval_95": [
+        3.823410801950436,
+        4.302757199117025
+      ],
+      "fewest_errors_of_the_two_distances": 299,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.4876760290822095,
+      "relative_interval_95": [
+        1.4049935670674931,
+        1.57749055680184
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.003,
+      "arm": "ising_fast_correlated",
+      "suppression_factor": 2.3659847507942415,
+      "interval_95": [
+        2.2850797566997474,
+        2.452899680157479
+      ],
+      "fewest_errors_of_the_two_distances": 1004,
+      "low_powered": false,
+      "relative_to_pymatching_only": 0.8689327681915271,
+      "relative_interval_95": [
+        0.8340032626249253,
+        0.9048740504820812
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.003,
+      "arm": "ising_accurate_correlated",
+      "suppression_factor": 2.772174510471089,
+      "interval_95": [
+        2.6588805292275755,
+        2.901103504627619
+      ],
+      "fewest_errors_of_the_two_distances": 613,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.0181102268241626,
+      "relative_interval_95": [
+        0.9725942852183225,
+        1.0672554651055708
+      ],
+      "relative_interval_excludes_one": false
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.004,
+      "arm": "pymatching_only",
+      "suppression_factor": 2.152032602274313,
+      "interval_95": [
+        2.081892227768649,
+        2.2258416490490167
+      ],
+      "fewest_errors_of_the_two_distances": 1246,
+      "low_powered": false
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.004,
+      "arm": "ising_fast",
+      "suppression_factor": 1.9493179300224197,
+      "interval_95": [
+        1.882290094150824,
+        2.0190163810845547
+      ],
+      "fewest_errors_of_the_two_distances": 1159,
+      "low_powered": false,
+      "relative_to_pymatching_only": 0.9058031592840833,
+      "relative_interval_95": [
+        0.8728647676667303,
+        0.9408346448914138
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.004,
+      "arm": "ising_accurate",
+      "suppression_factor": 2.1601666800717596,
+      "interval_95": [
+        2.0759132104632108,
+        2.251306032440443
+      ],
+      "fewest_errors_of_the_two_distances": 808,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.003779718666367,
+      "relative_interval_95": [
+        0.9631075773225818,
+        1.0470066132504936
+      ],
+      "relative_interval_excludes_one": false
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.004,
+      "arm": "correlated_pymatching",
+      "suppression_factor": 2.9135308102661166,
+      "interval_95": [
+        2.770298943017708,
+        3.069279492473542
+      ],
+      "fewest_errors_of_the_two_distances": 449,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.3538506838544344,
+      "relative_interval_95": [
+        1.2916490573949893,
+        1.4218570694262183
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.004,
+      "arm": "ising_fast_correlated",
+      "suppression_factor": 1.936457490214056,
+      "interval_95": [
+        1.8704395540759833,
+        2.005270390210943
+      ],
+      "fewest_errors_of_the_two_distances": 1171,
+      "low_powered": false,
+      "relative_to_pymatching_only": 0.8998272090151271,
+      "relative_interval_95": [
+        0.8671825046998515,
+        0.934282667510489
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.004,
+      "arm": "ising_accurate_correlated",
+      "suppression_factor": 2.160830752744184,
+      "interval_95": [
+        2.077150932437694,
+        2.252071290395173
+      ],
+      "fewest_errors_of_the_two_distances": 811,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.004088297947054,
+      "relative_interval_95": [
+        0.9639081535895567,
+        1.0467090932807313
+      ],
+      "relative_interval_excludes_one": false
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.005,
+      "arm": "pymatching_only",
+      "suppression_factor": 1.7285238333205755,
+      "interval_95": [
+        1.693466778294897,
+        1.766213998785432
+      ],
+      "fewest_errors_of_the_two_distances": 3456,
+      "low_powered": false
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.005,
+      "arm": "ising_fast",
+      "suppression_factor": 1.6599540210099633,
+      "interval_95": [
+        1.6209230691607948,
+        1.6999365146224144
+      ],
+      "fewest_errors_of_the_two_distances": 2891,
+      "low_powered": false,
+      "relative_to_pymatching_only": 0.9603304212595748,
+      "relative_interval_95": [
+        0.93775206084142,
+        0.9834944620182088
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.005,
+      "arm": "ising_accurate",
+      "suppression_factor": 1.8354277609911442,
+      "interval_95": [
+        1.7881244617064016,
+        1.885024775532022
+      ],
+      "fewest_errors_of_the_two_distances": 2100,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.0618469503340322,
+      "relative_interval_95": [
+        1.0344786139450097,
+        1.0895284255658109
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.005,
+      "arm": "correlated_pymatching",
+      "suppression_factor": 2.2396271322270143,
+      "interval_95": [
+        2.173159470653516,
+        2.3080936918130948
+      ],
+      "fewest_errors_of_the_two_distances": 1417,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.2956877360056906,
+      "relative_interval_95": [
+        1.2588038917534374,
+        1.3334138016091641
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.005,
+      "arm": "ising_fast_correlated",
+      "suppression_factor": 1.6729529066956,
+      "interval_95": [
+        1.63425160391367,
+        1.7133258627836216
+      ],
+      "fewest_errors_of_the_two_distances": 2859,
+      "low_powered": false,
+      "relative_to_pymatching_only": 0.9678506448370914,
+      "relative_interval_95": [
+        0.9447336388405725,
+        0.9915142509958957
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.005,
+      "arm": "ising_accurate_correlated",
+      "suppression_factor": 1.8319529383020479,
+      "interval_95": [
+        1.7843274287090627,
+        1.8814869421521812
+      ],
+      "fewest_errors_of_the_two_distances": 2109,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.059836666980044,
+      "relative_interval_95": [
+        1.0326452204764325,
+        1.087481698075336
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.006,
+      "arm": "pymatching_only",
+      "suppression_factor": 1.4650615613978393,
+      "interval_95": [
+        1.4523167928137746,
+        1.4781837762120087
+      ],
+      "fewest_errors_of_the_two_distances": 22930,
+      "low_powered": false
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.006,
+      "arm": "ising_fast",
+      "suppression_factor": 1.4327357961540714,
+      "interval_95": [
+        1.4192205556957809,
+        1.4465233461379141
+      ],
+      "fewest_errors_of_the_two_distances": 19588,
+      "low_powered": false,
+      "relative_to_pymatching_only": 0.9779355584123541,
+      "relative_interval_95": [
+        0.9686796498832498,
+        0.9873547651484883
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.006,
+      "arm": "ising_accurate",
+      "suppression_factor": 1.539685358211766,
+      "interval_95": [
+        1.5234700932733332,
+        1.556011452098349
+      ],
+      "fewest_errors_of_the_two_distances": 15056,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.0509356048784235,
+      "relative_interval_95": [
+        1.0401494955429618,
+        1.0615046048568297
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.006,
+      "arm": "correlated_pymatching",
+      "suppression_factor": 1.814657513658832,
+      "interval_95": [
+        1.793493709280756,
+        1.8362539439559322
+      ],
+      "fewest_errors_of_the_two_distances": 10962,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.2386220220858417,
+      "relative_interval_95": [
+        1.2249485121088823,
+        1.252079583378605
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.006,
+      "arm": "ising_fast_correlated",
+      "suppression_factor": 1.4382673380756943,
+      "interval_95": [
+        1.424548835038826,
+        1.4520022074721675
+      ],
+      "fewest_errors_of_the_two_distances": 19502,
+      "low_powered": false,
+      "relative_to_pymatching_only": 0.9817111962881749,
+      "relative_interval_95": [
+        0.97246336063552,
+        0.9911452053217649
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.006,
+      "arm": "ising_accurate_correlated",
+      "suppression_factor": 1.53748530771789,
+      "interval_95": [
+        1.5212646340020146,
+        1.55374002102723
+      ],
+      "fewest_errors_of_the_two_distances": 15116,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.049433927029626,
+      "relative_interval_95": [
+        1.0387698652247521,
+        1.0599408138114994
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.007,
+      "arm": "pymatching_only",
+      "suppression_factor": 1.2968956495221335,
+      "interval_95": [
+        1.2813001820432943,
+        1.3128493872752565
+      ],
+      "fewest_errors_of_the_two_distances": 13299,
+      "low_powered": false
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.007,
+      "arm": "ising_fast",
+      "suppression_factor": 1.2879642941221239,
+      "interval_95": [
+        1.2713228638016454,
+        1.3051735067543822
+      ],
+      "fewest_errors_of_the_two_distances": 11076,
+      "low_powered": false,
+      "relative_to_pymatching_only": 0.9931132813936876,
+      "relative_interval_95": [
+        0.9801018076597142,
+        1.0057558264976136
+      ],
+      "relative_interval_excludes_one": false
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.007,
+      "arm": "ising_accurate",
+      "suppression_factor": 1.3762057485490324,
+      "interval_95": [
+        1.3570817621792313,
+        1.3963888425860083
+      ],
+      "fewest_errors_of_the_two_distances": 9544,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.061153801430456,
+      "relative_interval_95": [
+        1.0471862779613306,
+        1.0754832879550968
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.007,
+      "arm": "correlated_pymatching",
+      "suppression_factor": 1.5749121677195943,
+      "interval_95": [
+        1.5517776187045547,
+        1.5991858118924178
+      ],
+      "fewest_errors_of_the_two_distances": 7440,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.2143707693829502,
+      "relative_interval_95": [
+        1.1979623053186088,
+        1.2314957940949638
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.007,
+      "arm": "ising_fast_correlated",
+      "suppression_factor": 1.2922297299995393,
+      "interval_95": [
+        1.275418390111848,
+        1.309502131285176
+      ],
+      "fewest_errors_of_the_two_distances": 11082,
+      "low_powered": false,
+      "relative_to_pymatching_only": 0.9964022398222143,
+      "relative_interval_95": [
+        0.9834408559467471,
+        1.0092559890347625
+      ],
+      "relative_interval_excludes_one": false
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.007,
+      "arm": "ising_accurate_correlated",
+      "suppression_factor": 1.3793296635278942,
+      "interval_95": [
+        1.3599419199344602,
+        1.3996349405825332
+      ],
+      "fewest_errors_of_the_two_distances": 9523,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.0635625649882743,
+      "relative_interval_95": [
+        1.0493201907063021,
+        1.0780330176054453
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.008,
+      "arm": "pymatching_only",
+      "suppression_factor": 1.1782870461239672,
+      "interval_95": [
+        1.166548321303656,
+        1.1900732500441815
+      ],
+      "fewest_errors_of_the_two_distances": 18171,
+      "low_powered": false
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.008,
+      "arm": "ising_fast",
+      "suppression_factor": 1.166129010562612,
+      "interval_95": [
+        1.1538070769741917,
+        1.1783363188028757
+      ],
+      "fewest_errors_of_the_two_distances": 15529,
+      "low_powered": false,
+      "relative_to_pymatching_only": 0.9896816012691054,
+      "relative_interval_95": [
+        0.9793761762195394,
+        0.9996759315133908
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.008,
+      "arm": "ising_accurate",
+      "suppression_factor": 1.2424460715329873,
+      "interval_95": [
+        1.2279880088329351,
+        1.2562465307050468
+      ],
+      "fewest_errors_of_the_two_distances": 14206,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.054451099687529,
+      "relative_interval_95": [
+        1.0430687364071256,
+        1.0658346117749293
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.008,
+      "arm": "correlated_pymatching",
+      "suppression_factor": 1.361035821594475,
+      "interval_95": [
+        1.3448415529190831,
+        1.3772756560914463
+      ],
+      "fewest_errors_of_the_two_distances": 13811,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.1550969910699338,
+      "relative_interval_95": [
+        1.1423128711350865,
+        1.1676716410627397
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.008,
+      "arm": "ising_fast_correlated",
+      "suppression_factor": 1.1687683107776203,
+      "interval_95": [
+        1.1563679612092126,
+        1.1811404936586765
+      ],
+      "fewest_errors_of_the_two_distances": 15541,
+      "low_powered": false,
+      "relative_to_pymatching_only": 0.9919215479982919,
+      "relative_interval_95": [
+        0.9815500886941992,
+        1.0020418029259366
+      ],
+      "relative_interval_excludes_one": false
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 9,
+      "physical_error_rate": 0.008,
+      "arm": "ising_accurate_correlated",
+      "suppression_factor": 1.2447932605469403,
+      "interval_95": [
+        1.230343963658728,
+        1.258820819104016
+      ],
+      "fewest_errors_of_the_two_distances": 14229,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.056443134668881,
+      "relative_interval_95": [
+        1.0451053297744741,
+        1.0680403044802422
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.003,
+      "arm": "pymatching_only",
+      "suppression_factor": 2.8116641112629694,
+      "interval_95": [
+        2.6698765248344074,
+        2.962406786006091
+      ],
+      "fewest_errors_of_the_two_distances": 547,
+      "low_powered": false
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.003,
+      "arm": "ising_fast",
+      "suppression_factor": 2.632210843471919,
+      "interval_95": [
+        2.5086082970695456,
+        2.76849622546588
+      ],
+      "fewest_errors_of_the_two_distances": 631,
+      "low_powered": false,
+      "relative_to_pymatching_only": 0.9361754246987768,
+      "relative_interval_95": [
+        0.8768769676578093,
+        0.9977380821091143
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.003,
+      "arm": "ising_accurate",
+      "suppression_factor": 2.6492761628042816,
+      "interval_95": [
+        2.4877949557655543,
+        2.8259421671621836
+      ],
+      "fewest_errors_of_the_two_distances": 383,
+      "low_powered": false,
+      "relative_to_pymatching_only": 0.9422448976717404,
+      "relative_interval_95": [
+        0.8748249170166389,
+        1.0150564201649948
+      ],
+      "relative_interval_excludes_one": false
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.003,
+      "arm": "correlated_pymatching",
+      "suppression_factor": 4.185023533261912,
+      "interval_95": [
+        3.7143385512610987,
+        4.793160379317842
+      ],
+      "fewest_errors_of_the_two_distances": 74,
+      "low_powered": true,
+      "relative_to_pymatching_only": 1.4884507422126052,
+      "relative_interval_95": [
+        1.3188414766872547,
+        1.7049981345355554
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.003,
+      "arm": "ising_fast_correlated",
+      "suppression_factor": 2.671823882005894,
+      "interval_95": [
+        2.54439722802551,
+        2.811478568103554
+      ],
+      "fewest_errors_of_the_two_distances": 610,
+      "low_powered": false,
+      "relative_to_pymatching_only": 0.9502642478890336,
+      "relative_interval_95": [
+        0.890287452394352,
+        1.012470637370172
+      ],
+      "relative_interval_excludes_one": false
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.003,
+      "arm": "ising_accurate_correlated",
+      "suppression_factor": 2.577673167601377,
+      "interval_95": [
+        2.4207114101329443,
+        2.7457677584740927
+      ],
+      "fewest_errors_of_the_two_distances": 400,
+      "low_powered": false,
+      "relative_to_pymatching_only": 0.9167784861910528,
+      "relative_interval_95": [
+        0.8508625020147683,
+        0.9871264771466388
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.004,
+      "arm": "pymatching_only",
+      "suppression_factor": 2.048646366654975,
+      "interval_95": [
+        1.9403774095715962,
+        2.165512920026197
+      ],
+      "fewest_errors_of_the_two_distances": 430,
+      "low_powered": false
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.004,
+      "arm": "ising_fast",
+      "suppression_factor": 2.003735716768376,
+      "interval_95": [
+        1.8960656920365004,
+        2.1234641654517312
+      ],
+      "fewest_errors_of_the_two_distances": 418,
+      "low_powered": false,
+      "relative_to_pymatching_only": 0.9780778905439258,
+      "relative_interval_95": [
+        0.9159784256873839,
+        1.0465754425377527
+      ],
+      "relative_interval_excludes_one": false
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.004,
+      "arm": "ising_accurate",
+      "suppression_factor": 2.018328935734416,
+      "interval_95": [
+        1.891048234093055,
+        2.1635201566762965
+      ],
+      "fewest_errors_of_the_two_distances": 287,
+      "low_powered": false,
+      "relative_to_pymatching_only": 0.9852012375517688,
+      "relative_interval_95": [
+        0.9140256551646248,
+        1.0659878430650895
+      ],
+      "relative_interval_excludes_one": false
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.004,
+      "arm": "correlated_pymatching",
+      "suppression_factor": 2.9040253621320864,
+      "interval_95": [
+        2.58801456797311,
+        3.305875134840998
+      ],
+      "fewest_errors_of_the_two_distances": 77,
+      "low_powered": true,
+      "relative_to_pymatching_only": 1.4175337478443253,
+      "relative_interval_95": [
+        1.2633463978236894,
+        1.6115209004917843
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.004,
+      "arm": "ising_fast_correlated",
+      "suppression_factor": 2.0538723548169915,
+      "interval_95": [
+        1.9420658280459828,
+        2.179497207631791
+      ],
+      "fewest_errors_of_the_two_distances": 402,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.0025509469311433,
+      "relative_interval_95": [
+        0.9369170883880199,
+        1.0743120767109795
+      ],
+      "relative_interval_excludes_one": false
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.004,
+      "arm": "ising_accurate_correlated",
+      "suppression_factor": 2.0582950850799273,
+      "interval_95": [
+        1.9279482125891856,
+        2.210755337179617
+      ],
+      "fewest_errors_of_the_two_distances": 277,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.0047098018389122,
+      "relative_interval_95": [
+        0.9315643152601063,
+        1.0874439787781158
+      ],
+      "relative_interval_excludes_one": false
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.005,
+      "arm": "pymatching_only",
+      "suppression_factor": 1.63946297078925,
+      "interval_95": [
+        1.5940870863571044,
+        1.6870647753368724
+      ],
+      "fewest_errors_of_the_two_distances": 1867,
+      "low_powered": false
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.005,
+      "arm": "ising_fast",
+      "suppression_factor": 1.6292204301245166,
+      "interval_95": [
+        1.5795838615780227,
+        1.6801603831411727
+      ],
+      "fewest_errors_of_the_two_distances": 1580,
+      "low_powered": false,
+      "relative_to_pymatching_only": 0.9937525025894286,
+      "relative_interval_95": [
+        0.9582127616718624,
+        1.029516333045391
+      ],
+      "relative_interval_excludes_one": false
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.005,
+      "arm": "ising_accurate",
+      "suppression_factor": 1.667129353753364,
+      "interval_95": [
+        1.6076084432282118,
+        1.7300373172446608
+      ],
+      "fewest_errors_of_the_two_distances": 1095,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.0168752716328782,
+      "relative_interval_95": [
+        0.9767042897935142,
+        1.0583836971058869
+      ],
+      "relative_interval_excludes_one": false
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.005,
+      "arm": "correlated_pymatching",
+      "suppression_factor": 2.1878936669705134,
+      "interval_95": [
+        2.074398244036717,
+        2.309985498607579
+      ],
+      "fewest_errors_of_the_two_distances": 429,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.3345185014561474,
+      "relative_interval_95": [
+        1.266084706547738,
+        1.4093067146159826
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.005,
+      "arm": "ising_fast_correlated",
+      "suppression_factor": 1.6373734985495527,
+      "interval_95": [
+        1.5876394867792976,
+        1.6887318132912597
+      ],
+      "fewest_errors_of_the_two_distances": 1547,
+      "low_powered": false,
+      "relative_to_pymatching_only": 0.99872551422208,
+      "relative_interval_95": [
+        0.9631296453112278,
+        1.0353215892740795
+      ],
+      "relative_interval_excludes_one": false
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.005,
+      "arm": "ising_accurate_correlated",
+      "suppression_factor": 1.678435068819825,
+      "interval_95": [
+        1.6177744413039703,
+        1.7415593741441484
+      ],
+      "fewest_errors_of_the_two_distances": 1085,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.0237712584699694,
+      "relative_interval_95": [
+        0.9835568805013336,
+        1.0663491639822478
+      ],
+      "relative_interval_excludes_one": false
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.006,
+      "arm": "pymatching_only",
+      "suppression_factor": 1.3755197297689323,
+      "interval_95": [
+        1.3621751733139138,
+        1.3891397543666786
+      ],
+      "fewest_errors_of_the_two_distances": 17602,
+      "low_powered": false
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.006,
+      "arm": "ising_fast",
+      "suppression_factor": 1.3880949260520046,
+      "interval_95": [
+        1.3735615653936641,
+        1.4034062318859084
+      ],
+      "fewest_errors_of_the_two_distances": 14758,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.0091421417017294,
+      "relative_interval_95": [
+        0.9972292612218834,
+        1.021747372518367
+      ],
+      "relative_interval_excludes_one": false
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.006,
+      "arm": "ising_accurate",
+      "suppression_factor": 1.4455033854121775,
+      "interval_95": [
+        1.4280134761709724,
+        1.4642536460112354
+      ],
+      "fewest_errors_of_the_two_distances": 10459,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.0508779729789854,
+      "relative_interval_95": [
+        1.0370900992105603,
+        1.0651110677446873
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.006,
+      "arm": "correlated_pymatching",
+      "suppression_factor": 1.7192574508241942,
+      "interval_95": [
+        1.6917213317175102,
+        1.7481597275072494
+      ],
+      "fewest_errors_of_the_two_distances": 5390,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.2498966126156583,
+      "relative_interval_95": [
+        1.2300113703124747,
+        1.2699583202452505
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.006,
+      "arm": "ising_fast_correlated",
+      "suppression_factor": 1.401744798692383,
+      "interval_95": [
+        1.38642951839864,
+        1.4173842648638144
+      ],
+      "fewest_errors_of_the_two_distances": 14413,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.0190655708935967,
+      "relative_interval_95": [
+        1.006988505301717,
+        1.032017521828171
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.006,
+      "arm": "ising_accurate_correlated",
+      "suppression_factor": 1.4598510199441477,
+      "interval_95": [
+        1.4418835025968129,
+        1.4787630917694277
+      ],
+      "fewest_errors_of_the_two_distances": 10298,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.0613086736235924,
+      "relative_interval_95": [
+        1.0471777782429244,
+        1.0758772275301882
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.007,
+      "arm": "pymatching_only",
+      "suppression_factor": 1.2058687835260642,
+      "interval_95": [
+        1.191319681108205,
+        1.2202051336555546
+      ],
+      "fewest_errors_of_the_two_distances": 14007,
+      "low_powered": false
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.007,
+      "arm": "ising_fast",
+      "suppression_factor": 1.2206802055565593,
+      "interval_95": [
+        1.2050043230638938,
+        1.2365438205208
+      ],
+      "fewest_errors_of_the_two_distances": 11566,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.0122827808737078,
+      "relative_interval_95": [
+        0.9977367076716295,
+        1.0271746169059324
+      ],
+      "relative_interval_excludes_one": false
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.007,
+      "arm": "ising_accurate",
+      "suppression_factor": 1.2733287538562945,
+      "interval_95": [
+        1.254721884335235,
+        1.2920554306232062
+      ],
+      "fewest_errors_of_the_two_distances": 8524,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.0559430439296815,
+      "relative_interval_95": [
+        1.0398502512983763,
+        1.0725466216083426
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.007,
+      "arm": "correlated_pymatching",
+      "suppression_factor": 1.4311918760306555,
+      "interval_95": [
+        1.4059670806128282,
+        1.4571931460585612
+      ],
+      "fewest_errors_of_the_two_distances": 5283,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.1868553988483947,
+      "relative_interval_95": [
+        1.1664671226606673,
+        1.207614828747698
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.007,
+      "arm": "ising_fast_correlated",
+      "suppression_factor": 1.228288137857201,
+      "interval_95": [
+        1.2123310156148526,
+        1.2445210252175818
+      ],
+      "fewest_errors_of_the_two_distances": 11363,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.0185918688976927,
+      "relative_interval_95": [
+        1.0039251291260671,
+        1.0336832613536422
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.007,
+      "arm": "ising_accurate_correlated",
+      "suppression_factor": 1.2779238228702932,
+      "interval_95": [
+        1.2593052626603034,
+        1.297143055992871
+      ],
+      "fewest_errors_of_the_two_distances": 8446,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.0597536318450287,
+      "relative_interval_95": [
+        1.0435845737289657,
+        1.076406594990815
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.008,
+      "arm": "pymatching_only",
+      "suppression_factor": 1.092106675523489,
+      "interval_95": [
+        1.0822869757181883,
+        1.102030553024319
+      ],
+      "fewest_errors_of_the_two_distances": 22970,
+      "low_powered": false
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.008,
+      "arm": "ising_fast",
+      "suppression_factor": 1.1152540668892226,
+      "interval_95": [
+        1.1043672557747382,
+        1.1263224533907839
+      ],
+      "fewest_errors_of_the_two_distances": 20088,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.0211951743218108,
+      "relative_interval_95": [
+        1.0104591360975097,
+        1.032363746808671
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.008,
+      "arm": "ising_accurate",
+      "suppression_factor": 1.138552420596085,
+      "interval_95": [
+        1.1262304514056127,
+        1.1510943934822537
+      ],
+      "fewest_errors_of_the_two_distances": 16349,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.0425285790422743,
+      "relative_interval_95": [
+        1.0304628868863437,
+        1.054566859149798
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.008,
+      "arm": "correlated_pymatching",
+      "suppression_factor": 1.254751201235772,
+      "interval_95": [
+        1.239367488938026,
+        1.270453702753383
+      ],
+      "fewest_errors_of_the_two_distances": 12701,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.1489273249193548,
+      "relative_interval_95": [
+        1.134745893371015,
+        1.1633585692550321
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.008,
+      "arm": "ising_fast_correlated",
+      "suppression_factor": 1.1230565657888685,
+      "interval_95": [
+        1.1120220633605864,
+        1.134248379272798
+      ],
+      "fewest_errors_of_the_two_distances": 20019,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.028339621906023,
+      "relative_interval_95": [
+        1.0173981889440435,
+        1.0396558108137677
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 9,
+      "upper_distance": 13,
+      "physical_error_rate": 0.008,
+      "arm": "ising_accurate_correlated",
+      "suppression_factor": 1.145619574210464,
+      "interval_95": [
+        1.1330660991378059,
+        1.1581478746605467
+      ],
+      "fewest_errors_of_the_two_distances": 16317,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.0489996992842519,
+      "relative_interval_95": [
+        1.0368633194021024,
+        1.0609952766339144
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.003,
+      "arm": "pymatching_only",
+      "suppression_factor": 2.7669072528682674,
+      "interval_95": [
+        2.7076051192998034,
+        2.8308676949617566
+      ],
+      "fewest_errors_of_the_two_distances": 547,
+      "low_powered": false
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.003,
+      "arm": "ising_fast",
+      "suppression_factor": 2.4904552788401078,
+      "interval_95": [
+        2.439001304117668,
+        2.5451338872738027
+      ],
+      "fewest_errors_of_the_two_distances": 631,
+      "low_powered": false,
+      "relative_to_pymatching_only": 0.9000862881321445,
+      "relative_interval_95": [
+        0.875838580842097,
+        0.9246412095963601
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.003,
+      "arm": "ising_accurate",
+      "suppression_factor": 2.6987035111094677,
+      "interval_95": [
+        2.62847054265605,
+        2.775100916731448
+      ],
+      "fewest_errors_of_the_two_distances": 383,
+      "low_powered": false,
+      "relative_to_pymatching_only": 0.9753501886671129,
+      "relative_interval_95": [
+        0.9454582227822125,
+        1.0064982174931307
+      ],
+      "relative_interval_excludes_one": false
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.003,
+      "arm": "correlated_pymatching",
+      "suppression_factor": 4.117333234978471,
+      "interval_95": [
+        3.9022358426221704,
+        4.384804912043804
+      ],
+      "fewest_errors_of_the_two_distances": 74,
+      "low_powered": true,
+      "relative_to_pymatching_only": 1.488063335231171,
+      "relative_interval_95": [
+        1.4091631082092126,
+        1.5846571561605136
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.003,
+      "arm": "ising_fast_correlated",
+      "suppression_factor": 2.5142582527723394,
+      "interval_95": [
+        2.462021131008028,
+        2.5708290152185644
+      ],
+      "fewest_errors_of_the_two_distances": 610,
+      "low_powered": false,
+      "relative_to_pymatching_only": 0.9086890246017376,
+      "relative_interval_95": [
+        0.8844902159166406,
+        0.9336381366096571
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.003,
+      "arm": "ising_accurate_correlated",
+      "suppression_factor": 2.6731554110357685,
+      "interval_95": [
+        2.6049580205142306,
+        2.746395834526258
+      ],
+      "fewest_errors_of_the_two_distances": 400,
+      "low_powered": false,
+      "relative_to_pymatching_only": 0.966116738558796,
+      "relative_interval_95": [
+        0.9363081268959633,
+        0.9962844071676323
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.004,
+      "arm": "pymatching_only",
+      "suppression_factor": 2.099703257980118,
+      "interval_95": [
+        2.047960200463596,
+        2.1551162287802907
+      ],
+      "fewest_errors_of_the_two_distances": 430,
+      "low_powered": false
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.004,
+      "arm": "ising_fast",
+      "suppression_factor": 1.9763395355360678,
+      "interval_95": [
+        1.92742845703168,
+        2.0314549219477342
+      ],
+      "fewest_errors_of_the_two_distances": 418,
+      "low_powered": false,
+      "relative_to_pymatching_only": 0.9412470681391788,
+      "relative_interval_95": [
+        0.9134136542577753,
+        0.9707905449399372
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.004,
+      "arm": "ising_accurate",
+      "suppression_factor": 2.088043801360063,
+      "interval_95": [
+        2.027405792441356,
+        2.156452473890765
+      ],
+      "fewest_errors_of_the_two_distances": 287,
+      "low_powered": false,
+      "relative_to_pymatching_only": 0.9944470931424514,
+      "relative_interval_95": [
+        0.9607766855610981,
+        1.0313347548818823
+      ],
+      "relative_interval_excludes_one": false
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.004,
+      "arm": "correlated_pymatching",
+      "suppression_factor": 2.9087742034001285,
+      "interval_95": [
+        2.758593300830415,
+        3.0971116923531974
+      ],
+      "fewest_errors_of_the_two_distances": 77,
+      "low_powered": true,
+      "relative_to_pymatching_only": 1.3853263275870344,
+      "relative_interval_95": [
+        1.3137937768070926,
+        1.4731266583608935
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.004,
+      "arm": "ising_fast_correlated",
+      "suppression_factor": 1.9943010067261524,
+      "interval_95": [
+        1.9439418960729677,
+        2.050731939747328
+      ],
+      "fewest_errors_of_the_two_distances": 402,
+      "low_powered": false,
+      "relative_to_pymatching_only": 0.9498013584284472,
+      "relative_interval_95": [
+        0.9216430525803174,
+        0.9799632856223863
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.004,
+      "arm": "ising_accurate_correlated",
+      "suppression_factor": 2.108939856435672,
+      "interval_95": [
+        2.0459245705674833,
+        2.180189851145512
+      ],
+      "fewest_errors_of_the_two_distances": 277,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.0043990018210667,
+      "relative_interval_95": [
+        0.9699610079108324,
+        1.0420186519377237
+      ],
+      "relative_interval_excludes_one": false
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.005,
+      "arm": "pymatching_only",
+      "suppression_factor": 1.683404532147806,
+      "interval_95": [
+        1.6618229362292827,
+        1.7061080835887077
+      ],
+      "fewest_errors_of_the_two_distances": 1867,
+      "low_powered": false
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.005,
+      "arm": "ising_fast",
+      "suppression_factor": 1.644515431395149,
+      "interval_95": [
+        1.6213011880038593,
+        1.6688810322672223
+      ],
+      "fewest_errors_of_the_two_distances": 1580,
+      "low_powered": false,
+      "relative_to_pymatching_only": 0.9768985410161398,
+      "relative_interval_95": [
+        0.9611369864622187,
+        0.9923021521169838
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.005,
+      "arm": "ising_accurate",
+      "suppression_factor": 1.749255698016202,
+      "interval_95": [
+        1.720320047768208,
+        1.7797333319065325
+      ],
+      "fewest_errors_of_the_two_distances": 1095,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.0391178499349638,
+      "relative_interval_95": [
+        1.020430147038473,
+        1.0578583671655342
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.005,
+      "arm": "correlated_pymatching",
+      "suppression_factor": 2.213609274234009,
+      "interval_95": [
+        2.1604824845736315,
+        2.2717740986124073
+      ],
+      "fewest_errors_of_the_two_distances": 429,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.3149597924687364,
+      "relative_interval_95": [
+        1.2840589587605693,
+        1.3481286425279553
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.005,
+      "arm": "ising_fast_correlated",
+      "suppression_factor": 1.6550675979381682,
+      "interval_95": [
+        1.6316681644024058,
+        1.679402747158551
+      ],
+      "fewest_errors_of_the_two_distances": 1547,
+      "low_powered": false,
+      "relative_to_pymatching_only": 0.9831668896759571,
+      "relative_interval_95": [
+        0.9672340303871214,
+        0.9987391695667802
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.005,
+      "arm": "ising_accurate_correlated",
+      "suppression_factor": 1.7535147721287319,
+      "interval_95": [
+        1.7238385566775256,
+        1.7834781892947373
+      ],
+      "fewest_errors_of_the_two_distances": 1085,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.0416478859608833,
+      "relative_interval_95": [
+        1.0230909840532942,
+        1.0602399028815792
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.006,
+      "arm": "pymatching_only",
+      "suppression_factor": 1.4195848276974525,
+      "interval_95": [
+        1.4129132622644334,
+        1.4263608523981173
+      ],
+      "fewest_errors_of_the_two_distances": 17602,
+      "low_powered": false
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.006,
+      "arm": "ising_fast",
+      "suppression_factor": 1.4102387347589576,
+      "interval_95": [
+        1.4029568328720308,
+        1.4176861491605972
+      ],
+      "fewest_errors_of_the_two_distances": 14758,
+      "low_powered": false,
+      "relative_to_pymatching_only": 0.9934163195068418,
+      "relative_interval_95": [
+        0.9879046511752244,
+        0.998869591836057
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.006,
+      "arm": "ising_accurate",
+      "suppression_factor": 1.4918513323266058,
+      "interval_95": [
+        1.4831173102749928,
+        1.5007005570907883
+      ],
+      "fewest_errors_of_the_two_distances": 10459,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.0509067885336367,
+      "relative_interval_95": [
+        1.0445930100562986,
+        1.0573347822737655
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.006,
+      "arm": "correlated_pymatching",
+      "suppression_factor": 1.7663135200331945,
+      "interval_95": [
+        1.753554824552318,
+        1.779581789640921
+      ],
+      "fewest_errors_of_the_two_distances": 5390,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.2442465469979214,
+      "relative_interval_95": [
+        1.2351599692716408,
+        1.253188742540943
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.006,
+      "arm": "ising_fast_correlated",
+      "suppression_factor": 1.4198886436184859,
+      "interval_95": [
+        1.4125304096773135,
+        1.427328358176469
+      ],
+      "fewest_errors_of_the_two_distances": 14413,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.0002140174472884,
+      "relative_interval_95": [
+        0.9946385718355094,
+        1.0057888998398403
+      ],
+      "relative_interval_excludes_one": false
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.006,
+      "arm": "ising_accurate_correlated",
+      "suppression_factor": 1.4981653762589442,
+      "interval_95": [
+        1.489333013101836,
+        1.5069809200555282
+      ],
+      "fewest_errors_of_the_two_distances": 10298,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.0553545987730428,
+      "relative_interval_95": [
+        1.0489580905534919,
+        1.0619190511018688
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.007,
+      "arm": "pymatching_only",
+      "suppression_factor": 1.2505542688142326,
+      "interval_95": [
+        1.2430111655656066,
+        1.258234257284879
+      ],
+      "fewest_errors_of_the_two_distances": 13299,
+      "low_powered": false
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.007,
+      "arm": "ising_fast",
+      "suppression_factor": 1.2538710138202027,
+      "interval_95": [
+        1.2456064656656087,
+        1.2622956151308207
+      ],
+      "fewest_errors_of_the_two_distances": 11076,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.0026522199705217,
+      "relative_interval_95": [
+        0.9959708783122478,
+        1.0094530541675708
+      ],
+      "relative_interval_excludes_one": false
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.007,
+      "arm": "ising_accurate",
+      "suppression_factor": 1.3237682390999599,
+      "interval_95": [
+        1.3140676444967632,
+        1.3336366234908668
+      ],
+      "fewest_errors_of_the_two_distances": 8524,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.0585452163984441,
+      "relative_interval_95": [
+        1.0509412567895726,
+        1.0662124129235553
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.007,
+      "arm": "correlated_pymatching",
+      "suppression_factor": 1.5013332407903692,
+      "interval_95": [
+        1.4886550884073029,
+        1.5139180031061452
+      ],
+      "fewest_errors_of_the_two_distances": 5283,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.2005342576727387,
+      "relative_interval_95": [
+        1.1909596929873287,
+        1.2100316392155108
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.007,
+      "arm": "ising_fast_correlated",
+      "suppression_factor": 1.2598533441416297,
+      "interval_95": [
+        1.251450446003654,
+        1.2683031863308076
+      ],
+      "fewest_errors_of_the_two_distances": 11082,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.0074359630439824,
+      "relative_interval_95": [
+        1.0007682034286791,
+        1.0142073122580677
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.007,
+      "arm": "ising_accurate_correlated",
+      "suppression_factor": 1.3276589308304907,
+      "interval_95": [
+        1.317753537030279,
+        1.3376094863418297
+      ],
+      "fewest_errors_of_the_two_distances": 8446,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.0616563902415592,
+      "relative_interval_95": [
+        1.0540396209113738,
+        1.0695084030340698
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.008,
+      "arm": "pymatching_only",
+      "suppression_factor": 1.1343787501336746,
+      "interval_95": [
+        1.128959340652302,
+        1.139763168598991
+      ],
+      "fewest_errors_of_the_two_distances": 18171,
+      "low_powered": false
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.008,
+      "arm": "ising_fast",
+      "suppression_factor": 1.1404078750813054,
+      "interval_95": [
+        1.1344796472500813,
+        1.1461706720608016
+      ],
+      "fewest_errors_of_the_two_distances": 15529,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.0053149135127226,
+      "relative_interval_95": [
+        1.0002290890462426,
+        1.0105839351931027
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.008,
+      "arm": "ising_accurate",
+      "suppression_factor": 1.18936536951602,
+      "interval_95": [
+        1.1826632949093545,
+        1.196005141570025
+      ],
+      "fewest_errors_of_the_two_distances": 14206,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.0484728926523579,
+      "relative_interval_95": [
+        1.0427467605231555,
+        1.054247789055862
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.008,
+      "arm": "correlated_pymatching",
+      "suppression_factor": 1.3068134266491844,
+      "interval_95": [
+        1.2988690460422723,
+        1.3143556149495232
+      ],
+      "fewest_errors_of_the_two_distances": 12701,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.152008027737817,
+      "relative_interval_95": [
+        1.1453712081022351,
+        1.1585468419380274
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.008,
+      "arm": "ising_fast_correlated",
+      "suppression_factor": 1.1456844789490566,
+      "interval_95": [
+        1.1397665111723374,
+        1.1516379580903537
+      ],
+      "fewest_errors_of_the_two_distances": 15541,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.0099664497541494,
+      "relative_interval_95": [
+        1.0048068783604216,
+        1.0153159705084907
+      ],
+      "relative_interval_excludes_one": true
+    },
+    {
+      "lower_distance": 5,
+      "upper_distance": 13,
+      "physical_error_rate": 0.008,
+      "arm": "ising_accurate_correlated",
+      "suppression_factor": 1.1941773424110176,
+      "interval_95": [
+        1.1873526641794034,
+        1.2008720580459364
+      ],
+      "fewest_errors_of_the_two_distances": 14229,
+      "low_powered": false,
+      "relative_to_pymatching_only": 1.0527148382057547,
+      "relative_interval_95": [
+        1.046998733439019,
+        1.0584816800914147
+      ],
+      "relative_interval_excludes_one": true
+    }
+  ],
+  "values_with_interval_above_one": {
+    "above_one": 114,
+    "values": 114
+  },
+  "stored_correlated_predictions_differing_between_processes": 0,
+  "relative_intervals_excluding_one_in_single_steps": {
+    "ising_fast": {
+      "excluding_one": 8,
+      "values": 13
+    },
+    "ising_accurate": {
+      "excluding_one": 7,
+      "values": 13
+    },
+    "correlated_pymatching": {
+      "excluding_one": 13,
+      "values": 13
+    },
+    "ising_fast_correlated": {
+      "excluding_one": 8,
+      "values": 13
+    },
+    "ising_accurate_correlated": {
+      "excluding_one": 8,
+      "values": 13
+    }
+  }
+}

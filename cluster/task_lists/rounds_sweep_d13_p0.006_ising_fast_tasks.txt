@@ -1,0 +1,2 @@
+d13_p0.006_O1_factor1_rounds26 ising_fast outputs/decoder_extensions_v3/d13_p0.006_O1_factor1_rounds26/samples_blinded outputs/decoder_extensions_v3/d13_p0.006_O1_factor1_rounds26/ising_fast 131072
+d13_p0.006_O1_factor1_rounds52 ising_fast outputs/decoder_extensions_v3/d13_p0.006_O1_factor1_rounds52/samples_blinded outputs/decoder_extensions_v3/d13_p0.006_O1_factor1_rounds52/ising_fast 65536
