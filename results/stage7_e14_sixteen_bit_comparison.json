@@ -1,0 +1,485 @@
+{
+  "date": "2026-12-05",
+  "protocol": "docs/protocol/decoder_extensions_v4.md",
+  "status": "Extension beyond the proposal (E14), a check of the evaluation path",
+  "validity": {
+    "d5_p0.003_O1_factor1/ising_fast": {
+      "valid": true,
+      "reasons": [],
+      "gpu": "NVIDIA H100 80GB HBM3 MIG 1g.10gb",
+      "torch": "2.14.1",
+      "library_path_added": false
+    },
+    "d5_p0.003_O1_factor1/ising_accurate": {
+      "valid": true,
+      "reasons": [],
+      "gpu": "NVIDIA H100 80GB HBM3 MIG 1g.10gb",
+      "torch": "2.14.1",
+      "library_path_added": false
+    },
+    "d5_p0.006_O1_factor1/ising_fast": {
+      "valid": true,
+      "reasons": [],
+      "gpu": "NVIDIA H100 80GB HBM3 MIG 1g.10gb",
+      "torch": "2.14.1",
+      "library_path_added": false
+    },
+    "d5_p0.006_O1_factor1/ising_accurate": {
+      "valid": true,
+      "reasons": [],
+      "gpu": "NVIDIA H100 80GB HBM3 MIG 1g.10gb",
+      "torch": "2.14.1",
+      "library_path_added": false
+    },
+    "d7_p0.003_O1_factor1/ising_fast": {
+      "valid": true,
+      "reasons": [],
+      "gpu": "NVIDIA H100 80GB HBM3 MIG 1g.10gb",
+      "torch": "2.14.1",
+      "library_path_added": false
+    },
+    "d7_p0.003_O1_factor1/ising_accurate": {
+      "valid": true,
+      "reasons": [],
+      "gpu": "NVIDIA H100 80GB HBM3 MIG 1g.10gb",
+      "torch": "2.14.1",
+      "library_path_added": false
+    },
+    "d7_p0.006_O1_factor1/ising_fast": {
+      "valid": true,
+      "reasons": [],
+      "gpu": "NVIDIA H100 80GB HBM3 MIG 1g.10gb",
+      "torch": "2.14.1",
+      "library_path_added": false
+    },
+    "d7_p0.006_O1_factor1/ising_accurate": {
+      "valid": true,
+      "reasons": [],
+      "gpu": "NVIDIA H100 80GB HBM3 MIG 1g.10gb",
+      "torch": "2.14.1",
+      "library_path_added": false
+    }
+  },
+  "h11": {
+    "ising_fast": {
+      "ratio_sixteen_over_thirty_two": 1.0000623519142038,
+      "interval_95": [
+        0.9996915864791512,
+        1.000434553186206
+      ],
+      "verdict": "equivalent within 2%",
+      "differing_predictions": 36,
+      "shots": 2097152
+    },
+    "ising_accurate": {
+      "ratio_sixteen_over_thirty_two": 0.999738386216691,
+      "interval_95": [
+        0.9993996022364817,
+        1.0000747635602407
+      ],
+      "verdict": "equivalent within 2%",
+      "differing_predictions": 21,
+      "shots": 2097152
+    }
+  },
+  "per_setting": {
+    "d5_p0.003_O1_factor1/ising_fast": {
+      "sixteen_over_thirty_two_errors": 1.0004980079681276,
+      "improvement_ratio_32_bit": 1.3819721115537849,
+      "improvement_ratio_16_bit": 1.3812842210054754,
+      "x_basis_improvement_ratio_32_bit": 1.3949238578680203,
+      "x_basis_improvement_ratio_16_bit": 1.3935091277890466,
+      "paper_x_basis_factor": 1.43
+    },
+    "d5_p0.003_O1_factor1/ising_accurate": {
+      "sixteen_over_thirty_two_errors": 0.9994082840236685,
+      "improvement_ratio_32_bit": 1.6420118343195267,
+      "improvement_ratio_16_bit": 1.6429840142095915,
+      "x_basis_improvement_ratio_32_bit": 1.6494597839135654,
+      "x_basis_improvement_ratio_16_bit": 1.6514423076923077,
+      "paper_x_basis_factor": 1.71
+    },
+    "d5_p0.006_O1_factor1/ising_fast": {
+      "sixteen_over_thirty_two_errors": 0.9995913363302003,
+      "improvement_ratio_32_bit": 1.2407710121236888,
+      "improvement_ratio_16_bit": 1.2412782774597984,
+      "x_basis_improvement_ratio_32_bit": 1.236485580147552,
+      "x_basis_improvement_ratio_16_bit": 1.2366514623021196,
+      "paper_x_basis_factor": 1.29
+    },
+    "d5_p0.006_O1_factor1/ising_accurate": {
+      "sixteen_over_thirty_two_errors": 0.9999242366845972,
+      "improvement_ratio_32_bit": 1.3801803166906583,
+      "improvement_ratio_16_bit": 1.3802848916502501,
+      "x_basis_improvement_ratio_32_bit": 1.372747580044676,
+      "x_basis_improvement_ratio_16_bit": 1.372747580044676,
+      "paper_x_basis_factor": 1.44
+    },
+    "d7_p0.003_O1_factor1/ising_fast": {
+      "sixteen_over_thirty_two_errors": 1.0008264462809917,
+      "improvement_ratio_32_bit": 1.1942148760330578,
+      "improvement_ratio_16_bit": 1.1932287365813377,
+      "x_basis_improvement_ratio_32_bit": 1.207236842105263,
+      "x_basis_improvement_ratio_16_bit": 1.207236842105263
+    },
+    "d7_p0.003_O1_factor1/ising_accurate": {
+      "sixteen_over_thirty_two_errors": 0.9986979166666666,
+      "improvement_ratio_32_bit": 1.8815104166666667,
+      "improvement_ratio_16_bit": 1.8839634941329857,
+      "x_basis_improvement_ratio_32_bit": 1.8629441624365481,
+      "x_basis_improvement_ratio_16_bit": 1.8676844783715012
+    },
+    "d7_p0.006_O1_factor1/ising_fast": {
+      "sixteen_over_thirty_two_errors": 1.0004232505643342,
+      "improvement_ratio_32_bit": 1.1993510158013545,
+      "improvement_ratio_16_bit": 1.1988436045691722,
+      "x_basis_improvement_ratio_32_bit": 1.2019607843137254,
+      "x_basis_improvement_ratio_16_bit": 1.2009515813042262
+    },
+    "d7_p0.006_O1_factor1/ising_accurate": {
+      "sixteen_over_thirty_two_errors": 0.9996396396396395,
+      "improvement_ratio_32_bit": 1.5317117117117116,
+      "improvement_ratio_16_bit": 1.5322638788752703,
+      "x_basis_improvement_ratio_32_bit": 1.5404774726260995,
+      "x_basis_improvement_ratio_16_bit": 1.540754039497307
+    }
+  },
+  "counts": {
+    "d5_p0.003_O1_factor1/X/ising_fast": {
+      "differing_predictions": 1,
+      "sixteen_against_thirty_two": [
+        261158,
+        0,
+        1,
+        985
+      ],
+      "sixteen_against_pymatching": [
+        260443,
+        715,
+        327,
+        659
+      ],
+      "thirty_two_against_pymatching": [
+        260443,
+        716,
+        327,
+        658
+      ]
+    },
+    "d5_p0.003_O1_factor1/X/ising_accurate": {
+      "differing_predictions": 1,
+      "sixteen_against_thirty_two": [
+        261311,
+        1,
+        0,
+        832
+      ],
+      "sixteen_against_pymatching": [
+        260539,
+        773,
+        231,
+        601
+      ],
+      "thirty_two_against_pymatching": [
+        260538,
+        773,
+        232,
+        601
+      ]
+    },
+    "d5_p0.003_O1_factor1/Z/ising_fast": {
+      "differing_predictions": 2,
+      "sixteen_against_thirty_two": [
+        261120,
+        1,
+        1,
+        1022
+      ],
+      "sixteen_against_pymatching": [
+        260398,
+        723,
+        345,
+        678
+      ],
+      "thirty_two_against_pymatching": [
+        260398,
+        723,
+        345,
+        678
+      ]
+    },
+    "d5_p0.003_O1_factor1/Z/ising_accurate": {
+      "differing_predictions": 0,
+      "sixteen_against_thirty_two": [
+        261287,
+        0,
+        0,
+        857
+      ],
+      "sixteen_against_pymatching": [
+        260488,
+        799,
+        255,
+        602
+      ],
+      "thirty_two_against_pymatching": [
+        260488,
+        799,
+        255,
+        602
+      ]
+    },
+    "d5_p0.006_O1_factor1/X/ising_fast": {
+      "differing_predictions": 9,
+      "sixteen_against_thirty_two": [
+        254685,
+        5,
+        4,
+        7450
+      ],
+      "sixteen_against_pymatching": [
+        250568,
+        4122,
+        2358,
+        5096
+      ],
+      "thirty_two_against_pymatching": [
+        250569,
+        4120,
+        2357,
+        5098
+      ]
+    },
+    "d5_p0.006_O1_factor1/X/ising_accurate": {
+      "differing_predictions": 4,
+      "sixteen_against_thirty_two": [
+        255427,
+        2,
+        2,
+        6713
+      ],
+      "sixteen_against_pymatching": [
+        251007,
+        4422,
+        1919,
+        4796
+      ],
+      "thirty_two_against_pymatching": [
+        251006,
+        4423,
+        1920,
+        4795
+      ]
+    },
+    "d5_p0.006_O1_factor1/Z/ising_fast": {
+      "differing_predictions": 7,
+      "sixteen_against_thirty_two": [
+        254916,
+        6,
+        1,
+        7221
+      ],
+      "sixteen_against_pymatching": [
+        250782,
+        4140,
+        2363,
+        4859
+      ],
+      "thirty_two_against_pymatching": [
+        250780,
+        4137,
+        2365,
+        4862
+      ]
+    },
+    "d5_p0.006_O1_factor1/Z/ising_accurate": {
+      "differing_predictions": 5,
+      "sixteen_against_thirty_two": [
+        255658,
+        3,
+        2,
+        6481
+      ],
+      "sixteen_against_pymatching": [
+        251150,
+        4511,
+        1995,
+        4488
+      ],
+      "thirty_two_against_pymatching": [
+        251150,
+        4510,
+        1995,
+        4489
+      ]
+    },
+    "d7_p0.003_O1_factor1/X/ising_fast": {
+      "differing_predictions": 0,
+      "sixteen_against_thirty_two": [
+        261536,
+        0,
+        0,
+        608
+      ],
+      "sixteen_against_pymatching": [
+        261068,
+        468,
+        342,
+        266
+      ],
+      "thirty_two_against_pymatching": [
+        261068,
+        468,
+        342,
+        266
+      ]
+    },
+    "d7_p0.003_O1_factor1/X/ising_accurate": {
+      "differing_predictions": 1,
+      "sixteen_against_thirty_two": [
+        261750,
+        1,
+        0,
+        393
+      ],
+      "sixteen_against_pymatching": [
+        261240,
+        511,
+        170,
+        223
+      ],
+      "thirty_two_against_pymatching": [
+        261239,
+        511,
+        171,
+        223
+      ]
+    },
+    "d7_p0.003_O1_factor1/Z/ising_fast": {
+      "differing_predictions": 1,
+      "sixteen_against_thirty_two": [
+        261541,
+        0,
+        1,
+        602
+      ],
+      "sixteen_against_pymatching": [
+        261075,
+        466,
+        358,
+        245
+      ],
+      "thirty_two_against_pymatching": [
+        261076,
+        466,
+        357,
+        245
+      ]
+    },
+    "d7_p0.003_O1_factor1/Z/ising_accurate": {
+      "differing_predictions": 0,
+      "sixteen_against_thirty_two": [
+        261770,
+        0,
+        0,
+        374
+      ],
+      "sixteen_against_pymatching": [
+        261259,
+        511,
+        174,
+        200
+      ],
+      "thirty_two_against_pymatching": [
+        261259,
+        511,
+        174,
+        200
+      ]
+    },
+    "d7_p0.006_O1_factor1/X/ising_fast": {
+      "differing_predictions": 8,
+      "sixteen_against_thirty_two": [
+        254997,
+        1,
+        7,
+        7139
+      ],
+      "sixteen_against_pymatching": [
+        250071,
+        4927,
+        3491,
+        3655
+      ],
+      "thirty_two_against_pymatching": [
+        250077,
+        4927,
+        3485,
+        3655
+      ]
+    },
+    "d7_p0.006_O1_factor1/X/ising_accurate": {
+      "differing_predictions": 5,
+      "sixteen_against_thirty_two": [
+        256571,
+        3,
+        2,
+        5568
+      ],
+      "sixteen_against_pymatching": [
+        251204,
+        5370,
+        2358,
+        3212
+      ],
+      "thirty_two_against_pymatching": [
+        251204,
+        5369,
+        2358,
+        3213
+      ]
+    },
+    "d7_p0.006_O1_factor1/Z/ising_fast": {
+      "differing_predictions": 8,
+      "sixteen_against_thirty_two": [
+        255104,
+        4,
+        4,
+        7032
+      ],
+      "sixteen_against_pymatching": [
+        250304,
+        4804,
+        3420,
+        3616
+      ],
+      "thirty_two_against_pymatching": [
+        250306,
+        4802,
+        3418,
+        3618
+      ]
+    },
+    "d7_p0.006_O1_factor1/Z/ising_accurate": {
+      "differing_predictions": 5,
+      "sixteen_against_thirty_two": [
+        256614,
+        4,
+        1,
+        5525
+      ],
+      "sixteen_against_pymatching": [
+        251395,
+        5223,
+        2329,
+        3197
+      ],
+      "thirty_two_against_pymatching": [
+        251393,
+        5222,
+        2331,
+        3198
+      ]
+    }
+  }
+}
