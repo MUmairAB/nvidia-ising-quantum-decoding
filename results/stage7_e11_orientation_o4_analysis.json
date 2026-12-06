@@ -1,0 +1,2091 @@
+{
+  "date": "2026-12-05",
+  "protocol": "docs/protocol/decoder_extensions_v4.md",
+  "status": "Extension beyond the proposal (E11), deterministic and descriptive",
+  "boundary_stabilizers": {
+    "d3/O1": {
+      "X": [
+        "left",
+        "right"
+      ],
+      "Z": [
+        "bottom",
+        "top"
+      ]
+    },
+    "d3/O2": {
+      "X": [
+        "bottom",
+        "top"
+      ],
+      "Z": [
+        "left",
+        "right"
+      ]
+    },
+    "d3/O3": {
+      "X": [
+        "bottom",
+        "top"
+      ],
+      "Z": [
+        "left",
+        "right"
+      ]
+    },
+    "d3/O4": {
+      "X": [
+        "left",
+        "right"
+      ],
+      "Z": [
+        "bottom",
+        "top"
+      ]
+    },
+    "d5/O1": {
+      "X": [
+        "left",
+        "right"
+      ],
+      "Z": [
+        "bottom",
+        "top"
+      ]
+    },
+    "d5/O2": {
+      "X": [
+        "bottom",
+        "top"
+      ],
+      "Z": [
+        "left",
+        "right"
+      ]
+    },
+    "d5/O3": {
+      "X": [
+        "bottom",
+        "top"
+      ],
+      "Z": [
+        "left",
+        "right"
+      ]
+    },
+    "d5/O4": {
+      "X": [
+        "left",
+        "right"
+      ],
+      "Z": [
+        "bottom",
+        "top"
+      ]
+    },
+    "d7/O1": {
+      "X": [
+        "left",
+        "right"
+      ],
+      "Z": [
+        "bottom",
+        "top"
+      ]
+    },
+    "d7/O2": {
+      "X": [
+        "bottom",
+        "top"
+      ],
+      "Z": [
+        "left",
+        "right"
+      ]
+    },
+    "d7/O3": {
+      "X": [
+        "bottom",
+        "top"
+      ],
+      "Z": [
+        "left",
+        "right"
+      ]
+    },
+    "d7/O4": {
+      "X": [
+        "left",
+        "right"
+      ],
+      "Z": [
+        "bottom",
+        "top"
+      ]
+    },
+    "d9/O1": {
+      "X": [
+        "left",
+        "right"
+      ],
+      "Z": [
+        "bottom",
+        "top"
+      ]
+    },
+    "d9/O2": {
+      "X": [
+        "bottom",
+        "top"
+      ],
+      "Z": [
+        "left",
+        "right"
+      ]
+    },
+    "d9/O3": {
+      "X": [
+        "bottom",
+        "top"
+      ],
+      "Z": [
+        "left",
+        "right"
+      ]
+    },
+    "d9/O4": {
+      "X": [
+        "left",
+        "right"
+      ],
+      "Z": [
+        "bottom",
+        "top"
+      ]
+    },
+    "d11/O1": {
+      "X": [
+        "left",
+        "right"
+      ],
+      "Z": [
+        "bottom",
+        "top"
+      ]
+    },
+    "d11/O2": {
+      "X": [
+        "bottom",
+        "top"
+      ],
+      "Z": [
+        "left",
+        "right"
+      ]
+    },
+    "d11/O3": {
+      "X": [
+        "bottom",
+        "top"
+      ],
+      "Z": [
+        "left",
+        "right"
+      ]
+    },
+    "d11/O4": {
+      "X": [
+        "left",
+        "right"
+      ],
+      "Z": [
+        "bottom",
+        "top"
+      ]
+    },
+    "d13/O1": {
+      "X": [
+        "left",
+        "right"
+      ],
+      "Z": [
+        "bottom",
+        "top"
+      ]
+    },
+    "d13/O2": {
+      "X": [
+        "bottom",
+        "top"
+      ],
+      "Z": [
+        "left",
+        "right"
+      ]
+    },
+    "d13/O3": {
+      "X": [
+        "bottom",
+        "top"
+      ],
+      "Z": [
+        "left",
+        "right"
+      ]
+    },
+    "d13/O4": {
+      "X": [
+        "left",
+        "right"
+      ],
+      "Z": [
+        "bottom",
+        "top"
+      ]
+    }
+  },
+  "maps_onto_o1": {
+    "d3/O1": [
+      {
+        "symmetry": "identity",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "rotation by 90 degrees",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "rotation by 180 degrees",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "rotation by 270 degrees",
+        "types_exchanged": true
+      }
+    ],
+    "d3/O2": [
+      {
+        "symmetry": "reflection of the rows",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "reflection of the columns",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "transposition",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "anti-transposition",
+        "types_exchanged": false
+      }
+    ],
+    "d3/O3": [
+      {
+        "symmetry": "identity",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "rotation by 90 degrees",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "rotation by 180 degrees",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "rotation by 270 degrees",
+        "types_exchanged": false
+      }
+    ],
+    "d3/O4": [
+      {
+        "symmetry": "reflection of the rows",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "reflection of the columns",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "transposition",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "anti-transposition",
+        "types_exchanged": true
+      }
+    ],
+    "d5/O1": [
+      {
+        "symmetry": "identity",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "rotation by 90 degrees",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "rotation by 180 degrees",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "rotation by 270 degrees",
+        "types_exchanged": true
+      }
+    ],
+    "d5/O2": [
+      {
+        "symmetry": "reflection of the rows",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "reflection of the columns",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "transposition",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "anti-transposition",
+        "types_exchanged": false
+      }
+    ],
+    "d5/O3": [
+      {
+        "symmetry": "identity",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "rotation by 90 degrees",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "rotation by 180 degrees",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "rotation by 270 degrees",
+        "types_exchanged": false
+      }
+    ],
+    "d5/O4": [
+      {
+        "symmetry": "reflection of the rows",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "reflection of the columns",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "transposition",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "anti-transposition",
+        "types_exchanged": true
+      }
+    ],
+    "d7/O1": [
+      {
+        "symmetry": "identity",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "rotation by 90 degrees",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "rotation by 180 degrees",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "rotation by 270 degrees",
+        "types_exchanged": true
+      }
+    ],
+    "d7/O2": [
+      {
+        "symmetry": "reflection of the rows",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "reflection of the columns",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "transposition",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "anti-transposition",
+        "types_exchanged": false
+      }
+    ],
+    "d7/O3": [
+      {
+        "symmetry": "identity",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "rotation by 90 degrees",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "rotation by 180 degrees",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "rotation by 270 degrees",
+        "types_exchanged": false
+      }
+    ],
+    "d7/O4": [
+      {
+        "symmetry": "reflection of the rows",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "reflection of the columns",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "transposition",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "anti-transposition",
+        "types_exchanged": true
+      }
+    ],
+    "d9/O1": [
+      {
+        "symmetry": "identity",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "rotation by 90 degrees",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "rotation by 180 degrees",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "rotation by 270 degrees",
+        "types_exchanged": true
+      }
+    ],
+    "d9/O2": [
+      {
+        "symmetry": "reflection of the rows",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "reflection of the columns",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "transposition",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "anti-transposition",
+        "types_exchanged": false
+      }
+    ],
+    "d9/O3": [
+      {
+        "symmetry": "identity",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "rotation by 90 degrees",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "rotation by 180 degrees",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "rotation by 270 degrees",
+        "types_exchanged": false
+      }
+    ],
+    "d9/O4": [
+      {
+        "symmetry": "reflection of the rows",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "reflection of the columns",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "transposition",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "anti-transposition",
+        "types_exchanged": true
+      }
+    ],
+    "d11/O1": [
+      {
+        "symmetry": "identity",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "rotation by 90 degrees",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "rotation by 180 degrees",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "rotation by 270 degrees",
+        "types_exchanged": true
+      }
+    ],
+    "d11/O2": [
+      {
+        "symmetry": "reflection of the rows",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "reflection of the columns",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "transposition",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "anti-transposition",
+        "types_exchanged": false
+      }
+    ],
+    "d11/O3": [
+      {
+        "symmetry": "identity",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "rotation by 90 degrees",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "rotation by 180 degrees",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "rotation by 270 degrees",
+        "types_exchanged": false
+      }
+    ],
+    "d11/O4": [
+      {
+        "symmetry": "reflection of the rows",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "reflection of the columns",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "transposition",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "anti-transposition",
+        "types_exchanged": true
+      }
+    ],
+    "d13/O1": [
+      {
+        "symmetry": "identity",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "rotation by 90 degrees",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "rotation by 180 degrees",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "rotation by 270 degrees",
+        "types_exchanged": true
+      }
+    ],
+    "d13/O2": [
+      {
+        "symmetry": "reflection of the rows",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "reflection of the columns",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "transposition",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "anti-transposition",
+        "types_exchanged": false
+      }
+    ],
+    "d13/O3": [
+      {
+        "symmetry": "identity",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "rotation by 90 degrees",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "rotation by 180 degrees",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "rotation by 270 degrees",
+        "types_exchanged": false
+      }
+    ],
+    "d13/O4": [
+      {
+        "symmetry": "reflection of the rows",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "reflection of the columns",
+        "types_exchanged": false
+      },
+      {
+        "symmetry": "transposition",
+        "types_exchanged": true
+      },
+      {
+        "symmetry": "anti-transposition",
+        "types_exchanged": true
+      }
+    ]
+  },
+  "circuits_under_maps": {
+    "d3/O2/reflection of the rows/types exchanged/X": {
+      "source_mechanisms": 178,
+      "target_mechanisms": 177,
+      "shared_mechanisms_with_observables": 92,
+      "shared_mechanisms_by_detectors": 92,
+      "shared_probability_share": 0.8230918443785417,
+      "target_basis": "Z"
+    },
+    "d3/O2/reflection of the rows/types exchanged/Z": {
+      "source_mechanisms": 177,
+      "target_mechanisms": 178,
+      "shared_mechanisms_with_observables": 67,
+      "shared_mechanisms_by_detectors": 101,
+      "shared_probability_share": 0.8372999118830717,
+      "target_basis": "X"
+    },
+    "d3/O2/reflection of the columns/types exchanged/X": {
+      "source_mechanisms": 178,
+      "target_mechanisms": 177,
+      "shared_mechanisms_with_observables": 67,
+      "shared_mechanisms_by_detectors": 101,
+      "shared_probability_share": 0.8390527592657612,
+      "target_basis": "Z"
+    },
+    "d3/O2/reflection of the columns/types exchanged/Z": {
+      "source_mechanisms": 177,
+      "target_mechanisms": 178,
+      "shared_mechanisms_with_observables": 92,
+      "shared_mechanisms_by_detectors": 92,
+      "shared_probability_share": 0.821372340605747,
+      "target_basis": "X"
+    },
+    "d3/O2/transposition/types kept/X": {
+      "source_mechanisms": 178,
+      "target_mechanisms": 178,
+      "shared_mechanisms_with_observables": 73,
+      "shared_mechanisms_by_detectors": 73,
+      "shared_probability_share": 0.8156875530340918,
+      "target_basis": "X"
+    },
+    "d3/O2/transposition/types kept/Z": {
+      "source_mechanisms": 177,
+      "target_mechanisms": 177,
+      "shared_mechanisms_with_observables": 73,
+      "shared_mechanisms_by_detectors": 73,
+      "shared_probability_share": 0.8053751544510546,
+      "target_basis": "Z"
+    },
+    "d3/O2/anti-transposition/types kept/X": {
+      "source_mechanisms": 178,
+      "target_mechanisms": 178,
+      "shared_mechanisms_with_observables": 119,
+      "shared_mechanisms_by_detectors": 178,
+      "shared_probability_share": 0.9999999999999997,
+      "target_basis": "X"
+    },
+    "d3/O2/anti-transposition/types kept/Z": {
+      "source_mechanisms": 177,
+      "target_mechanisms": 177,
+      "shared_mechanisms_with_observables": 119,
+      "shared_mechanisms_by_detectors": 177,
+      "shared_probability_share": 0.9999999999999999,
+      "target_basis": "Z"
+    },
+    "d3/O3/identity/types exchanged/X": {
+      "source_mechanisms": 177,
+      "target_mechanisms": 177,
+      "shared_mechanisms_with_observables": 177,
+      "shared_mechanisms_by_detectors": 177,
+      "shared_probability_share": 1.0,
+      "target_basis": "Z"
+    },
+    "d3/O3/identity/types exchanged/Z": {
+      "source_mechanisms": 178,
+      "target_mechanisms": 178,
+      "shared_mechanisms_with_observables": 178,
+      "shared_mechanisms_by_detectors": 178,
+      "shared_probability_share": 1.0000000000000002,
+      "target_basis": "X"
+    },
+    "d3/O3/rotation by 90 degrees/types kept/X": {
+      "source_mechanisms": 177,
+      "target_mechanisms": 178,
+      "shared_mechanisms_with_observables": 101,
+      "shared_mechanisms_by_detectors": 101,
+      "shared_probability_share": 0.8372999118830718,
+      "target_basis": "X"
+    },
+    "d3/O3/rotation by 90 degrees/types kept/Z": {
+      "source_mechanisms": 178,
+      "target_mechanisms": 177,
+      "shared_mechanisms_with_observables": 54,
+      "shared_mechanisms_by_detectors": 92,
+      "shared_probability_share": 0.8230918443785421,
+      "target_basis": "Z"
+    },
+    "d3/O3/rotation by 180 degrees/types exchanged/X": {
+      "source_mechanisms": 177,
+      "target_mechanisms": 177,
+      "shared_mechanisms_with_observables": 45,
+      "shared_mechanisms_by_detectors": 73,
+      "shared_probability_share": 0.8053751544510547,
+      "target_basis": "Z"
+    },
+    "d3/O3/rotation by 180 degrees/types exchanged/Z": {
+      "source_mechanisms": 178,
+      "target_mechanisms": 178,
+      "shared_mechanisms_with_observables": 45,
+      "shared_mechanisms_by_detectors": 73,
+      "shared_probability_share": 0.8156875530340921,
+      "target_basis": "X"
+    },
+    "d3/O3/rotation by 270 degrees/types kept/X": {
+      "source_mechanisms": 177,
+      "target_mechanisms": 178,
+      "shared_mechanisms_with_observables": 54,
+      "shared_mechanisms_by_detectors": 92,
+      "shared_probability_share": 0.821372340605747,
+      "target_basis": "X"
+    },
+    "d3/O3/rotation by 270 degrees/types kept/Z": {
+      "source_mechanisms": 178,
+      "target_mechanisms": 177,
+      "shared_mechanisms_with_observables": 101,
+      "shared_mechanisms_by_detectors": 101,
+      "shared_probability_share": 0.8390527592657616,
+      "target_basis": "Z"
+    },
+    "d3/O4/reflection of the rows/types kept/X": {
+      "source_mechanisms": 177,
+      "target_mechanisms": 178,
+      "shared_mechanisms_with_observables": 67,
+      "shared_mechanisms_by_detectors": 101,
+      "shared_probability_share": 0.8372999118830718,
+      "target_basis": "X"
+    },
+    "d3/O4/reflection of the rows/types kept/Z": {
+      "source_mechanisms": 178,
+      "target_mechanisms": 177,
+      "shared_mechanisms_with_observables": 92,
+      "shared_mechanisms_by_detectors": 92,
+      "shared_probability_share": 0.8230918443785419,
+      "target_basis": "Z"
+    },
+    "d3/O4/reflection of the columns/types kept/X": {
+      "source_mechanisms": 177,
+      "target_mechanisms": 178,
+      "shared_mechanisms_with_observables": 92,
+      "shared_mechanisms_by_detectors": 92,
+      "shared_probability_share": 0.821372340605747,
+      "target_basis": "X"
+    },
+    "d3/O4/reflection of the columns/types kept/Z": {
+      "source_mechanisms": 178,
+      "target_mechanisms": 177,
+      "shared_mechanisms_with_observables": 67,
+      "shared_mechanisms_by_detectors": 101,
+      "shared_probability_share": 0.8390527592657614,
+      "target_basis": "Z"
+    },
+    "d3/O4/transposition/types exchanged/X": {
+      "source_mechanisms": 177,
+      "target_mechanisms": 177,
+      "shared_mechanisms_with_observables": 73,
+      "shared_mechanisms_by_detectors": 73,
+      "shared_probability_share": 0.8053751544510547,
+      "target_basis": "Z"
+    },
+    "d3/O4/transposition/types exchanged/Z": {
+      "source_mechanisms": 178,
+      "target_mechanisms": 178,
+      "shared_mechanisms_with_observables": 73,
+      "shared_mechanisms_by_detectors": 73,
+      "shared_probability_share": 0.815687553034092,
+      "target_basis": "X"
+    },
+    "d3/O4/anti-transposition/types exchanged/X": {
+      "source_mechanisms": 177,
+      "target_mechanisms": 177,
+      "shared_mechanisms_with_observables": 119,
+      "shared_mechanisms_by_detectors": 177,
+      "shared_probability_share": 1.0,
+      "target_basis": "Z"
+    },
+    "d3/O4/anti-transposition/types exchanged/Z": {
+      "source_mechanisms": 178,
+      "target_mechanisms": 178,
+      "shared_mechanisms_with_observables": 119,
+      "shared_mechanisms_by_detectors": 178,
+      "shared_probability_share": 0.9999999999999999,
+      "target_basis": "X"
+    },
+    "d5/O2/reflection of the rows/types exchanged/X": {
+      "source_mechanisms": 1485,
+      "target_mechanisms": 1484,
+      "shared_mechanisms_with_observables": 575,
+      "shared_mechanisms_by_detectors": 575,
+      "shared_probability_share": 0.7682997135287223,
+      "target_basis": "Z"
+    },
+    "d5/O2/reflection of the rows/types exchanged/Z": {
+      "source_mechanisms": 1484,
+      "target_mechanisms": 1485,
+      "shared_mechanisms_with_observables": 507,
+      "shared_mechanisms_by_detectors": 617,
+      "shared_probability_share": 0.7756916891826848,
+      "target_basis": "X"
+    },
+    "d5/O2/reflection of the columns/types exchanged/X": {
+      "source_mechanisms": 1485,
+      "target_mechanisms": 1484,
+      "shared_mechanisms_with_observables": 507,
+      "shared_mechanisms_by_detectors": 617,
+      "shared_probability_share": 0.7759942823861247,
+      "target_basis": "Z"
+    },
+    "d5/O2/reflection of the columns/types exchanged/Z": {
+      "source_mechanisms": 1484,
+      "target_mechanisms": 1485,
+      "shared_mechanisms_with_observables": 575,
+      "shared_mechanisms_by_detectors": 575,
+      "shared_probability_share": 0.768000120765224,
+      "target_basis": "X"
+    },
+    "d5/O2/transposition/types kept/X": {
+      "source_mechanisms": 1485,
+      "target_mechanisms": 1485,
+      "shared_mechanisms_with_observables": 485,
+      "shared_mechanisms_by_detectors": 485,
+      "shared_probability_share": 0.7748076353502692,
+      "target_basis": "X"
+    },
+    "d5/O2/transposition/types kept/Z": {
+      "source_mechanisms": 1484,
+      "target_mechanisms": 1484,
+      "shared_mechanisms_with_observables": 485,
+      "shared_mechanisms_by_detectors": 485,
+      "shared_probability_share": 0.7729843198292587,
+      "target_basis": "Z"
+    },
+    "d5/O2/anti-transposition/types kept/X": {
+      "source_mechanisms": 1485,
+      "target_mechanisms": 1485,
+      "shared_mechanisms_with_observables": 1235,
+      "shared_mechanisms_by_detectors": 1485,
+      "shared_probability_share": 0.9999999999999987,
+      "target_basis": "X"
+    },
+    "d5/O2/anti-transposition/types kept/Z": {
+      "source_mechanisms": 1484,
+      "target_mechanisms": 1484,
+      "shared_mechanisms_with_observables": 1235,
+      "shared_mechanisms_by_detectors": 1484,
+      "shared_probability_share": 0.9999999999999989,
+      "target_basis": "Z"
+    },
+    "d5/O3/identity/types exchanged/X": {
+      "source_mechanisms": 1484,
+      "target_mechanisms": 1484,
+      "shared_mechanisms_with_observables": 1484,
+      "shared_mechanisms_by_detectors": 1484,
+      "shared_probability_share": 0.9999999999999987,
+      "target_basis": "Z"
+    },
+    "d5/O3/identity/types exchanged/Z": {
+      "source_mechanisms": 1485,
+      "target_mechanisms": 1485,
+      "shared_mechanisms_with_observables": 1485,
+      "shared_mechanisms_by_detectors": 1485,
+      "shared_probability_share": 0.9999999999999989,
+      "target_basis": "X"
+    },
+    "d5/O3/rotation by 90 degrees/types kept/X": {
+      "source_mechanisms": 1484,
+      "target_mechanisms": 1485,
+      "shared_mechanisms_with_observables": 617,
+      "shared_mechanisms_by_detectors": 617,
+      "shared_probability_share": 0.7756916891826847,
+      "target_basis": "X"
+    },
+    "d5/O3/rotation by 90 degrees/types kept/Z": {
+      "source_mechanisms": 1485,
+      "target_mechanisms": 1484,
+      "shared_mechanisms_with_observables": 434,
+      "shared_mechanisms_by_detectors": 575,
+      "shared_probability_share": 0.7682997135287224,
+      "target_basis": "Z"
+    },
+    "d5/O3/rotation by 180 degrees/types exchanged/X": {
+      "source_mechanisms": 1484,
+      "target_mechanisms": 1484,
+      "shared_mechanisms_with_observables": 387,
+      "shared_mechanisms_by_detectors": 485,
+      "shared_probability_share": 0.7729843198292586,
+      "target_basis": "Z"
+    },
+    "d5/O3/rotation by 180 degrees/types exchanged/Z": {
+      "source_mechanisms": 1485,
+      "target_mechanisms": 1485,
+      "shared_mechanisms_with_observables": 387,
+      "shared_mechanisms_by_detectors": 485,
+      "shared_probability_share": 0.7748076353502694,
+      "target_basis": "X"
+    },
+    "d5/O3/rotation by 270 degrees/types kept/X": {
+      "source_mechanisms": 1484,
+      "target_mechanisms": 1485,
+      "shared_mechanisms_with_observables": 434,
+      "shared_mechanisms_by_detectors": 575,
+      "shared_probability_share": 0.7680001207652237,
+      "target_basis": "X"
+    },
+    "d5/O3/rotation by 270 degrees/types kept/Z": {
+      "source_mechanisms": 1485,
+      "target_mechanisms": 1484,
+      "shared_mechanisms_with_observables": 617,
+      "shared_mechanisms_by_detectors": 617,
+      "shared_probability_share": 0.7759942823861249,
+      "target_basis": "Z"
+    },
+    "d5/O4/reflection of the rows/types kept/X": {
+      "source_mechanisms": 1484,
+      "target_mechanisms": 1485,
+      "shared_mechanisms_with_observables": 507,
+      "shared_mechanisms_by_detectors": 617,
+      "shared_probability_share": 0.7756916891826847,
+      "target_basis": "X"
+    },
+    "d5/O4/reflection of the rows/types kept/Z": {
+      "source_mechanisms": 1485,
+      "target_mechanisms": 1484,
+      "shared_mechanisms_with_observables": 575,
+      "shared_mechanisms_by_detectors": 575,
+      "shared_probability_share": 0.7682997135287224,
+      "target_basis": "Z"
+    },
+    "d5/O4/reflection of the columns/types kept/X": {
+      "source_mechanisms": 1484,
+      "target_mechanisms": 1485,
+      "shared_mechanisms_with_observables": 575,
+      "shared_mechanisms_by_detectors": 575,
+      "shared_probability_share": 0.7680001207652237,
+      "target_basis": "X"
+    },
+    "d5/O4/reflection of the columns/types kept/Z": {
+      "source_mechanisms": 1485,
+      "target_mechanisms": 1484,
+      "shared_mechanisms_with_observables": 507,
+      "shared_mechanisms_by_detectors": 617,
+      "shared_probability_share": 0.7759942823861249,
+      "target_basis": "Z"
+    },
+    "d5/O4/transposition/types exchanged/X": {
+      "source_mechanisms": 1484,
+      "target_mechanisms": 1484,
+      "shared_mechanisms_with_observables": 485,
+      "shared_mechanisms_by_detectors": 485,
+      "shared_probability_share": 0.7729843198292586,
+      "target_basis": "Z"
+    },
+    "d5/O4/transposition/types exchanged/Z": {
+      "source_mechanisms": 1485,
+      "target_mechanisms": 1485,
+      "shared_mechanisms_with_observables": 485,
+      "shared_mechanisms_by_detectors": 485,
+      "shared_probability_share": 0.7748076353502694,
+      "target_basis": "X"
+    },
+    "d5/O4/anti-transposition/types exchanged/X": {
+      "source_mechanisms": 1484,
+      "target_mechanisms": 1484,
+      "shared_mechanisms_with_observables": 1235,
+      "shared_mechanisms_by_detectors": 1484,
+      "shared_probability_share": 0.9999999999999987,
+      "target_basis": "Z"
+    },
+    "d5/O4/anti-transposition/types exchanged/Z": {
+      "source_mechanisms": 1485,
+      "target_mechanisms": 1485,
+      "shared_mechanisms_with_observables": 1235,
+      "shared_mechanisms_by_detectors": 1485,
+      "shared_probability_share": 0.9999999999999989,
+      "target_basis": "X"
+    },
+    "d7/O2/reflection of the rows/types exchanged/X": {
+      "source_mechanisms": 5024,
+      "target_mechanisms": 5023,
+      "shared_mechanisms_with_observables": 1734,
+      "shared_mechanisms_by_detectors": 1734,
+      "shared_probability_share": 0.7411044866706459,
+      "target_basis": "Z"
+    },
+    "d7/O2/reflection of the rows/types exchanged/Z": {
+      "source_mechanisms": 5023,
+      "target_mechanisms": 5024,
+      "shared_mechanisms_with_observables": 1607,
+      "shared_mechanisms_by_detectors": 1833,
+      "shared_probability_share": 0.746731099334027,
+      "target_basis": "X"
+    },
+    "d7/O2/reflection of the columns/types exchanged/X": {
+      "source_mechanisms": 5024,
+      "target_mechanisms": 5023,
+      "shared_mechanisms_with_observables": 1607,
+      "shared_mechanisms_by_detectors": 1833,
+      "shared_probability_share": 0.7468321231335328,
+      "target_basis": "Z"
+    },
+    "d7/O2/reflection of the columns/types exchanged/Z": {
+      "source_mechanisms": 5023,
+      "target_mechanisms": 5024,
+      "shared_mechanisms_with_observables": 1734,
+      "shared_mechanisms_by_detectors": 1734,
+      "shared_probability_share": 0.7410042376471307,
+      "target_basis": "X"
+    },
+    "d7/O2/transposition/types kept/X": {
+      "source_mechanisms": 5024,
+      "target_mechanisms": 5024,
+      "shared_mechanisms_with_observables": 1521,
+      "shared_mechanisms_by_detectors": 1521,
+      "shared_probability_share": 0.7525585415895719,
+      "target_basis": "X"
+    },
+    "d7/O2/transposition/types kept/Z": {
+      "source_mechanisms": 5023,
+      "target_mechanisms": 5023,
+      "shared_mechanisms_with_observables": 1521,
+      "shared_mechanisms_by_detectors": 1521,
+      "shared_probability_share": 0.7519290492386027,
+      "target_basis": "Z"
+    },
+    "d7/O2/anti-transposition/types kept/X": {
+      "source_mechanisms": 5024,
+      "target_mechanisms": 5024,
+      "shared_mechanisms_with_observables": 4455,
+      "shared_mechanisms_by_detectors": 5024,
+      "shared_probability_share": 0.9999999999999958,
+      "target_basis": "X"
+    },
+    "d7/O2/anti-transposition/types kept/Z": {
+      "source_mechanisms": 5023,
+      "target_mechanisms": 5023,
+      "shared_mechanisms_with_observables": 4455,
+      "shared_mechanisms_by_detectors": 5023,
+      "shared_probability_share": 0.999999999999999,
+      "target_basis": "Z"
+    },
+    "d7/O3/identity/types exchanged/X": {
+      "source_mechanisms": 5023,
+      "target_mechanisms": 5023,
+      "shared_mechanisms_with_observables": 5023,
+      "shared_mechanisms_by_detectors": 5023,
+      "shared_probability_share": 0.9999999999999988,
+      "target_basis": "Z"
+    },
+    "d7/O3/identity/types exchanged/Z": {
+      "source_mechanisms": 5024,
+      "target_mechanisms": 5024,
+      "shared_mechanisms_with_observables": 5024,
+      "shared_mechanisms_by_detectors": 5024,
+      "shared_probability_share": 0.9999999999999952,
+      "target_basis": "X"
+    },
+    "d7/O3/rotation by 90 degrees/types kept/X": {
+      "source_mechanisms": 5023,
+      "target_mechanisms": 5024,
+      "shared_mechanisms_with_observables": 1833,
+      "shared_mechanisms_by_detectors": 1833,
+      "shared_probability_share": 0.7467310993340269,
+      "target_basis": "X"
+    },
+    "d7/O3/rotation by 90 degrees/types kept/Z": {
+      "source_mechanisms": 5024,
+      "target_mechanisms": 5023,
+      "shared_mechanisms_with_observables": 1426,
+      "shared_mechanisms_by_detectors": 1734,
+      "shared_probability_share": 0.7411044866706455,
+      "target_basis": "Z"
+    },
+    "d7/O3/rotation by 180 degrees/types exchanged/X": {
+      "source_mechanisms": 5023,
+      "target_mechanisms": 5023,
+      "shared_mechanisms_with_observables": 1313,
+      "shared_mechanisms_by_detectors": 1521,
+      "shared_probability_share": 0.7519290492386026,
+      "target_basis": "Z"
+    },
+    "d7/O3/rotation by 180 degrees/types exchanged/Z": {
+      "source_mechanisms": 5024,
+      "target_mechanisms": 5024,
+      "shared_mechanisms_with_observables": 1313,
+      "shared_mechanisms_by_detectors": 1521,
+      "shared_probability_share": 0.7525585415895716,
+      "target_basis": "X"
+    },
+    "d7/O3/rotation by 270 degrees/types kept/X": {
+      "source_mechanisms": 5023,
+      "target_mechanisms": 5024,
+      "shared_mechanisms_with_observables": 1426,
+      "shared_mechanisms_by_detectors": 1734,
+      "shared_probability_share": 0.7410042376471307,
+      "target_basis": "X"
+    },
+    "d7/O3/rotation by 270 degrees/types kept/Z": {
+      "source_mechanisms": 5024,
+      "target_mechanisms": 5023,
+      "shared_mechanisms_with_observables": 1833,
+      "shared_mechanisms_by_detectors": 1833,
+      "shared_probability_share": 0.7468321231335324,
+      "target_basis": "Z"
+    },
+    "d7/O4/reflection of the rows/types kept/X": {
+      "source_mechanisms": 5023,
+      "target_mechanisms": 5024,
+      "shared_mechanisms_with_observables": 1607,
+      "shared_mechanisms_by_detectors": 1833,
+      "shared_probability_share": 0.7467310993340267,
+      "target_basis": "X"
+    },
+    "d7/O4/reflection of the rows/types kept/Z": {
+      "source_mechanisms": 5024,
+      "target_mechanisms": 5023,
+      "shared_mechanisms_with_observables": 1734,
+      "shared_mechanisms_by_detectors": 1734,
+      "shared_probability_share": 0.7411044866706454,
+      "target_basis": "Z"
+    },
+    "d7/O4/reflection of the columns/types kept/X": {
+      "source_mechanisms": 5023,
+      "target_mechanisms": 5024,
+      "shared_mechanisms_with_observables": 1734,
+      "shared_mechanisms_by_detectors": 1734,
+      "shared_probability_share": 0.7410042376471305,
+      "target_basis": "X"
+    },
+    "d7/O4/reflection of the columns/types kept/Z": {
+      "source_mechanisms": 5024,
+      "target_mechanisms": 5023,
+      "shared_mechanisms_with_observables": 1607,
+      "shared_mechanisms_by_detectors": 1833,
+      "shared_probability_share": 0.7468321231335323,
+      "target_basis": "Z"
+    },
+    "d7/O4/transposition/types exchanged/X": {
+      "source_mechanisms": 5023,
+      "target_mechanisms": 5023,
+      "shared_mechanisms_with_observables": 1521,
+      "shared_mechanisms_by_detectors": 1521,
+      "shared_probability_share": 0.7519290492386024,
+      "target_basis": "Z"
+    },
+    "d7/O4/transposition/types exchanged/Z": {
+      "source_mechanisms": 5024,
+      "target_mechanisms": 5024,
+      "shared_mechanisms_with_observables": 1521,
+      "shared_mechanisms_by_detectors": 1521,
+      "shared_probability_share": 0.7525585415895715,
+      "target_basis": "X"
+    },
+    "d7/O4/anti-transposition/types exchanged/X": {
+      "source_mechanisms": 5023,
+      "target_mechanisms": 5023,
+      "shared_mechanisms_with_observables": 4455,
+      "shared_mechanisms_by_detectors": 5023,
+      "shared_probability_share": 0.9999999999999986,
+      "target_basis": "Z"
+    },
+    "d7/O4/anti-transposition/types exchanged/Z": {
+      "source_mechanisms": 5024,
+      "target_mechanisms": 5024,
+      "shared_mechanisms_with_observables": 4455,
+      "shared_mechanisms_by_detectors": 5024,
+      "shared_probability_share": 0.9999999999999951,
+      "target_basis": "X"
+    }
+  },
+  "exploratory_logical_operators": {
+    "d3/O2/anti-transposition/types kept/X": {
+      "qubits_that_differ": 6,
+      "differs_by_stabilizers": true,
+      "mechanisms_with_other_observable_flag": 59
+    },
+    "d3/O2/anti-transposition/types kept/Z": {
+      "qubits_that_differ": 6,
+      "differs_by_stabilizers": true,
+      "mechanisms_with_other_observable_flag": 58
+    },
+    "d3/O3/identity/types exchanged/X": {
+      "qubits_that_differ": 0,
+      "differs_by_stabilizers": true,
+      "mechanisms_with_other_observable_flag": 0
+    },
+    "d3/O3/identity/types exchanged/Z": {
+      "qubits_that_differ": 0,
+      "differs_by_stabilizers": true,
+      "mechanisms_with_other_observable_flag": 0
+    },
+    "d3/O4/anti-transposition/types exchanged/X": {
+      "qubits_that_differ": 6,
+      "differs_by_stabilizers": true,
+      "mechanisms_with_other_observable_flag": 58
+    },
+    "d3/O4/anti-transposition/types exchanged/Z": {
+      "qubits_that_differ": 6,
+      "differs_by_stabilizers": true,
+      "mechanisms_with_other_observable_flag": 59
+    },
+    "d5/O2/anti-transposition/types kept/X": {
+      "qubits_that_differ": 10,
+      "differs_by_stabilizers": true,
+      "mechanisms_with_other_observable_flag": 250
+    },
+    "d5/O2/anti-transposition/types kept/Z": {
+      "qubits_that_differ": 10,
+      "differs_by_stabilizers": true,
+      "mechanisms_with_other_observable_flag": 249
+    },
+    "d5/O3/identity/types exchanged/X": {
+      "qubits_that_differ": 0,
+      "differs_by_stabilizers": true,
+      "mechanisms_with_other_observable_flag": 0
+    },
+    "d5/O3/identity/types exchanged/Z": {
+      "qubits_that_differ": 0,
+      "differs_by_stabilizers": true,
+      "mechanisms_with_other_observable_flag": 0
+    },
+    "d5/O4/anti-transposition/types exchanged/X": {
+      "qubits_that_differ": 10,
+      "differs_by_stabilizers": true,
+      "mechanisms_with_other_observable_flag": 249
+    },
+    "d5/O4/anti-transposition/types exchanged/Z": {
+      "qubits_that_differ": 10,
+      "differs_by_stabilizers": true,
+      "mechanisms_with_other_observable_flag": 250
+    },
+    "d7/O2/anti-transposition/types kept/X": {
+      "qubits_that_differ": 14,
+      "differs_by_stabilizers": true,
+      "mechanisms_with_other_observable_flag": 569
+    },
+    "d7/O2/anti-transposition/types kept/Z": {
+      "qubits_that_differ": 14,
+      "differs_by_stabilizers": true,
+      "mechanisms_with_other_observable_flag": 568
+    },
+    "d7/O3/identity/types exchanged/X": {
+      "qubits_that_differ": 0,
+      "differs_by_stabilizers": true,
+      "mechanisms_with_other_observable_flag": 0
+    },
+    "d7/O3/identity/types exchanged/Z": {
+      "qubits_that_differ": 0,
+      "differs_by_stabilizers": true,
+      "mechanisms_with_other_observable_flag": 0
+    },
+    "d7/O4/anti-transposition/types exchanged/X": {
+      "qubits_that_differ": 14,
+      "differs_by_stabilizers": true,
+      "mechanisms_with_other_observable_flag": 568
+    },
+    "d7/O4/anti-transposition/types exchanged/Z": {
+      "qubits_that_differ": 14,
+      "differs_by_stabilizers": true,
+      "mechanisms_with_other_observable_flag": 569
+    }
+  },
+  "o4_inputs": {
+    "d3/X": {
+      "source_orientation": "O4",
+      "target_orientation": "O1",
+      "code_distance": 3,
+      "basis": "X",
+      "symmetry": "reflection of the rows",
+      "syndrome_cells_per_type": 4,
+      "x_channel_to_x_channel": {
+        "occupied_cells": 4,
+        "matched_cells": 4,
+        "grid_transform": {
+          "symmetry": "reflection of the rows",
+          "row_and_column_shift": [
+            -1,
+            0
+          ],
+          "cells_that_follow_it": 4
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 4,
+        "matched_cells": 4,
+        "grid_transform": {
+          "symmetry": "rotation by 270 degrees",
+          "row_and_column_shift": [
+            0,
+            1
+          ],
+          "cells_that_follow_it": 2
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_z_channel": {
+        "occupied_cells": 4,
+        "matched_cells": 0,
+        "grid_transform": null,
+        "presence_weights_agree": null
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 4,
+        "matched_cells": 0,
+        "grid_transform": null,
+        "presence_weights_agree": null
+      }
+    },
+    "d3/Z": {
+      "source_orientation": "O4",
+      "target_orientation": "O1",
+      "code_distance": 3,
+      "basis": "Z",
+      "symmetry": "reflection of the rows",
+      "syndrome_cells_per_type": 4,
+      "x_channel_to_x_channel": {
+        "occupied_cells": 4,
+        "matched_cells": 4,
+        "grid_transform": {
+          "symmetry": "reflection of the rows",
+          "row_and_column_shift": [
+            -1,
+            0
+          ],
+          "cells_that_follow_it": 4
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 4,
+        "matched_cells": 4,
+        "grid_transform": {
+          "symmetry": "rotation by 270 degrees",
+          "row_and_column_shift": [
+            0,
+            1
+          ],
+          "cells_that_follow_it": 2
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_z_channel": {
+        "occupied_cells": 4,
+        "matched_cells": 0,
+        "grid_transform": null,
+        "presence_weights_agree": null
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 4,
+        "matched_cells": 0,
+        "grid_transform": null,
+        "presence_weights_agree": null
+      }
+    },
+    "d5/X": {
+      "source_orientation": "O4",
+      "target_orientation": "O1",
+      "code_distance": 5,
+      "basis": "X",
+      "symmetry": "reflection of the rows",
+      "syndrome_cells_per_type": 12,
+      "x_channel_to_x_channel": {
+        "occupied_cells": 12,
+        "matched_cells": 12,
+        "grid_transform": {
+          "symmetry": "reflection of the rows",
+          "row_and_column_shift": [
+            -1,
+            0
+          ],
+          "cells_that_follow_it": 12
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 12,
+        "matched_cells": 12,
+        "grid_transform": {
+          "symmetry": "reflection of the rows",
+          "row_and_column_shift": [
+            -1,
+            0
+          ],
+          "cells_that_follow_it": 8
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_z_channel": {
+        "occupied_cells": 12,
+        "matched_cells": 0,
+        "grid_transform": null,
+        "presence_weights_agree": null
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 12,
+        "matched_cells": 0,
+        "grid_transform": null,
+        "presence_weights_agree": null
+      }
+    },
+    "d5/Z": {
+      "source_orientation": "O4",
+      "target_orientation": "O1",
+      "code_distance": 5,
+      "basis": "Z",
+      "symmetry": "reflection of the rows",
+      "syndrome_cells_per_type": 12,
+      "x_channel_to_x_channel": {
+        "occupied_cells": 12,
+        "matched_cells": 12,
+        "grid_transform": {
+          "symmetry": "reflection of the rows",
+          "row_and_column_shift": [
+            -1,
+            0
+          ],
+          "cells_that_follow_it": 12
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 12,
+        "matched_cells": 12,
+        "grid_transform": {
+          "symmetry": "reflection of the rows",
+          "row_and_column_shift": [
+            -1,
+            0
+          ],
+          "cells_that_follow_it": 8
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_z_channel": {
+        "occupied_cells": 12,
+        "matched_cells": 0,
+        "grid_transform": null,
+        "presence_weights_agree": null
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 12,
+        "matched_cells": 0,
+        "grid_transform": null,
+        "presence_weights_agree": null
+      }
+    },
+    "d7/X": {
+      "source_orientation": "O4",
+      "target_orientation": "O1",
+      "code_distance": 7,
+      "basis": "X",
+      "symmetry": "reflection of the rows",
+      "syndrome_cells_per_type": 24,
+      "x_channel_to_x_channel": {
+        "occupied_cells": 24,
+        "matched_cells": 24,
+        "grid_transform": {
+          "symmetry": "reflection of the rows",
+          "row_and_column_shift": [
+            -1,
+            0
+          ],
+          "cells_that_follow_it": 24
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 24,
+        "matched_cells": 24,
+        "grid_transform": {
+          "symmetry": "reflection of the rows",
+          "row_and_column_shift": [
+            -1,
+            0
+          ],
+          "cells_that_follow_it": 18
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_z_channel": {
+        "occupied_cells": 24,
+        "matched_cells": 0,
+        "grid_transform": null,
+        "presence_weights_agree": null
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 24,
+        "matched_cells": 0,
+        "grid_transform": null,
+        "presence_weights_agree": null
+      }
+    },
+    "d7/Z": {
+      "source_orientation": "O4",
+      "target_orientation": "O1",
+      "code_distance": 7,
+      "basis": "Z",
+      "symmetry": "reflection of the rows",
+      "syndrome_cells_per_type": 24,
+      "x_channel_to_x_channel": {
+        "occupied_cells": 24,
+        "matched_cells": 24,
+        "grid_transform": {
+          "symmetry": "reflection of the rows",
+          "row_and_column_shift": [
+            -1,
+            0
+          ],
+          "cells_that_follow_it": 24
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 24,
+        "matched_cells": 24,
+        "grid_transform": {
+          "symmetry": "reflection of the rows",
+          "row_and_column_shift": [
+            -1,
+            0
+          ],
+          "cells_that_follow_it": 18
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_z_channel": {
+        "occupied_cells": 24,
+        "matched_cells": 0,
+        "grid_transform": null,
+        "presence_weights_agree": null
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 24,
+        "matched_cells": 0,
+        "grid_transform": null,
+        "presence_weights_agree": null
+      }
+    },
+    "d9/X": {
+      "source_orientation": "O4",
+      "target_orientation": "O1",
+      "code_distance": 9,
+      "basis": "X",
+      "symmetry": "reflection of the rows",
+      "syndrome_cells_per_type": 40,
+      "x_channel_to_x_channel": {
+        "occupied_cells": 40,
+        "matched_cells": 40,
+        "grid_transform": {
+          "symmetry": "reflection of the rows",
+          "row_and_column_shift": [
+            -1,
+            0
+          ],
+          "cells_that_follow_it": 40
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 40,
+        "matched_cells": 40,
+        "grid_transform": {
+          "symmetry": "reflection of the rows",
+          "row_and_column_shift": [
+            -1,
+            0
+          ],
+          "cells_that_follow_it": 32
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_z_channel": {
+        "occupied_cells": 40,
+        "matched_cells": 0,
+        "grid_transform": null,
+        "presence_weights_agree": null
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 40,
+        "matched_cells": 0,
+        "grid_transform": null,
+        "presence_weights_agree": null
+      }
+    },
+    "d9/Z": {
+      "source_orientation": "O4",
+      "target_orientation": "O1",
+      "code_distance": 9,
+      "basis": "Z",
+      "symmetry": "reflection of the rows",
+      "syndrome_cells_per_type": 40,
+      "x_channel_to_x_channel": {
+        "occupied_cells": 40,
+        "matched_cells": 40,
+        "grid_transform": {
+          "symmetry": "reflection of the rows",
+          "row_and_column_shift": [
+            -1,
+            0
+          ],
+          "cells_that_follow_it": 40
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 40,
+        "matched_cells": 40,
+        "grid_transform": {
+          "symmetry": "reflection of the rows",
+          "row_and_column_shift": [
+            -1,
+            0
+          ],
+          "cells_that_follow_it": 32
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_z_channel": {
+        "occupied_cells": 40,
+        "matched_cells": 0,
+        "grid_transform": null,
+        "presence_weights_agree": null
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 40,
+        "matched_cells": 0,
+        "grid_transform": null,
+        "presence_weights_agree": null
+      }
+    },
+    "d11/X": {
+      "source_orientation": "O4",
+      "target_orientation": "O1",
+      "code_distance": 11,
+      "basis": "X",
+      "symmetry": "reflection of the rows",
+      "syndrome_cells_per_type": 60,
+      "x_channel_to_x_channel": {
+        "occupied_cells": 60,
+        "matched_cells": 60,
+        "grid_transform": {
+          "symmetry": "reflection of the rows",
+          "row_and_column_shift": [
+            -1,
+            0
+          ],
+          "cells_that_follow_it": 60
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 60,
+        "matched_cells": 60,
+        "grid_transform": {
+          "symmetry": "reflection of the rows",
+          "row_and_column_shift": [
+            -1,
+            0
+          ],
+          "cells_that_follow_it": 50
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_z_channel": {
+        "occupied_cells": 60,
+        "matched_cells": 0,
+        "grid_transform": null,
+        "presence_weights_agree": null
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 60,
+        "matched_cells": 0,
+        "grid_transform": null,
+        "presence_weights_agree": null
+      }
+    },
+    "d11/Z": {
+      "source_orientation": "O4",
+      "target_orientation": "O1",
+      "code_distance": 11,
+      "basis": "Z",
+      "symmetry": "reflection of the rows",
+      "syndrome_cells_per_type": 60,
+      "x_channel_to_x_channel": {
+        "occupied_cells": 60,
+        "matched_cells": 60,
+        "grid_transform": {
+          "symmetry": "reflection of the rows",
+          "row_and_column_shift": [
+            -1,
+            0
+          ],
+          "cells_that_follow_it": 60
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 60,
+        "matched_cells": 60,
+        "grid_transform": {
+          "symmetry": "reflection of the rows",
+          "row_and_column_shift": [
+            -1,
+            0
+          ],
+          "cells_that_follow_it": 50
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_z_channel": {
+        "occupied_cells": 60,
+        "matched_cells": 0,
+        "grid_transform": null,
+        "presence_weights_agree": null
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 60,
+        "matched_cells": 0,
+        "grid_transform": null,
+        "presence_weights_agree": null
+      }
+    },
+    "d13/X": {
+      "source_orientation": "O4",
+      "target_orientation": "O1",
+      "code_distance": 13,
+      "basis": "X",
+      "symmetry": "reflection of the rows",
+      "syndrome_cells_per_type": 84,
+      "x_channel_to_x_channel": {
+        "occupied_cells": 84,
+        "matched_cells": 84,
+        "grid_transform": {
+          "symmetry": "reflection of the rows",
+          "row_and_column_shift": [
+            -1,
+            0
+          ],
+          "cells_that_follow_it": 84
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 84,
+        "matched_cells": 84,
+        "grid_transform": {
+          "symmetry": "reflection of the rows",
+          "row_and_column_shift": [
+            -1,
+            0
+          ],
+          "cells_that_follow_it": 72
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_z_channel": {
+        "occupied_cells": 84,
+        "matched_cells": 0,
+        "grid_transform": null,
+        "presence_weights_agree": null
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 84,
+        "matched_cells": 0,
+        "grid_transform": null,
+        "presence_weights_agree": null
+      }
+    },
+    "d13/Z": {
+      "source_orientation": "O4",
+      "target_orientation": "O1",
+      "code_distance": 13,
+      "basis": "Z",
+      "symmetry": "reflection of the rows",
+      "syndrome_cells_per_type": 84,
+      "x_channel_to_x_channel": {
+        "occupied_cells": 84,
+        "matched_cells": 84,
+        "grid_transform": {
+          "symmetry": "reflection of the rows",
+          "row_and_column_shift": [
+            -1,
+            0
+          ],
+          "cells_that_follow_it": 84
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 84,
+        "matched_cells": 84,
+        "grid_transform": {
+          "symmetry": "reflection of the rows",
+          "row_and_column_shift": [
+            -1,
+            0
+          ],
+          "cells_that_follow_it": 72
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_z_channel": {
+        "occupied_cells": 84,
+        "matched_cells": 0,
+        "grid_transform": null,
+        "presence_weights_agree": null
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 84,
+        "matched_cells": 0,
+        "grid_transform": null,
+        "presence_weights_agree": null
+      }
+    }
+  },
+  "exploratory_o3_rotation_inputs": {
+    "d5/X": {
+      "source_orientation": "O3",
+      "target_orientation": "O1",
+      "code_distance": 5,
+      "basis": "X",
+      "symmetry": "rotation by 90 degrees",
+      "syndrome_cells_per_type": 12,
+      "x_channel_to_x_channel": {
+        "occupied_cells": 12,
+        "matched_cells": 12,
+        "grid_transform": {
+          "symmetry": "rotation by 90 degrees",
+          "row_and_column_shift": [
+            0,
+            -1
+          ],
+          "cells_that_follow_it": 8
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 12,
+        "matched_cells": 12,
+        "grid_transform": {
+          "symmetry": "rotation by 90 degrees",
+          "row_and_column_shift": [
+            -1,
+            0
+          ],
+          "cells_that_follow_it": 8
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_z_channel": {
+        "occupied_cells": 12,
+        "matched_cells": 0,
+        "grid_transform": null,
+        "presence_weights_agree": null
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 12,
+        "matched_cells": 0,
+        "grid_transform": null,
+        "presence_weights_agree": null
+      }
+    },
+    "d5/Z": {
+      "source_orientation": "O3",
+      "target_orientation": "O1",
+      "code_distance": 5,
+      "basis": "Z",
+      "symmetry": "rotation by 90 degrees",
+      "syndrome_cells_per_type": 12,
+      "x_channel_to_x_channel": {
+        "occupied_cells": 12,
+        "matched_cells": 12,
+        "grid_transform": {
+          "symmetry": "rotation by 90 degrees",
+          "row_and_column_shift": [
+            0,
+            -1
+          ],
+          "cells_that_follow_it": 8
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 12,
+        "matched_cells": 12,
+        "grid_transform": {
+          "symmetry": "rotation by 90 degrees",
+          "row_and_column_shift": [
+            -1,
+            0
+          ],
+          "cells_that_follow_it": 8
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_z_channel": {
+        "occupied_cells": 12,
+        "matched_cells": 0,
+        "grid_transform": null,
+        "presence_weights_agree": null
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 12,
+        "matched_cells": 0,
+        "grid_transform": null,
+        "presence_weights_agree": null
+      }
+    },
+    "d7/X": {
+      "source_orientation": "O3",
+      "target_orientation": "O1",
+      "code_distance": 7,
+      "basis": "X",
+      "symmetry": "rotation by 90 degrees",
+      "syndrome_cells_per_type": 24,
+      "x_channel_to_x_channel": {
+        "occupied_cells": 24,
+        "matched_cells": 24,
+        "grid_transform": {
+          "symmetry": "rotation by 90 degrees",
+          "row_and_column_shift": [
+            0,
+            -1
+          ],
+          "cells_that_follow_it": 18
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 24,
+        "matched_cells": 24,
+        "grid_transform": {
+          "symmetry": "rotation by 90 degrees",
+          "row_and_column_shift": [
+            -1,
+            0
+          ],
+          "cells_that_follow_it": 18
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_z_channel": {
+        "occupied_cells": 24,
+        "matched_cells": 0,
+        "grid_transform": null,
+        "presence_weights_agree": null
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 24,
+        "matched_cells": 0,
+        "grid_transform": null,
+        "presence_weights_agree": null
+      }
+    },
+    "d7/Z": {
+      "source_orientation": "O3",
+      "target_orientation": "O1",
+      "code_distance": 7,
+      "basis": "Z",
+      "symmetry": "rotation by 90 degrees",
+      "syndrome_cells_per_type": 24,
+      "x_channel_to_x_channel": {
+        "occupied_cells": 24,
+        "matched_cells": 24,
+        "grid_transform": {
+          "symmetry": "rotation by 90 degrees",
+          "row_and_column_shift": [
+            0,
+            -1
+          ],
+          "cells_that_follow_it": 18
+        },
+        "presence_weights_agree": true
+      },
+      "z_channel_to_z_channel": {
+        "occupied_cells": 24,
+        "matched_cells": 24,
+        "grid_transform": {
+          "symmetry": "rotation by 90 degrees",
+          "row_and_column_shift": [
+            -1,
+            0
+          ],
+          "cells_that_follow_it": 18
+        },
+        "presence_weights_agree": true
+      },
+      "x_channel_to_z_channel": {
+        "occupied_cells": 24,
+        "matched_cells": 0,
+        "grid_transform": null,
+        "presence_weights_agree": null
+      },
+      "z_channel_to_x_channel": {
+        "occupied_cells": 24,
+        "matched_cells": 0,
+        "grid_transform": null,
+        "presence_weights_agree": null
+      }
+    }
+  }
+}

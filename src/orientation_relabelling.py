@@ -364,3 +364,132 @@ def compare_symmetric_inputs(source_orientation, target_orientation, code_distan
             "presence_weights_agree": bool(presence_agrees) if matched else None,
         }
     return summary
+
+
+def map_data_qubits(symmetry_name, code_distance):
+    """Return the image of every data qubit under one grid symmetry."""
+    symmetry = GRID_SYMMETRIES[symmetry_name]
+    images = {}
+    for qubit in range(code_distance * code_distance):
+        row, column = symmetry(qubit // code_distance, qubit % code_distance, code_distance)
+        images[qubit] = row * code_distance + column
+    return images
+
+
+def find_orientation_maps(source_orientation, target_orientation, code_distance):
+    """Return every pair of grid symmetry and type exchange that sends the stabilizers of the source onto those of the target."""
+    source_supports = list_stabilizer_supports(source_orientation, code_distance)
+    target_supports = list_stabilizer_supports(target_orientation, code_distance)
+    found = []
+    for symmetry_name in GRID_SYMMETRIES:
+        images = map_data_qubits(symmetry_name, code_distance)
+        for exchange_types in (False, True):
+            if all(
+                {frozenset(images[qubit] for qubit in support) for support in source_supports[stabilizer_type]}
+                == set(target_supports[OTHER_TYPE[stabilizer_type] if exchange_types else stabilizer_type])
+                for stabilizer_type in ("X", "Z")
+            ):
+                found.append((symmetry_name, exchange_types))
+    return found
+
+
+def build_orientation_map(source_orientation, target_orientation, code_distance, syndrome_rounds, basis, symmetry_name, exchange_types):
+    """Return the target basis and the array that sends each source detector to its target detector under one map."""
+    stabilizers_per_type = (code_distance * code_distance - 1) // 2
+    images = map_data_qubits(symmetry_name, code_distance)
+    source_supports = list_stabilizer_supports(source_orientation, code_distance)
+    target_supports = list_stabilizer_supports(target_orientation, code_distance)
+    target_basis = OTHER_TYPE[basis] if exchange_types else basis
+    permutation = np.full(2 * syndrome_rounds * stabilizers_per_type, -1, dtype=np.int64)
+    for stabilizer_type in ("X", "Z"):
+        target_type = OTHER_TYPE[stabilizer_type] if exchange_types else stabilizer_type
+        target_index_of_support = {support: index for index, support in enumerate(target_supports[target_type])}
+        for stabilizer_index, support in enumerate(source_supports[stabilizer_type]):
+            target_index = target_index_of_support[frozenset(images[qubit] for qubit in support)]
+            for time_block in range(syndrome_rounds + 1):
+                source_detector = locate_detector(
+                    stabilizer_type, stabilizer_index, time_block, basis, stabilizers_per_type, syndrome_rounds
+                )
+                if source_detector is not None:
+                    permutation[source_detector] = locate_detector(
+                        target_type, target_index, time_block, target_basis, stabilizers_per_type, syndrome_rounds
+                    )
+    if sorted(permutation.tolist()) != list(range(len(permutation))):
+        raise ValueError("the detector map is not a permutation")
+    return target_basis, permutation
+
+
+def compare_circuits_under_map(source_circuit, target_circuit, permutation):
+    """Return how many error mechanisms, and what share of their probability, the mapped source circuit shares with the target."""
+    source_table = build_error_table(source_circuit, permutation)
+    target_table = build_error_table(target_circuit)
+    source_by_detectors = {}
+    target_by_detectors = {}
+    for table, merged in ((source_table, source_by_detectors), (target_table, target_by_detectors)):
+        for (detectors, _), probability in table.items():
+            merged[detectors] = merged.get(detectors, 0.0) + probability
+    shared_keys = set(source_by_detectors) & set(target_by_detectors)
+    shared_probability = sum(min(source_by_detectors[key], target_by_detectors[key]) for key in shared_keys)
+    return {
+        "source_mechanisms": len(source_table),
+        "target_mechanisms": len(target_table),
+        "shared_mechanisms_with_observables": len(set(source_table) & set(target_table)),
+        "shared_mechanisms_by_detectors": len(shared_keys),
+        "shared_probability_share": float(shared_probability / sum(source_by_detectors.values())),
+    }
+
+
+def locate_boundary_stabilizers(orientation, code_distance):
+    """Return, for each stabilizer type, the edges of the grid that hold its weight-two stabilizers."""
+    edges = {}
+    for stabilizer_type, supports in list_stabilizer_supports(orientation, code_distance).items():
+        found = set()
+        for support in supports:
+            if len(support) != 2:
+                continue
+            rows = {qubit // code_distance for qubit in support}
+            columns = {qubit % code_distance for qubit in support}
+            if rows == {0}:
+                found.add("top")
+            elif rows == {code_distance - 1}:
+                found.add("bottom")
+            elif columns == {0}:
+                found.add("left")
+            elif columns == {code_distance - 1}:
+                found.add("right")
+        edges[stabilizer_type] = sorted(found)
+    return edges
+
+
+def list_logical_support(orientation, code_distance, basis):
+    """Return the data qubits of the logical operator that the repository measures in one orientation and basis."""
+    first_row = set(range(code_distance))
+    first_column = set(range(0, code_distance * code_distance, code_distance))
+    # The repository places logical X on the first row and logical Z on the first column for O1 and O4, and the reverse for O2 and O3.
+    row_for_x = orientation in ("O1", "O4")
+    if basis == "X":
+        return first_row if row_for_x else first_column
+    return first_column if row_for_x else first_row
+
+
+def is_product_of_stabilizers(qubits, supports, qubit_count):
+    """Return whether a set of data qubits is the support of a product of the given stabilizers, over the two-element field."""
+    matrix = np.array([[1 if qubit in support else 0 for qubit in range(qubit_count)] for support in supports], dtype=np.uint8)
+    target = np.array([1 if qubit in qubits else 0 for qubit in range(qubit_count)], dtype=np.uint8)
+
+    def rank(rows):
+        """Return the rank of a binary matrix."""
+        rows = rows.copy()
+        found = 0
+        for column in range(rows.shape[1]):
+            pivot = next((index for index in range(found, rows.shape[0]) if rows[index, column]), None)
+            if pivot is None:
+                continue
+            rows[[found, pivot]] = rows[[pivot, found]]
+            for index in range(rows.shape[0]):
+                if index != found and rows[index, column]:
+                    rows[index] ^= rows[found]
+            found += 1
+        return found
+
+    return rank(matrix) == rank(np.vstack([matrix, target]))
