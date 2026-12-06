@@ -56,6 +56,36 @@ ROUNDS_SWEEP_TASK_LIMITS = {
     (9, 0.006): {"tranche": 1, "memory_gigabytes": 16, "wall_minutes": {"pymatching_only": 8, "ising_fast": 18, "ising_accurate": 26}},
     (13, 0.006): {"tranche": 1, "memory_gigabytes": 48, "wall_minutes": {"pymatching_only": 10, "ising_fast": 92, "ising_accurate": 160}},
 }
+FOURTH_EXTENSION_DIRECTORY = PROJECT_DIRECTORY / "outputs" / "decoder_extensions_v4"
+FOURTH_EXTENSION_CORES_PER_TASK = 8
+# E12: one group of the 25 noise parameters multiplied by a factor, at d = 5 and 7 and p = 0.003, orientation O1.
+NOISE_COMPONENT_DISTANCES = (5, 7)
+NOISE_COMPONENT_ERROR_RATE = 0.003
+NOISE_COMPONENT_CHANGES = (
+    ("preparation", 2.0),
+    ("measurement", 2.0),
+    ("idle_during_gates", 2.0),
+    ("idle_during_reset", 2.0),
+    ("two_qubit_gate", 2.0),
+    ("preparation", 5.0),
+    ("measurement", 5.0),
+)
+# Native noise at these error rates places each change on the scale of error levels, between the
+# existing native samples at p = 0.003 and 0.006.
+NOISE_REFERENCE_ERROR_RATES = (0.004, 0.005)
+NOISE_COMPONENT_SHOTS_PER_BASIS = 262144
+# E13: four new sample file pairs at p = 0.004 for each of d = 9 and 13.
+PRECISION_DISTANCES = (9, 13)
+PRECISION_ERROR_RATE = 0.004
+PRECISION_PARTS = 4
+PRECISION_SHOTS_PER_BASIS = 131072
+# Tranche, memory in GB and wall limit in minutes of a task, for each group of tasks and arm.
+FOURTH_EXTENSION_TASK_LIMITS = {
+    ("noise_components", 5): {"tranche": 1, "memory_gigabytes": 16, "wall_minutes": {"pymatching_only": 5, "ising_fast": 8, "ising_accurate": 12}},
+    ("noise_components", 7): {"tranche": 1, "memory_gigabytes": 16, "wall_minutes": {"pymatching_only": 5, "ising_fast": 12, "ising_accurate": 18}},
+    ("precision", 9): {"tranche": 1, "memory_gigabytes": 16, "wall_minutes": {"pymatching_only": 5, "ising_fast": 20, "ising_accurate": 30}},
+    ("precision", 13): {"tranche": 2, "memory_gigabytes": 32, "wall_minutes": {"pymatching_only": 5, "ising_fast": 60, "ising_accurate": 90}},
+}
 # Decoding arms that run in a repository process, with the checkpoint each one loads.
 REPOSITORY_ARMS = {
     "pymatching_only": None,
@@ -272,8 +302,96 @@ def list_third_extension_task_groups():
     return groups
 
 
-def find_setting(setting_name, second_extension=False, third_extension=False):
-    """Return the setting with the given folder name, from the second or third extension protocol when asked."""
+def name_noise_component_setting(code_distance, group, factor):
+    """Return the folder name of one noise-component setting."""
+    return f"{name_setting(code_distance, NOISE_COMPONENT_ERROR_RATE, 'O1', 1.0)}_{group}{factor:g}"
+
+
+def list_fourth_extension_settings():
+    """Return the settings of the fourth extension protocol in a fixed order, each with its role and run settings."""
+    settings = []
+    for code_distance in NOISE_COMPONENT_DISTANCES:
+        for group, factor in NOISE_COMPONENT_CHANGES:
+            name = name_noise_component_setting(code_distance, group, factor)
+            settings.append(
+                {
+                    "name": name,
+                    "role": "noise component",
+                    "experiment": "noise_components",
+                    "condition_setting": name,
+                    "part": 1,
+                    "shots_per_basis": NOISE_COMPONENT_SHOTS_PER_BASIS,
+                    "run_settings": build_run_settings(
+                        code_distance, NOISE_COMPONENT_ERROR_RATE, "O1", 1.0, noise_group_factors={group: factor}
+                    ),
+                }
+            )
+        for physical_error_rate in NOISE_REFERENCE_ERROR_RATES:
+            name = name_setting(code_distance, physical_error_rate, "O1", 1.0)
+            settings.append(
+                {
+                    "name": name,
+                    "role": "native reference",
+                    "experiment": "noise_components",
+                    "condition_setting": name,
+                    "part": 1,
+                    "shots_per_basis": NOISE_COMPONENT_SHOTS_PER_BASIS,
+                    "run_settings": build_run_settings(code_distance, physical_error_rate, "O1", 1.0),
+                }
+            )
+    for code_distance in PRECISION_DISTANCES:
+        name = name_setting(code_distance, PRECISION_ERROR_RATE, "O1", 1.0)
+        for part in range(1, PRECISION_PARTS + 1):
+            settings.append(
+                {
+                    "name": name if part == 1 else f"{name}_part{part}",
+                    "role": "precision at p = 0.004",
+                    "experiment": "precision",
+                    "condition_setting": name,
+                    "part": part,
+                    "shots_per_basis": PRECISION_SHOTS_PER_BASIS,
+                    "run_settings": build_run_settings(code_distance, PRECISION_ERROR_RATE, "O1", 1.0),
+                }
+            )
+    return settings
+
+
+def list_fourth_extension_task_groups():
+    """Return the job arrays of the fourth extension protocol: one per experiment, distance and arm."""
+    groups = []
+    settings = list_fourth_extension_settings()
+    for (experiment, code_distance), limits in FOURTH_EXTENSION_TASK_LIMITS.items():
+        group_settings = [
+            setting
+            for setting in settings
+            if setting["experiment"] == experiment and setting["run_settings"]["code_distance"] == code_distance
+        ]
+        for arm in REPOSITORY_ARMS:
+            wall_minutes = limits["wall_minutes"][arm]
+            groups.append(
+                {
+                    "name": f"{experiment}_d{code_distance}_{arm}",
+                    "arm": arm,
+                    "tranche": limits["tranche"],
+                    "memory_gigabytes": limits["memory_gigabytes"],
+                    "wall_minutes": wall_minutes,
+                    "tasks": [
+                        {"setting": setting["name"], "shots_per_basis": setting["shots_per_basis"]}
+                        for setting in group_settings
+                    ],
+                    "worst_case_core_hours": len(group_settings) * wall_minutes * FOURTH_EXTENSION_CORES_PER_TASK / 60.0,
+                }
+            )
+    return groups
+
+
+def find_setting(setting_name, second_extension=False, third_extension=False, fourth_extension=False):
+    """Return the setting with the given folder name, from the second, third or fourth extension protocol when asked."""
+    if fourth_extension:
+        for setting in list_fourth_extension_settings():
+            if setting["name"] == setting_name:
+                return setting
+        raise KeyError(f"unknown setting {setting_name}")
     if third_extension:
         for setting in list_third_extension_settings():
             if setting["name"] == setting_name:

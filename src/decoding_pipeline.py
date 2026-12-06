@@ -33,11 +33,19 @@ TWO_QUBIT_PAULI_ERRORS = [
     "IX", "IY", "IZ", "XI", "XX", "XY", "XZ", "YI", "YX", "YY", "YZ", "ZI", "ZX", "ZY", "ZZ",
 ]
 BASES = ("X", "Z")
+# The five groups of the 25 noise parameters; a noise-component change multiplies one group by a factor.
+NOISE_PARAMETER_GROUPS = {
+    "preparation": ("p_prep_X", "p_prep_Z"),
+    "measurement": ("p_meas_X", "p_meas_Z"),
+    "idle_during_gates": ("p_idle_cnot_X", "p_idle_cnot_Y", "p_idle_cnot_Z"),
+    "idle_during_reset": ("p_idle_spam_X", "p_idle_spam_Y", "p_idle_spam_Z"),
+    "two_qubit_gate": tuple(f"p_cnot_{pauli_pair}" for pauli_pair in TWO_QUBIT_PAULI_ERRORS),
+}
 MATCHER_WARM_UP_SHOTS = 64
 
 
-def build_noise_model_parameters(physical_error_rate, preparation_and_measurement_factor=1.0):
-    """Return the 25 noise parameters of the repository's uniform depolarizing mapping."""
+def build_noise_model_parameters(physical_error_rate, preparation_and_measurement_factor=1.0, group_factors=None):
+    """Return the 25 noise parameters of the repository's uniform depolarizing mapping, with optional group factors."""
     preparation_or_measurement = (
         2.0 * physical_error_rate / 3.0 * preparation_and_measurement_factor
     )
@@ -59,6 +67,9 @@ def build_noise_model_parameters(physical_error_rate, preparation_and_measuremen
     }
     for pauli_pair in TWO_QUBIT_PAULI_ERRORS:
         parameters[f"p_cnot_{pauli_pair}"] = physical_error_rate / 15.0
+    for group, factor in (group_factors or {}).items():
+        for name in NOISE_PARAMETER_GROUPS[group]:
+            parameters[name] *= float(factor)
     return {name: round(value, 12) for name, value in parameters.items()}
 
 
@@ -69,9 +80,10 @@ def build_run_settings(
     preparation_and_measurement_factor=1.0,
     syndrome_rounds=None,
     inference_batch_size=None,
+    noise_group_factors=None,
 ):
     """Return the settings of one experimental condition; syndrome rounds equal the distance unless given."""
-    return {
+    settings = {
         "inference_batch_size": inference_batch_size,
         "code_distance": int(code_distance),
         "syndrome_rounds": int(code_distance if syndrome_rounds is None else syndrome_rounds),
@@ -79,9 +91,13 @@ def build_run_settings(
         "physical_error_rate": float(physical_error_rate),
         "preparation_and_measurement_factor": float(preparation_and_measurement_factor),
         "noise_model_parameters": build_noise_model_parameters(
-            physical_error_rate, preparation_and_measurement_factor
+            physical_error_rate, preparation_and_measurement_factor, noise_group_factors
         ),
     }
+    if noise_group_factors:
+        # Only the settings of a noise-component change carry this key, so earlier settings stay unchanged.
+        settings["noise_group_factors"] = {group: float(factor) for group, factor in noise_group_factors.items()}
+    return settings
 
 
 def compute_sha256(path):

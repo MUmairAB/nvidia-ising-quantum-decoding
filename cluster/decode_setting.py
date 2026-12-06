@@ -67,6 +67,11 @@ def parse_arguments():
         help="look the setting up in the third extension protocol",
     )
     parser.add_argument(
+        "--fourth-extension",
+        action="store_true",
+        help="look the setting up in the fourth extension protocol",
+    )
+    parser.add_argument(
         "--correlated-second-stage",
         action="store_true",
         help="also store the predictions with correlated PyMatching as the second stage",
@@ -84,9 +89,10 @@ def main():
         arguments.setting,
         second_extension=arguments.second_extension,
         third_extension=arguments.third_extension,
+        fourth_extension=arguments.fourth_extension,
     )
-    if arguments.third_extension:
-        # Each setting of the third extension protocol is one file pair with a fixed number of shots.
+    if arguments.third_extension or arguments.fourth_extension:
+        # Each setting of the third and fourth extension protocols is one file pair with a fixed number of shots.
         assert arguments.shots == setting["shots_per_basis"], "the shots differ from the shots of the setting"
     sample_directory = Path(arguments.sample_directory).resolve()
     run_directory = Path(arguments.run_directory).resolve()

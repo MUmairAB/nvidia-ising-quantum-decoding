@@ -242,3 +242,125 @@ def compare_native_and_relabelled_inputs(source_orientation, code_distance, basi
             "presence_weights_agree": bool(presence_agrees) if matched else None,
         }
     return summary
+
+
+# The eight symmetries of the square grid of data qubits, as maps of (row, column) for a grid of side d.
+GRID_SYMMETRIES = {
+    "identity": lambda row, column, side: (row, column),
+    "rotation by 90 degrees": lambda row, column, side: (column, side - 1 - row),
+    "rotation by 180 degrees": lambda row, column, side: (side - 1 - row, side - 1 - column),
+    "rotation by 270 degrees": lambda row, column, side: (side - 1 - column, row),
+    "reflection of the rows": lambda row, column, side: (side - 1 - row, column),
+    "reflection of the columns": lambda row, column, side: (row, side - 1 - column),
+    "transposition": lambda row, column, side: (column, row),
+    "anti-transposition": lambda row, column, side: (side - 1 - column, side - 1 - row),
+}
+
+
+def find_type_preserving_symmetries(source_orientation, target_orientation, code_distance):
+    """Return the grid symmetries that send every stabilizer of the source to a stabilizer of the same type in the target."""
+    source_supports = list_stabilizer_supports(source_orientation, code_distance)
+    target_supports = list_stabilizer_supports(target_orientation, code_distance)
+    found = []
+    for name, symmetry in GRID_SYMMETRIES.items():
+        qubit_map = {}
+        for qubit in range(code_distance * code_distance):
+            row, column = symmetry(qubit // code_distance, qubit % code_distance, code_distance)
+            qubit_map[qubit] = row * code_distance + column
+        if all(
+            {frozenset(qubit_map[qubit] for qubit in support) for support in source_supports[stabilizer_type]}
+            == set(target_supports[stabilizer_type])
+            for stabilizer_type in ("X", "Z")
+        ):
+            found.append(name)
+    return found
+
+
+def build_symmetry_permutation(source_orientation, target_orientation, code_distance, syndrome_rounds, basis, symmetry_name):
+    """Return the array that sends each source detector to the detector of the mapped stabilizer of the same type."""
+    stabilizers_per_type = (code_distance * code_distance - 1) // 2
+    symmetry = GRID_SYMMETRIES[symmetry_name]
+    source_supports = list_stabilizer_supports(source_orientation, code_distance)
+    target_supports = list_stabilizer_supports(target_orientation, code_distance)
+    qubit_map = {}
+    for qubit in range(code_distance * code_distance):
+        row, column = symmetry(qubit // code_distance, qubit % code_distance, code_distance)
+        qubit_map[qubit] = row * code_distance + column
+    permutation = np.full(2 * syndrome_rounds * stabilizers_per_type, -1, dtype=np.int64)
+    for stabilizer_type in ("X", "Z"):
+        target_index_of_support = {support: index for index, support in enumerate(target_supports[stabilizer_type])}
+        for stabilizer_index, support in enumerate(source_supports[stabilizer_type]):
+            target_index = target_index_of_support[frozenset(qubit_map[qubit] for qubit in support)]
+            for time_block in range(syndrome_rounds + 1):
+                source_detector = locate_detector(
+                    stabilizer_type, stabilizer_index, time_block, basis, stabilizers_per_type, syndrome_rounds
+                )
+                if source_detector is not None:
+                    permutation[source_detector] = locate_detector(
+                        stabilizer_type, target_index, time_block, basis, stabilizers_per_type, syndrome_rounds
+                    )
+    if sorted(permutation.tolist()) != list(range(len(permutation))):
+        raise ValueError("the detector map of the symmetry is not a permutation")
+    return permutation
+
+
+def find_grid_transform(cell_map, code_distance):
+    """Return the grid symmetry and shift that send the most matched input cells to their partners, and the count."""
+    best = (None, None, 0)
+    for name, symmetry in GRID_SYMMETRIES.items():
+        for row_shift in (-1, 0, 1):
+            for column_shift in (-1, 0, 1):
+                count = 0
+                for cell, other in cell_map.items():
+                    row, column = symmetry(cell // code_distance, cell % code_distance, code_distance)
+                    if (row + row_shift) * code_distance + column + column_shift == other and 0 <= column + column_shift < code_distance:
+                        count += 1
+                if count > best[2]:
+                    best = (name, (row_shift, column_shift), count)
+    return {"symmetry": best[0], "row_and_column_shift": best[1], "cells_that_follow_it": best[2]}
+
+
+def compare_symmetric_inputs(source_orientation, target_orientation, code_distance, basis, symmetry_name, shots=64, seed=0):
+    """Return how the network input of shots in a source orientation relates to the input of their mapped copies."""
+    stabilizers_per_type = (code_distance * code_distance - 1) // 2
+    # Random detector bits make the values of every grid cell distinct, so equal cells can be matched.
+    generator = np.random.default_rng([seed, code_distance, BASES.index(basis)])
+    detectors = generator.integers(0, 2, size=(shots, 2 * code_distance * stabilizers_per_type), dtype=np.uint8)
+    permutation = build_symmetry_permutation(
+        source_orientation, target_orientation, code_distance, code_distance, basis, symmetry_name
+    )
+    native_input = build_network_input(detectors, code_distance, code_distance, basis, source_orientation)
+    mapped_input = build_network_input(
+        relabel_detectors(detectors, permutation), code_distance, code_distance, basis, target_orientation
+    )
+    summary = {
+        "source_orientation": source_orientation,
+        "target_orientation": target_orientation,
+        "code_distance": code_distance,
+        "basis": basis,
+        "symmetry": symmetry_name,
+        "syndrome_cells_per_type": stabilizers_per_type,
+    }
+    # Channels 0 and 1 hold the X-type and Z-type syndromes; channels 2 and 3 hold their presence weights.
+    for label, native_channel, mapped_channel in (
+        ("x_channel_to_x_channel", 0, 0),
+        ("z_channel_to_z_channel", 1, 1),
+        ("x_channel_to_z_channel", 0, 1),
+        ("z_channel_to_x_channel", 1, 0),
+    ):
+        cell_map = map_input_cells(native_input[:, native_channel], mapped_input[:, mapped_channel])
+        matched = {cell: other for cell, other in cell_map.items() if other is not None}
+        presence_agrees = all(
+            np.array_equal(
+                native_input[:, native_channel + 2].reshape(shots, code_distance, -1)[:, :, cell],
+                mapped_input[:, mapped_channel + 2].reshape(shots, code_distance, -1)[:, :, other],
+            )
+            for cell, other in matched.items()
+        )
+        summary[label] = {
+            "occupied_cells": len(cell_map),
+            "matched_cells": len(matched),
+            "grid_transform": find_grid_transform(matched, code_distance) if matched else None,
+            "presence_weights_agree": bool(presence_agrees) if matched else None,
+        }
+    return summary

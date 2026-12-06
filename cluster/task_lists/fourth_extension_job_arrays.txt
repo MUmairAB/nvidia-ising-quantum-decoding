@@ -1,0 +1,12 @@
+1 noise_components_d5_pymatching_only 9 16 5 cluster/task_lists/noise_components_d5_pymatching_only_tasks.txt
+1 noise_components_d5_ising_fast 9 16 8 cluster/task_lists/noise_components_d5_ising_fast_tasks.txt
+1 noise_components_d5_ising_accurate 9 16 12 cluster/task_lists/noise_components_d5_ising_accurate_tasks.txt
+1 noise_components_d7_pymatching_only 9 16 5 cluster/task_lists/noise_components_d7_pymatching_only_tasks.txt
+1 noise_components_d7_ising_fast 9 16 12 cluster/task_lists/noise_components_d7_ising_fast_tasks.txt
+1 noise_components_d7_ising_accurate 9 16 18 cluster/task_lists/noise_components_d7_ising_accurate_tasks.txt
+1 precision_d9_pymatching_only 4 16 5 cluster/task_lists/precision_d9_pymatching_only_tasks.txt
+1 precision_d9_ising_fast 4 16 20 cluster/task_lists/precision_d9_ising_fast_tasks.txt
+1 precision_d9_ising_accurate 4 16 30 cluster/task_lists/precision_d9_ising_accurate_tasks.txt
+2 precision_d13_pymatching_only 4 32 5 cluster/task_lists/precision_d13_pymatching_only_tasks.txt
+2 precision_d13_ising_fast 4 32 60 cluster/task_lists/precision_d13_ising_fast_tasks.txt
+2 precision_d13_ising_accurate 4 32 90 cluster/task_lists/precision_d13_ising_accurate_tasks.txt

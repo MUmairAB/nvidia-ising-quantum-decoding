@@ -1,0 +1,2054 @@
+{
+  "protocol": {
+    "path": "docs/protocol/decoder_extensions_v4.md",
+    "sha256": "e828aa3d6e77abddd1073a827b7fa9f821a9457169240d2639cc29c0de55a782"
+  },
+  "repository": {
+    "name": "NVIDIA/Ising-Decoding",
+    "commit": "12bbeb13c5cfc1a064171ac91b07aea61f2eaae8"
+  },
+  "checkpoints": {
+    "ising_fast": {
+      "file_name": "ising_decoder_surface_code_1_fast_r9_v1.0.77_fp16.safetensors",
+      "sha256": "22db7ad25b584d7588493d6ef815381c8d1263cfb29f212391a591b285ad0a05",
+      "full_precision_file_name": "ising_decoder_surface_code_1_fast_r9_v1.0.77_fp32.safetensors",
+      "full_precision_sha256": "77dba02d8e772ecf77046bc0722b19b5062ab9da59be803f919b6554cd6b2bd8"
+    },
+    "ising_accurate": {
+      "file_name": "ising_decoder_surface_code_1_accurate_r13_v1.0.86_fp16.safetensors",
+      "sha256": "a78bc059543aca37a56ca6c7c4ebb791df7830f274a3bfc773e6605ce07e925b",
+      "full_precision_file_name": "ising_decoder_surface_code_1_accurate_r13_v1.0.86_fp32.safetensors",
+      "full_precision_sha256": "44339b26a61bcbaf78a6af0b723a1f80bb0d376afe6e4e9440e35c6f78e51d13"
+    }
+  },
+  "sample_generation": {
+    "machine": "laptop CPU",
+    "package_versions": {
+      "torch": "2.15.0",
+      "stim": "1.16.0",
+      "PyMatching": "2.4.0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1"
+    }
+  },
+  "execution": {
+    "cluster": "Fir (Digital Research Alliance of Canada)",
+    "node_type": "CPU node",
+    "machine": "x86_64",
+    "python": "3.11.5",
+    "cores_per_job": 8,
+    "threads_per_job": 8,
+    "package_versions": {
+      "torch": "2.14.1+computecanada",
+      "stim": "1.16.0",
+      "PyMatching": "2.4.0",
+      "numpy": "2.4.2+computecanada",
+      "scipy": "1.17.1+computecanada"
+    },
+    "precision": "32-bit floats (full-precision copies of the released checkpoints)",
+    "control": "results/stage2_cluster_control.json"
+  },
+  "execution_files": {
+    "src/repository_entry.py": "b7e8f25950c4060e6a7657156c785400ad8acbe28fa681307323a61a7b900410",
+    "src/decoding_pipeline.py": "f03a977e5e1b6896206a9b27daccd0a60fd9a184d0f2eb2cd8021bd3d1d4dd2c",
+    "src/experiment_grid.py": "2e41671fa303d76301d953d9df17f8ab89085669da6d321c4fe50b7f2f403f08",
+    "cluster/decode_setting.py": "b11c4192b09afc319997523a821247d8cc4bc3df097b5a1c2129723edf5d6de1",
+    "cluster/decode_fourth_extension.sbatch": "f0b4dd1588ee2427e4286b233a46c33ed15cf3a250e0329c55e8e1be25712bfb",
+    "cluster/submit_fourth_extension.sh": "5fbbd0020421ee07dfbbf81f9b1c1c60a87a9f3291bdd21dde14d05d7c5d85cf"
+  },
+  "cost": {
+    "ceiling_core_hours": 130.0,
+    "cores_per_task": 8,
+    "worst_case_core_hours_by_tranche": {
+      "1": 101.33,
+      "2": 82.67
+    },
+    "job_array_table": "cluster/task_lists/fourth_extension_job_arrays.txt",
+    "job_array_table_sha256": "c0a8e08fe46b412b80d8f58cad2c341f82f10297c61d4d610bbb25b3d6e8a44d"
+  },
+  "task_groups": [
+    {
+      "name": "noise_components_d5_pymatching_only",
+      "task_list": "cluster/task_lists/noise_components_d5_pymatching_only_tasks.txt",
+      "task_list_sha256": "09ede39dc4e1e23846ed4df894746383e28f106cb637ef93cc7ee8291728ef67",
+      "arm": "pymatching_only",
+      "tranche": 1,
+      "tasks": [
+        {
+          "setting": "d5_p0.003_O1_factor1_preparation2",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d5_p0.003_O1_factor1_measurement2",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d5_p0.003_O1_factor1_idle_during_gates2",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d5_p0.003_O1_factor1_idle_during_reset2",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d5_p0.003_O1_factor1_two_qubit_gate2",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d5_p0.003_O1_factor1_preparation5",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d5_p0.003_O1_factor1_measurement5",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d5_p0.004_O1_factor1",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d5_p0.005_O1_factor1",
+          "shots_per_basis": 262144
+        }
+      ],
+      "memory_gigabytes": 16,
+      "wall_minutes": 5,
+      "worst_case_core_hours": 6.0
+    },
+    {
+      "name": "noise_components_d5_ising_fast",
+      "task_list": "cluster/task_lists/noise_components_d5_ising_fast_tasks.txt",
+      "task_list_sha256": "7be8e70b2c153dccf08c8cf0df4a1a915a376f1a4f7888e469bd35294237db6f",
+      "arm": "ising_fast",
+      "tranche": 1,
+      "tasks": [
+        {
+          "setting": "d5_p0.003_O1_factor1_preparation2",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d5_p0.003_O1_factor1_measurement2",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d5_p0.003_O1_factor1_idle_during_gates2",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d5_p0.003_O1_factor1_idle_during_reset2",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d5_p0.003_O1_factor1_two_qubit_gate2",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d5_p0.003_O1_factor1_preparation5",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d5_p0.003_O1_factor1_measurement5",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d5_p0.004_O1_factor1",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d5_p0.005_O1_factor1",
+          "shots_per_basis": 262144
+        }
+      ],
+      "memory_gigabytes": 16,
+      "wall_minutes": 8,
+      "worst_case_core_hours": 9.6
+    },
+    {
+      "name": "noise_components_d5_ising_accurate",
+      "task_list": "cluster/task_lists/noise_components_d5_ising_accurate_tasks.txt",
+      "task_list_sha256": "31446d455a2ceeb3731b8aee0ec6f4b31323436ea2ebacdc26b7b69a28593160",
+      "arm": "ising_accurate",
+      "tranche": 1,
+      "tasks": [
+        {
+          "setting": "d5_p0.003_O1_factor1_preparation2",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d5_p0.003_O1_factor1_measurement2",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d5_p0.003_O1_factor1_idle_during_gates2",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d5_p0.003_O1_factor1_idle_during_reset2",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d5_p0.003_O1_factor1_two_qubit_gate2",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d5_p0.003_O1_factor1_preparation5",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d5_p0.003_O1_factor1_measurement5",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d5_p0.004_O1_factor1",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d5_p0.005_O1_factor1",
+          "shots_per_basis": 262144
+        }
+      ],
+      "memory_gigabytes": 16,
+      "wall_minutes": 12,
+      "worst_case_core_hours": 14.4
+    },
+    {
+      "name": "noise_components_d7_pymatching_only",
+      "task_list": "cluster/task_lists/noise_components_d7_pymatching_only_tasks.txt",
+      "task_list_sha256": "9e141eb1ece51d667d3cb3e89caa981a7a0f2f69cfd1410fba1b71b1d9d389d7",
+      "arm": "pymatching_only",
+      "tranche": 1,
+      "tasks": [
+        {
+          "setting": "d7_p0.003_O1_factor1_preparation2",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d7_p0.003_O1_factor1_measurement2",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d7_p0.003_O1_factor1_idle_during_gates2",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d7_p0.003_O1_factor1_idle_during_reset2",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d7_p0.003_O1_factor1_two_qubit_gate2",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d7_p0.003_O1_factor1_preparation5",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d7_p0.003_O1_factor1_measurement5",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d7_p0.004_O1_factor1",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d7_p0.005_O1_factor1",
+          "shots_per_basis": 262144
+        }
+      ],
+      "memory_gigabytes": 16,
+      "wall_minutes": 5,
+      "worst_case_core_hours": 6.0
+    },
+    {
+      "name": "noise_components_d7_ising_fast",
+      "task_list": "cluster/task_lists/noise_components_d7_ising_fast_tasks.txt",
+      "task_list_sha256": "39198cd8ca480ef3113465919d7416417c93ba5cbf4d3ff1f1fd96cefeed7a70",
+      "arm": "ising_fast",
+      "tranche": 1,
+      "tasks": [
+        {
+          "setting": "d7_p0.003_O1_factor1_preparation2",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d7_p0.003_O1_factor1_measurement2",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d7_p0.003_O1_factor1_idle_during_gates2",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d7_p0.003_O1_factor1_idle_during_reset2",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d7_p0.003_O1_factor1_two_qubit_gate2",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d7_p0.003_O1_factor1_preparation5",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d7_p0.003_O1_factor1_measurement5",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d7_p0.004_O1_factor1",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d7_p0.005_O1_factor1",
+          "shots_per_basis": 262144
+        }
+      ],
+      "memory_gigabytes": 16,
+      "wall_minutes": 12,
+      "worst_case_core_hours": 14.4
+    },
+    {
+      "name": "noise_components_d7_ising_accurate",
+      "task_list": "cluster/task_lists/noise_components_d7_ising_accurate_tasks.txt",
+      "task_list_sha256": "6007e869b917e779f5e331b094ba719c263f24146c40d14fe02cc7820b033f03",
+      "arm": "ising_accurate",
+      "tranche": 1,
+      "tasks": [
+        {
+          "setting": "d7_p0.003_O1_factor1_preparation2",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d7_p0.003_O1_factor1_measurement2",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d7_p0.003_O1_factor1_idle_during_gates2",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d7_p0.003_O1_factor1_idle_during_reset2",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d7_p0.003_O1_factor1_two_qubit_gate2",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d7_p0.003_O1_factor1_preparation5",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d7_p0.003_O1_factor1_measurement5",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d7_p0.004_O1_factor1",
+          "shots_per_basis": 262144
+        },
+        {
+          "setting": "d7_p0.005_O1_factor1",
+          "shots_per_basis": 262144
+        }
+      ],
+      "memory_gigabytes": 16,
+      "wall_minutes": 18,
+      "worst_case_core_hours": 21.6
+    },
+    {
+      "name": "precision_d9_pymatching_only",
+      "task_list": "cluster/task_lists/precision_d9_pymatching_only_tasks.txt",
+      "task_list_sha256": "1efd98dfcedfdb7143c2fa2d97a8b025b4842e9f7ce627fdbdfe941adf5744b5",
+      "arm": "pymatching_only",
+      "tranche": 1,
+      "tasks": [
+        {
+          "setting": "d9_p0.004_O1_factor1",
+          "shots_per_basis": 131072
+        },
+        {
+          "setting": "d9_p0.004_O1_factor1_part2",
+          "shots_per_basis": 131072
+        },
+        {
+          "setting": "d9_p0.004_O1_factor1_part3",
+          "shots_per_basis": 131072
+        },
+        {
+          "setting": "d9_p0.004_O1_factor1_part4",
+          "shots_per_basis": 131072
+        }
+      ],
+      "memory_gigabytes": 16,
+      "wall_minutes": 5,
+      "worst_case_core_hours": 2.67
+    },
+    {
+      "name": "precision_d9_ising_fast",
+      "task_list": "cluster/task_lists/precision_d9_ising_fast_tasks.txt",
+      "task_list_sha256": "c1dd45b341d09733bc00804b7fb7deb56d6a19c269f806be4112fc228d38423e",
+      "arm": "ising_fast",
+      "tranche": 1,
+      "tasks": [
+        {
+          "setting": "d9_p0.004_O1_factor1",
+          "shots_per_basis": 131072
+        },
+        {
+          "setting": "d9_p0.004_O1_factor1_part2",
+          "shots_per_basis": 131072
+        },
+        {
+          "setting": "d9_p0.004_O1_factor1_part3",
+          "shots_per_basis": 131072
+        },
+        {
+          "setting": "d9_p0.004_O1_factor1_part4",
+          "shots_per_basis": 131072
+        }
+      ],
+      "memory_gigabytes": 16,
+      "wall_minutes": 20,
+      "worst_case_core_hours": 10.67
+    },
+    {
+      "name": "precision_d9_ising_accurate",
+      "task_list": "cluster/task_lists/precision_d9_ising_accurate_tasks.txt",
+      "task_list_sha256": "67ce34820a8d27a392cbf61c36fa7c5144a10c5b3fa5db39c41531e93a64113a",
+      "arm": "ising_accurate",
+      "tranche": 1,
+      "tasks": [
+        {
+          "setting": "d9_p0.004_O1_factor1",
+          "shots_per_basis": 131072
+        },
+        {
+          "setting": "d9_p0.004_O1_factor1_part2",
+          "shots_per_basis": 131072
+        },
+        {
+          "setting": "d9_p0.004_O1_factor1_part3",
+          "shots_per_basis": 131072
+        },
+        {
+          "setting": "d9_p0.004_O1_factor1_part4",
+          "shots_per_basis": 131072
+        }
+      ],
+      "memory_gigabytes": 16,
+      "wall_minutes": 30,
+      "worst_case_core_hours": 16.0
+    },
+    {
+      "name": "precision_d13_pymatching_only",
+      "task_list": "cluster/task_lists/precision_d13_pymatching_only_tasks.txt",
+      "task_list_sha256": "97c1a88b6affddb0abcac70da9604b811ff7b0864c03c62ef374da095895a521",
+      "arm": "pymatching_only",
+      "tranche": 2,
+      "tasks": [
+        {
+          "setting": "d13_p0.004_O1_factor1",
+          "shots_per_basis": 131072
+        },
+        {
+          "setting": "d13_p0.004_O1_factor1_part2",
+          "shots_per_basis": 131072
+        },
+        {
+          "setting": "d13_p0.004_O1_factor1_part3",
+          "shots_per_basis": 131072
+        },
+        {
+          "setting": "d13_p0.004_O1_factor1_part4",
+          "shots_per_basis": 131072
+        }
+      ],
+      "memory_gigabytes": 32,
+      "wall_minutes": 5,
+      "worst_case_core_hours": 2.67
+    },
+    {
+      "name": "precision_d13_ising_fast",
+      "task_list": "cluster/task_lists/precision_d13_ising_fast_tasks.txt",
+      "task_list_sha256": "5170297512579574f6174a7690d2fdf4fc1ac20a2846deba471cb21cc84cbec5",
+      "arm": "ising_fast",
+      "tranche": 2,
+      "tasks": [
+        {
+          "setting": "d13_p0.004_O1_factor1",
+          "shots_per_basis": 131072
+        },
+        {
+          "setting": "d13_p0.004_O1_factor1_part2",
+          "shots_per_basis": 131072
+        },
+        {
+          "setting": "d13_p0.004_O1_factor1_part3",
+          "shots_per_basis": 131072
+        },
+        {
+          "setting": "d13_p0.004_O1_factor1_part4",
+          "shots_per_basis": 131072
+        }
+      ],
+      "memory_gigabytes": 32,
+      "wall_minutes": 60,
+      "worst_case_core_hours": 32.0
+    },
+    {
+      "name": "precision_d13_ising_accurate",
+      "task_list": "cluster/task_lists/precision_d13_ising_accurate_tasks.txt",
+      "task_list_sha256": "5ecc50c059ae979c526eaa71555588b1a1aedef14b47a7674e95b855323e0b49",
+      "arm": "ising_accurate",
+      "tranche": 2,
+      "tasks": [
+        {
+          "setting": "d13_p0.004_O1_factor1",
+          "shots_per_basis": 131072
+        },
+        {
+          "setting": "d13_p0.004_O1_factor1_part2",
+          "shots_per_basis": 131072
+        },
+        {
+          "setting": "d13_p0.004_O1_factor1_part3",
+          "shots_per_basis": 131072
+        },
+        {
+          "setting": "d13_p0.004_O1_factor1_part4",
+          "shots_per_basis": 131072
+        }
+      ],
+      "memory_gigabytes": 32,
+      "wall_minutes": 90,
+      "worst_case_core_hours": 48.0
+    }
+  ],
+  "settings": [
+    {
+      "name": "d5_p0.003_O1_factor1_preparation2",
+      "role": "noise component",
+      "experiment": "noise_components",
+      "condition_setting": "d5_p0.003_O1_factor1_preparation2",
+      "part": 1,
+      "shots_per_basis": 262144,
+      "run_settings": {
+        "inference_batch_size": null,
+        "code_distance": 5,
+        "syndrome_rounds": 5,
+        "orientation": "O1",
+        "physical_error_rate": 0.003,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.004,
+          "p_prep_Z": 0.004,
+          "p_meas_X": 0.002,
+          "p_meas_Z": 0.002,
+          "p_idle_cnot_X": 0.001,
+          "p_idle_cnot_Y": 0.001,
+          "p_idle_cnot_Z": 0.001,
+          "p_idle_spam_X": 0.001996,
+          "p_idle_spam_Y": 0.001996,
+          "p_idle_spam_Z": 0.001996,
+          "p_cnot_IX": 0.0002,
+          "p_cnot_IY": 0.0002,
+          "p_cnot_IZ": 0.0002,
+          "p_cnot_XI": 0.0002,
+          "p_cnot_XX": 0.0002,
+          "p_cnot_XY": 0.0002,
+          "p_cnot_XZ": 0.0002,
+          "p_cnot_YI": 0.0002,
+          "p_cnot_YX": 0.0002,
+          "p_cnot_YY": 0.0002,
+          "p_cnot_YZ": 0.0002,
+          "p_cnot_ZI": 0.0002,
+          "p_cnot_ZX": 0.0002,
+          "p_cnot_ZY": 0.0002,
+          "p_cnot_ZZ": 0.0002
+        },
+        "noise_group_factors": {
+          "preparation": 2.0
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 262144,
+          "detector_count": 120,
+          "sample_sha256": "406cbab1ecad1d5b4b9276519fa17dc7f95cf6a3e34cdd032c34c25b6ad96b98",
+          "zeroed_copy_sha256": "c295e4f07a4c9219bd726cf2c273f91008e88589f2ec758b7c77288b838f2577"
+        },
+        "Z": {
+          "shots": 262144,
+          "detector_count": 120,
+          "sample_sha256": "85cbba2ff4a687da10abc21d1fe2f34eebfc10295e1feed388106262ce7968b1",
+          "zeroed_copy_sha256": "9b3a0c92dd1bd5981ed68c9f55634b2bfe327954a033952fd987f6cb492a4761"
+        }
+      }
+    },
+    {
+      "name": "d5_p0.003_O1_factor1_measurement2",
+      "role": "noise component",
+      "experiment": "noise_components",
+      "condition_setting": "d5_p0.003_O1_factor1_measurement2",
+      "part": 1,
+      "shots_per_basis": 262144,
+      "run_settings": {
+        "inference_batch_size": null,
+        "code_distance": 5,
+        "syndrome_rounds": 5,
+        "orientation": "O1",
+        "physical_error_rate": 0.003,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.002,
+          "p_prep_Z": 0.002,
+          "p_meas_X": 0.004,
+          "p_meas_Z": 0.004,
+          "p_idle_cnot_X": 0.001,
+          "p_idle_cnot_Y": 0.001,
+          "p_idle_cnot_Z": 0.001,
+          "p_idle_spam_X": 0.001996,
+          "p_idle_spam_Y": 0.001996,
+          "p_idle_spam_Z": 0.001996,
+          "p_cnot_IX": 0.0002,
+          "p_cnot_IY": 0.0002,
+          "p_cnot_IZ": 0.0002,
+          "p_cnot_XI": 0.0002,
+          "p_cnot_XX": 0.0002,
+          "p_cnot_XY": 0.0002,
+          "p_cnot_XZ": 0.0002,
+          "p_cnot_YI": 0.0002,
+          "p_cnot_YX": 0.0002,
+          "p_cnot_YY": 0.0002,
+          "p_cnot_YZ": 0.0002,
+          "p_cnot_ZI": 0.0002,
+          "p_cnot_ZX": 0.0002,
+          "p_cnot_ZY": 0.0002,
+          "p_cnot_ZZ": 0.0002
+        },
+        "noise_group_factors": {
+          "measurement": 2.0
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 262144,
+          "detector_count": 120,
+          "sample_sha256": "97086d4d5af8dd6e0643bdfd57c8ddd0d9b748c36c1d023b06c08149508a19cd",
+          "zeroed_copy_sha256": "dcb7b98f2701d4c25dda05c1f133d201f4811f084461a7531262c0b5bcfa085f"
+        },
+        "Z": {
+          "shots": 262144,
+          "detector_count": 120,
+          "sample_sha256": "1a1eb8d58729a3d1501c18d0ea333bfae24a750c05ce9ee36d76583d2afa04a9",
+          "zeroed_copy_sha256": "f655fb8d6003c6dfe731c8eab54f4d20ff97fa0a4c241d1fb0cade4e32416905"
+        }
+      }
+    },
+    {
+      "name": "d5_p0.003_O1_factor1_idle_during_gates2",
+      "role": "noise component",
+      "experiment": "noise_components",
+      "condition_setting": "d5_p0.003_O1_factor1_idle_during_gates2",
+      "part": 1,
+      "shots_per_basis": 262144,
+      "run_settings": {
+        "inference_batch_size": null,
+        "code_distance": 5,
+        "syndrome_rounds": 5,
+        "orientation": "O1",
+        "physical_error_rate": 0.003,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.002,
+          "p_prep_Z": 0.002,
+          "p_meas_X": 0.002,
+          "p_meas_Z": 0.002,
+          "p_idle_cnot_X": 0.002,
+          "p_idle_cnot_Y": 0.002,
+          "p_idle_cnot_Z": 0.002,
+          "p_idle_spam_X": 0.001996,
+          "p_idle_spam_Y": 0.001996,
+          "p_idle_spam_Z": 0.001996,
+          "p_cnot_IX": 0.0002,
+          "p_cnot_IY": 0.0002,
+          "p_cnot_IZ": 0.0002,
+          "p_cnot_XI": 0.0002,
+          "p_cnot_XX": 0.0002,
+          "p_cnot_XY": 0.0002,
+          "p_cnot_XZ": 0.0002,
+          "p_cnot_YI": 0.0002,
+          "p_cnot_YX": 0.0002,
+          "p_cnot_YY": 0.0002,
+          "p_cnot_YZ": 0.0002,
+          "p_cnot_ZI": 0.0002,
+          "p_cnot_ZX": 0.0002,
+          "p_cnot_ZY": 0.0002,
+          "p_cnot_ZZ": 0.0002
+        },
+        "noise_group_factors": {
+          "idle_during_gates": 2.0
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 262144,
+          "detector_count": 120,
+          "sample_sha256": "a70563d2d715d8fcb9b0d5ff1a9cd1d4b52dcb0f1fe50fc65e85395118aff6a0",
+          "zeroed_copy_sha256": "c7b622d7e5d63341fe1611d6c832628219595e432500a42ff6103031677ffe83"
+        },
+        "Z": {
+          "shots": 262144,
+          "detector_count": 120,
+          "sample_sha256": "2bda30060b9c8360c60b2426cd56551b94538232085d38310f3dfa3a9dfa5c6b",
+          "zeroed_copy_sha256": "59e66bba3cb30d2f33e0ebffdd6501905b21d06d510c4186b61aa722ec469a88"
+        }
+      }
+    },
+    {
+      "name": "d5_p0.003_O1_factor1_idle_during_reset2",
+      "role": "noise component",
+      "experiment": "noise_components",
+      "condition_setting": "d5_p0.003_O1_factor1_idle_during_reset2",
+      "part": 1,
+      "shots_per_basis": 262144,
+      "run_settings": {
+        "inference_batch_size": null,
+        "code_distance": 5,
+        "syndrome_rounds": 5,
+        "orientation": "O1",
+        "physical_error_rate": 0.003,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.002,
+          "p_prep_Z": 0.002,
+          "p_meas_X": 0.002,
+          "p_meas_Z": 0.002,
+          "p_idle_cnot_X": 0.001,
+          "p_idle_cnot_Y": 0.001,
+          "p_idle_cnot_Z": 0.001,
+          "p_idle_spam_X": 0.003992,
+          "p_idle_spam_Y": 0.003992,
+          "p_idle_spam_Z": 0.003992,
+          "p_cnot_IX": 0.0002,
+          "p_cnot_IY": 0.0002,
+          "p_cnot_IZ": 0.0002,
+          "p_cnot_XI": 0.0002,
+          "p_cnot_XX": 0.0002,
+          "p_cnot_XY": 0.0002,
+          "p_cnot_XZ": 0.0002,
+          "p_cnot_YI": 0.0002,
+          "p_cnot_YX": 0.0002,
+          "p_cnot_YY": 0.0002,
+          "p_cnot_YZ": 0.0002,
+          "p_cnot_ZI": 0.0002,
+          "p_cnot_ZX": 0.0002,
+          "p_cnot_ZY": 0.0002,
+          "p_cnot_ZZ": 0.0002
+        },
+        "noise_group_factors": {
+          "idle_during_reset": 2.0
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 262144,
+          "detector_count": 120,
+          "sample_sha256": "ad5b0d674655ef72627ec05cc5ad39b4425fff656f5f67a702e1c6f892e7592e",
+          "zeroed_copy_sha256": "0d97739261a25927b732bd50a85f5b30ab0c3e34655aa618e31fdd5707712975"
+        },
+        "Z": {
+          "shots": 262144,
+          "detector_count": 120,
+          "sample_sha256": "6effcdc0765209092303383c9a48fd64d94338278ab99cfec64bed5f0144e5ad",
+          "zeroed_copy_sha256": "75dc59eb7ca1cd9c3728e9cb67fcaf48876b6d39d129b60f1ed80c13469076bc"
+        }
+      }
+    },
+    {
+      "name": "d5_p0.003_O1_factor1_two_qubit_gate2",
+      "role": "noise component",
+      "experiment": "noise_components",
+      "condition_setting": "d5_p0.003_O1_factor1_two_qubit_gate2",
+      "part": 1,
+      "shots_per_basis": 262144,
+      "run_settings": {
+        "inference_batch_size": null,
+        "code_distance": 5,
+        "syndrome_rounds": 5,
+        "orientation": "O1",
+        "physical_error_rate": 0.003,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.002,
+          "p_prep_Z": 0.002,
+          "p_meas_X": 0.002,
+          "p_meas_Z": 0.002,
+          "p_idle_cnot_X": 0.001,
+          "p_idle_cnot_Y": 0.001,
+          "p_idle_cnot_Z": 0.001,
+          "p_idle_spam_X": 0.001996,
+          "p_idle_spam_Y": 0.001996,
+          "p_idle_spam_Z": 0.001996,
+          "p_cnot_IX": 0.0004,
+          "p_cnot_IY": 0.0004,
+          "p_cnot_IZ": 0.0004,
+          "p_cnot_XI": 0.0004,
+          "p_cnot_XX": 0.0004,
+          "p_cnot_XY": 0.0004,
+          "p_cnot_XZ": 0.0004,
+          "p_cnot_YI": 0.0004,
+          "p_cnot_YX": 0.0004,
+          "p_cnot_YY": 0.0004,
+          "p_cnot_YZ": 0.0004,
+          "p_cnot_ZI": 0.0004,
+          "p_cnot_ZX": 0.0004,
+          "p_cnot_ZY": 0.0004,
+          "p_cnot_ZZ": 0.0004
+        },
+        "noise_group_factors": {
+          "two_qubit_gate": 2.0
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 262144,
+          "detector_count": 120,
+          "sample_sha256": "b3dc62a4c0314bcad42e21a6c4e87968a13ff0a4549b864e596cbe638afbc8b1",
+          "zeroed_copy_sha256": "fabd7e726ccfb513bfdc10406ec5f204414574d6325ef3470377810f09616eab"
+        },
+        "Z": {
+          "shots": 262144,
+          "detector_count": 120,
+          "sample_sha256": "036c3bf48bc461f818ca87232704d8b16d473e8cc7bf9f309d82ac4498e7415b",
+          "zeroed_copy_sha256": "edf48a90e6ad8962db208ce462a63b4f9a14f2f0d6b45885837b9dbbadf2adcc"
+        }
+      }
+    },
+    {
+      "name": "d5_p0.003_O1_factor1_preparation5",
+      "role": "noise component",
+      "experiment": "noise_components",
+      "condition_setting": "d5_p0.003_O1_factor1_preparation5",
+      "part": 1,
+      "shots_per_basis": 262144,
+      "run_settings": {
+        "inference_batch_size": null,
+        "code_distance": 5,
+        "syndrome_rounds": 5,
+        "orientation": "O1",
+        "physical_error_rate": 0.003,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.01,
+          "p_prep_Z": 0.01,
+          "p_meas_X": 0.002,
+          "p_meas_Z": 0.002,
+          "p_idle_cnot_X": 0.001,
+          "p_idle_cnot_Y": 0.001,
+          "p_idle_cnot_Z": 0.001,
+          "p_idle_spam_X": 0.001996,
+          "p_idle_spam_Y": 0.001996,
+          "p_idle_spam_Z": 0.001996,
+          "p_cnot_IX": 0.0002,
+          "p_cnot_IY": 0.0002,
+          "p_cnot_IZ": 0.0002,
+          "p_cnot_XI": 0.0002,
+          "p_cnot_XX": 0.0002,
+          "p_cnot_XY": 0.0002,
+          "p_cnot_XZ": 0.0002,
+          "p_cnot_YI": 0.0002,
+          "p_cnot_YX": 0.0002,
+          "p_cnot_YY": 0.0002,
+          "p_cnot_YZ": 0.0002,
+          "p_cnot_ZI": 0.0002,
+          "p_cnot_ZX": 0.0002,
+          "p_cnot_ZY": 0.0002,
+          "p_cnot_ZZ": 0.0002
+        },
+        "noise_group_factors": {
+          "preparation": 5.0
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 262144,
+          "detector_count": 120,
+          "sample_sha256": "d83dab47981ed0bf943cd30c81bf58292b2130cfd90702414b40f8799218e4a4",
+          "zeroed_copy_sha256": "f82112241fe035253c2141d04b32cec48ec1a7d4ee0bc7f4da23e119fd29adaf"
+        },
+        "Z": {
+          "shots": 262144,
+          "detector_count": 120,
+          "sample_sha256": "98c2789809b3bce20521780b0f1f6bd87d00842845538612bd9deed87a40ef6b",
+          "zeroed_copy_sha256": "e1aa835df0e6067b4a8d107f6d2833d2605c8153d6bafbfabac14714f0490988"
+        }
+      }
+    },
+    {
+      "name": "d5_p0.003_O1_factor1_measurement5",
+      "role": "noise component",
+      "experiment": "noise_components",
+      "condition_setting": "d5_p0.003_O1_factor1_measurement5",
+      "part": 1,
+      "shots_per_basis": 262144,
+      "run_settings": {
+        "inference_batch_size": null,
+        "code_distance": 5,
+        "syndrome_rounds": 5,
+        "orientation": "O1",
+        "physical_error_rate": 0.003,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.002,
+          "p_prep_Z": 0.002,
+          "p_meas_X": 0.01,
+          "p_meas_Z": 0.01,
+          "p_idle_cnot_X": 0.001,
+          "p_idle_cnot_Y": 0.001,
+          "p_idle_cnot_Z": 0.001,
+          "p_idle_spam_X": 0.001996,
+          "p_idle_spam_Y": 0.001996,
+          "p_idle_spam_Z": 0.001996,
+          "p_cnot_IX": 0.0002,
+          "p_cnot_IY": 0.0002,
+          "p_cnot_IZ": 0.0002,
+          "p_cnot_XI": 0.0002,
+          "p_cnot_XX": 0.0002,
+          "p_cnot_XY": 0.0002,
+          "p_cnot_XZ": 0.0002,
+          "p_cnot_YI": 0.0002,
+          "p_cnot_YX": 0.0002,
+          "p_cnot_YY": 0.0002,
+          "p_cnot_YZ": 0.0002,
+          "p_cnot_ZI": 0.0002,
+          "p_cnot_ZX": 0.0002,
+          "p_cnot_ZY": 0.0002,
+          "p_cnot_ZZ": 0.0002
+        },
+        "noise_group_factors": {
+          "measurement": 5.0
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 262144,
+          "detector_count": 120,
+          "sample_sha256": "a2db06f40fcf17735483cf2e0a00231b8301c2a540e6085ecd548615d1a3f7ed",
+          "zeroed_copy_sha256": "dea513c198814e2865c2abf64fcc2eaf7e00ca08a53a90bd1758a1acee010fdb"
+        },
+        "Z": {
+          "shots": 262144,
+          "detector_count": 120,
+          "sample_sha256": "a9041591680d3bbcbc268dd0372f53879f03e8b27a1e3df72d325a72fbac6359",
+          "zeroed_copy_sha256": "a3f87f6497092162c8c0acbdbe896466464e51c4aa53d77e6714a8b80a1fc843"
+        }
+      }
+    },
+    {
+      "name": "d5_p0.004_O1_factor1",
+      "role": "native reference",
+      "experiment": "noise_components",
+      "condition_setting": "d5_p0.004_O1_factor1",
+      "part": 1,
+      "shots_per_basis": 262144,
+      "run_settings": {
+        "inference_batch_size": null,
+        "code_distance": 5,
+        "syndrome_rounds": 5,
+        "orientation": "O1",
+        "physical_error_rate": 0.004,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.002666666667,
+          "p_prep_Z": 0.002666666667,
+          "p_meas_X": 0.002666666667,
+          "p_meas_Z": 0.002666666667,
+          "p_idle_cnot_X": 0.001333333333,
+          "p_idle_cnot_Y": 0.001333333333,
+          "p_idle_cnot_Z": 0.001333333333,
+          "p_idle_spam_X": 0.002659555556,
+          "p_idle_spam_Y": 0.002659555556,
+          "p_idle_spam_Z": 0.002659555556,
+          "p_cnot_IX": 0.000266666667,
+          "p_cnot_IY": 0.000266666667,
+          "p_cnot_IZ": 0.000266666667,
+          "p_cnot_XI": 0.000266666667,
+          "p_cnot_XX": 0.000266666667,
+          "p_cnot_XY": 0.000266666667,
+          "p_cnot_XZ": 0.000266666667,
+          "p_cnot_YI": 0.000266666667,
+          "p_cnot_YX": 0.000266666667,
+          "p_cnot_YY": 0.000266666667,
+          "p_cnot_YZ": 0.000266666667,
+          "p_cnot_ZI": 0.000266666667,
+          "p_cnot_ZX": 0.000266666667,
+          "p_cnot_ZY": 0.000266666667,
+          "p_cnot_ZZ": 0.000266666667
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 262144,
+          "detector_count": 120,
+          "sample_sha256": "d988e1d088a52a2f9675bf9baa108a00ba78d5d6e025ca41a2fd70e5c70c7f35",
+          "zeroed_copy_sha256": "cab3b9b3533e0513dc2d47025f2722bd6921751b302abbff7b52ea344f54e519"
+        },
+        "Z": {
+          "shots": 262144,
+          "detector_count": 120,
+          "sample_sha256": "80f23df1fc1da4bd90ba3884602294440ac62557374c4be3319da60d08f32baa",
+          "zeroed_copy_sha256": "2e30d19035264b665df3b33d20b377c70b9da011a91e383a47215614e6bc32e4"
+        }
+      }
+    },
+    {
+      "name": "d5_p0.005_O1_factor1",
+      "role": "native reference",
+      "experiment": "noise_components",
+      "condition_setting": "d5_p0.005_O1_factor1",
+      "part": 1,
+      "shots_per_basis": 262144,
+      "run_settings": {
+        "inference_batch_size": null,
+        "code_distance": 5,
+        "syndrome_rounds": 5,
+        "orientation": "O1",
+        "physical_error_rate": 0.005,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.003333333333,
+          "p_prep_Z": 0.003333333333,
+          "p_meas_X": 0.003333333333,
+          "p_meas_Z": 0.003333333333,
+          "p_idle_cnot_X": 0.001666666667,
+          "p_idle_cnot_Y": 0.001666666667,
+          "p_idle_cnot_Z": 0.001666666667,
+          "p_idle_spam_X": 0.003322222222,
+          "p_idle_spam_Y": 0.003322222222,
+          "p_idle_spam_Z": 0.003322222222,
+          "p_cnot_IX": 0.000333333333,
+          "p_cnot_IY": 0.000333333333,
+          "p_cnot_IZ": 0.000333333333,
+          "p_cnot_XI": 0.000333333333,
+          "p_cnot_XX": 0.000333333333,
+          "p_cnot_XY": 0.000333333333,
+          "p_cnot_XZ": 0.000333333333,
+          "p_cnot_YI": 0.000333333333,
+          "p_cnot_YX": 0.000333333333,
+          "p_cnot_YY": 0.000333333333,
+          "p_cnot_YZ": 0.000333333333,
+          "p_cnot_ZI": 0.000333333333,
+          "p_cnot_ZX": 0.000333333333,
+          "p_cnot_ZY": 0.000333333333,
+          "p_cnot_ZZ": 0.000333333333
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 262144,
+          "detector_count": 120,
+          "sample_sha256": "17573d776c5424c3029f6d573ab968e969f453cf6cda55ea03ceb81de8d18418",
+          "zeroed_copy_sha256": "134b0a7774e32229ce948a7b9435c573b683fff7127994546f25b4595acd2f3c"
+        },
+        "Z": {
+          "shots": 262144,
+          "detector_count": 120,
+          "sample_sha256": "055c25d3d507ba34258bbbf0fce683ea749c104f1bd7cfe0e49e172a6751139a",
+          "zeroed_copy_sha256": "ba1b5fabd1674726a8a22c9e8d8977a8a0e37effd88303c4c95b0ff1dfbb4aab"
+        }
+      }
+    },
+    {
+      "name": "d7_p0.003_O1_factor1_preparation2",
+      "role": "noise component",
+      "experiment": "noise_components",
+      "condition_setting": "d7_p0.003_O1_factor1_preparation2",
+      "part": 1,
+      "shots_per_basis": 262144,
+      "run_settings": {
+        "inference_batch_size": null,
+        "code_distance": 7,
+        "syndrome_rounds": 7,
+        "orientation": "O1",
+        "physical_error_rate": 0.003,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.004,
+          "p_prep_Z": 0.004,
+          "p_meas_X": 0.002,
+          "p_meas_Z": 0.002,
+          "p_idle_cnot_X": 0.001,
+          "p_idle_cnot_Y": 0.001,
+          "p_idle_cnot_Z": 0.001,
+          "p_idle_spam_X": 0.001996,
+          "p_idle_spam_Y": 0.001996,
+          "p_idle_spam_Z": 0.001996,
+          "p_cnot_IX": 0.0002,
+          "p_cnot_IY": 0.0002,
+          "p_cnot_IZ": 0.0002,
+          "p_cnot_XI": 0.0002,
+          "p_cnot_XX": 0.0002,
+          "p_cnot_XY": 0.0002,
+          "p_cnot_XZ": 0.0002,
+          "p_cnot_YI": 0.0002,
+          "p_cnot_YX": 0.0002,
+          "p_cnot_YY": 0.0002,
+          "p_cnot_YZ": 0.0002,
+          "p_cnot_ZI": 0.0002,
+          "p_cnot_ZX": 0.0002,
+          "p_cnot_ZY": 0.0002,
+          "p_cnot_ZZ": 0.0002
+        },
+        "noise_group_factors": {
+          "preparation": 2.0
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 262144,
+          "detector_count": 336,
+          "sample_sha256": "4d9ef355c187ca4352def3c71facf91ab89910cc0637b7016eae037831804287",
+          "zeroed_copy_sha256": "83b6488f967bbfc432ebce54130b5802bce5586f8346406c564f52504c12bb91"
+        },
+        "Z": {
+          "shots": 262144,
+          "detector_count": 336,
+          "sample_sha256": "f87b2dfaf48bc5bd4544e58bbd558595d785b5ab40bad8bddd530253d4b15908",
+          "zeroed_copy_sha256": "d06448d3eea3b688c5b7800bdcd3a05afc7a7fc9999847e2c5585bfaf33ee868"
+        }
+      }
+    },
+    {
+      "name": "d7_p0.003_O1_factor1_measurement2",
+      "role": "noise component",
+      "experiment": "noise_components",
+      "condition_setting": "d7_p0.003_O1_factor1_measurement2",
+      "part": 1,
+      "shots_per_basis": 262144,
+      "run_settings": {
+        "inference_batch_size": null,
+        "code_distance": 7,
+        "syndrome_rounds": 7,
+        "orientation": "O1",
+        "physical_error_rate": 0.003,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.002,
+          "p_prep_Z": 0.002,
+          "p_meas_X": 0.004,
+          "p_meas_Z": 0.004,
+          "p_idle_cnot_X": 0.001,
+          "p_idle_cnot_Y": 0.001,
+          "p_idle_cnot_Z": 0.001,
+          "p_idle_spam_X": 0.001996,
+          "p_idle_spam_Y": 0.001996,
+          "p_idle_spam_Z": 0.001996,
+          "p_cnot_IX": 0.0002,
+          "p_cnot_IY": 0.0002,
+          "p_cnot_IZ": 0.0002,
+          "p_cnot_XI": 0.0002,
+          "p_cnot_XX": 0.0002,
+          "p_cnot_XY": 0.0002,
+          "p_cnot_XZ": 0.0002,
+          "p_cnot_YI": 0.0002,
+          "p_cnot_YX": 0.0002,
+          "p_cnot_YY": 0.0002,
+          "p_cnot_YZ": 0.0002,
+          "p_cnot_ZI": 0.0002,
+          "p_cnot_ZX": 0.0002,
+          "p_cnot_ZY": 0.0002,
+          "p_cnot_ZZ": 0.0002
+        },
+        "noise_group_factors": {
+          "measurement": 2.0
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 262144,
+          "detector_count": 336,
+          "sample_sha256": "fa6340ac44bc9548ec90f10f0709cdfab4ec0d15651ca708dfcfe2ba46def55f",
+          "zeroed_copy_sha256": "f7adb67e882936439eef76b4d88d2b4fe322697fe0b45d10daba5d49e2e10f25"
+        },
+        "Z": {
+          "shots": 262144,
+          "detector_count": 336,
+          "sample_sha256": "1d70caefa3a7f23f079d834dc0be296db409dda22467d72f65425a32732d9cc8",
+          "zeroed_copy_sha256": "bfcc3f218b1bdde523833df7944e1bdc89fb39186a7f47a745bdfff9e50674a8"
+        }
+      }
+    },
+    {
+      "name": "d7_p0.003_O1_factor1_idle_during_gates2",
+      "role": "noise component",
+      "experiment": "noise_components",
+      "condition_setting": "d7_p0.003_O1_factor1_idle_during_gates2",
+      "part": 1,
+      "shots_per_basis": 262144,
+      "run_settings": {
+        "inference_batch_size": null,
+        "code_distance": 7,
+        "syndrome_rounds": 7,
+        "orientation": "O1",
+        "physical_error_rate": 0.003,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.002,
+          "p_prep_Z": 0.002,
+          "p_meas_X": 0.002,
+          "p_meas_Z": 0.002,
+          "p_idle_cnot_X": 0.002,
+          "p_idle_cnot_Y": 0.002,
+          "p_idle_cnot_Z": 0.002,
+          "p_idle_spam_X": 0.001996,
+          "p_idle_spam_Y": 0.001996,
+          "p_idle_spam_Z": 0.001996,
+          "p_cnot_IX": 0.0002,
+          "p_cnot_IY": 0.0002,
+          "p_cnot_IZ": 0.0002,
+          "p_cnot_XI": 0.0002,
+          "p_cnot_XX": 0.0002,
+          "p_cnot_XY": 0.0002,
+          "p_cnot_XZ": 0.0002,
+          "p_cnot_YI": 0.0002,
+          "p_cnot_YX": 0.0002,
+          "p_cnot_YY": 0.0002,
+          "p_cnot_YZ": 0.0002,
+          "p_cnot_ZI": 0.0002,
+          "p_cnot_ZX": 0.0002,
+          "p_cnot_ZY": 0.0002,
+          "p_cnot_ZZ": 0.0002
+        },
+        "noise_group_factors": {
+          "idle_during_gates": 2.0
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 262144,
+          "detector_count": 336,
+          "sample_sha256": "96f93ff8d343e8f0f630128525a4af87eb9f01add829a7bf0bfacc4e84bf3fa8",
+          "zeroed_copy_sha256": "4d7d9f1bbbe678b60e8f7d6066e83939696789c6bc2fa1a42cfec52ff01a0af2"
+        },
+        "Z": {
+          "shots": 262144,
+          "detector_count": 336,
+          "sample_sha256": "c23f23f3579ba519be31e98b5e9700183bc66be037b826e1550d7ff513a8f853",
+          "zeroed_copy_sha256": "881b28c0fbe41d48ca0e1f59f29cc8cebcbd8d8e2cc9f831b6d7ae02e3056e62"
+        }
+      }
+    },
+    {
+      "name": "d7_p0.003_O1_factor1_idle_during_reset2",
+      "role": "noise component",
+      "experiment": "noise_components",
+      "condition_setting": "d7_p0.003_O1_factor1_idle_during_reset2",
+      "part": 1,
+      "shots_per_basis": 262144,
+      "run_settings": {
+        "inference_batch_size": null,
+        "code_distance": 7,
+        "syndrome_rounds": 7,
+        "orientation": "O1",
+        "physical_error_rate": 0.003,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.002,
+          "p_prep_Z": 0.002,
+          "p_meas_X": 0.002,
+          "p_meas_Z": 0.002,
+          "p_idle_cnot_X": 0.001,
+          "p_idle_cnot_Y": 0.001,
+          "p_idle_cnot_Z": 0.001,
+          "p_idle_spam_X": 0.003992,
+          "p_idle_spam_Y": 0.003992,
+          "p_idle_spam_Z": 0.003992,
+          "p_cnot_IX": 0.0002,
+          "p_cnot_IY": 0.0002,
+          "p_cnot_IZ": 0.0002,
+          "p_cnot_XI": 0.0002,
+          "p_cnot_XX": 0.0002,
+          "p_cnot_XY": 0.0002,
+          "p_cnot_XZ": 0.0002,
+          "p_cnot_YI": 0.0002,
+          "p_cnot_YX": 0.0002,
+          "p_cnot_YY": 0.0002,
+          "p_cnot_YZ": 0.0002,
+          "p_cnot_ZI": 0.0002,
+          "p_cnot_ZX": 0.0002,
+          "p_cnot_ZY": 0.0002,
+          "p_cnot_ZZ": 0.0002
+        },
+        "noise_group_factors": {
+          "idle_during_reset": 2.0
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 262144,
+          "detector_count": 336,
+          "sample_sha256": "53d7213d9b67d3599157a776e1071a3e5c006ee3b45efa5f3d7d4a8ef83e352d",
+          "zeroed_copy_sha256": "f39087f8b21567bc4bee2b922d5d6ebdd7ec4a4026f86102049348b7340ccf04"
+        },
+        "Z": {
+          "shots": 262144,
+          "detector_count": 336,
+          "sample_sha256": "0cfa5d794795baf5d593f494704506f8436f9b1dc95ac9cc9861e92598bc8b67",
+          "zeroed_copy_sha256": "e3a2935a06a70ff6d0ca588e6ff658a98ca1a33f5ee59b2b8c16747a3c777a87"
+        }
+      }
+    },
+    {
+      "name": "d7_p0.003_O1_factor1_two_qubit_gate2",
+      "role": "noise component",
+      "experiment": "noise_components",
+      "condition_setting": "d7_p0.003_O1_factor1_two_qubit_gate2",
+      "part": 1,
+      "shots_per_basis": 262144,
+      "run_settings": {
+        "inference_batch_size": null,
+        "code_distance": 7,
+        "syndrome_rounds": 7,
+        "orientation": "O1",
+        "physical_error_rate": 0.003,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.002,
+          "p_prep_Z": 0.002,
+          "p_meas_X": 0.002,
+          "p_meas_Z": 0.002,
+          "p_idle_cnot_X": 0.001,
+          "p_idle_cnot_Y": 0.001,
+          "p_idle_cnot_Z": 0.001,
+          "p_idle_spam_X": 0.001996,
+          "p_idle_spam_Y": 0.001996,
+          "p_idle_spam_Z": 0.001996,
+          "p_cnot_IX": 0.0004,
+          "p_cnot_IY": 0.0004,
+          "p_cnot_IZ": 0.0004,
+          "p_cnot_XI": 0.0004,
+          "p_cnot_XX": 0.0004,
+          "p_cnot_XY": 0.0004,
+          "p_cnot_XZ": 0.0004,
+          "p_cnot_YI": 0.0004,
+          "p_cnot_YX": 0.0004,
+          "p_cnot_YY": 0.0004,
+          "p_cnot_YZ": 0.0004,
+          "p_cnot_ZI": 0.0004,
+          "p_cnot_ZX": 0.0004,
+          "p_cnot_ZY": 0.0004,
+          "p_cnot_ZZ": 0.0004
+        },
+        "noise_group_factors": {
+          "two_qubit_gate": 2.0
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 262144,
+          "detector_count": 336,
+          "sample_sha256": "3f3bec36f1002da885eda9b3136fabbef8940c7a72cf58393af0c92a4b2c9b1e",
+          "zeroed_copy_sha256": "25adcbb1f40bd639da812261fdffda1dc1960bb14d642d8b750a60d8d7f56f85"
+        },
+        "Z": {
+          "shots": 262144,
+          "detector_count": 336,
+          "sample_sha256": "a5f7727f18e2a07f40c420a44e54bf326725693eac19e4f7421e06108ac35343",
+          "zeroed_copy_sha256": "b11ce36d00a94d0478bb15674986dde560d5f22c6f6fddde40548f8a8806cd45"
+        }
+      }
+    },
+    {
+      "name": "d7_p0.003_O1_factor1_preparation5",
+      "role": "noise component",
+      "experiment": "noise_components",
+      "condition_setting": "d7_p0.003_O1_factor1_preparation5",
+      "part": 1,
+      "shots_per_basis": 262144,
+      "run_settings": {
+        "inference_batch_size": null,
+        "code_distance": 7,
+        "syndrome_rounds": 7,
+        "orientation": "O1",
+        "physical_error_rate": 0.003,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.01,
+          "p_prep_Z": 0.01,
+          "p_meas_X": 0.002,
+          "p_meas_Z": 0.002,
+          "p_idle_cnot_X": 0.001,
+          "p_idle_cnot_Y": 0.001,
+          "p_idle_cnot_Z": 0.001,
+          "p_idle_spam_X": 0.001996,
+          "p_idle_spam_Y": 0.001996,
+          "p_idle_spam_Z": 0.001996,
+          "p_cnot_IX": 0.0002,
+          "p_cnot_IY": 0.0002,
+          "p_cnot_IZ": 0.0002,
+          "p_cnot_XI": 0.0002,
+          "p_cnot_XX": 0.0002,
+          "p_cnot_XY": 0.0002,
+          "p_cnot_XZ": 0.0002,
+          "p_cnot_YI": 0.0002,
+          "p_cnot_YX": 0.0002,
+          "p_cnot_YY": 0.0002,
+          "p_cnot_YZ": 0.0002,
+          "p_cnot_ZI": 0.0002,
+          "p_cnot_ZX": 0.0002,
+          "p_cnot_ZY": 0.0002,
+          "p_cnot_ZZ": 0.0002
+        },
+        "noise_group_factors": {
+          "preparation": 5.0
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 262144,
+          "detector_count": 336,
+          "sample_sha256": "6ee58a41f349e42c2554692c7793160897b56d8ac4df60b91f0f1e304fc2130f",
+          "zeroed_copy_sha256": "41299891d0b140878fd284c4210906eaae73e4362d4de28f0d7032056c1f37f1"
+        },
+        "Z": {
+          "shots": 262144,
+          "detector_count": 336,
+          "sample_sha256": "29e39621922019d31342b806e173276ca7d8d481e30b9d8a2ff7f6645a922ed1",
+          "zeroed_copy_sha256": "64632e994301e311c2f8f6bea82902dcee370a7b4ea7aaeb4c086be23b7e4da5"
+        }
+      }
+    },
+    {
+      "name": "d7_p0.003_O1_factor1_measurement5",
+      "role": "noise component",
+      "experiment": "noise_components",
+      "condition_setting": "d7_p0.003_O1_factor1_measurement5",
+      "part": 1,
+      "shots_per_basis": 262144,
+      "run_settings": {
+        "inference_batch_size": null,
+        "code_distance": 7,
+        "syndrome_rounds": 7,
+        "orientation": "O1",
+        "physical_error_rate": 0.003,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.002,
+          "p_prep_Z": 0.002,
+          "p_meas_X": 0.01,
+          "p_meas_Z": 0.01,
+          "p_idle_cnot_X": 0.001,
+          "p_idle_cnot_Y": 0.001,
+          "p_idle_cnot_Z": 0.001,
+          "p_idle_spam_X": 0.001996,
+          "p_idle_spam_Y": 0.001996,
+          "p_idle_spam_Z": 0.001996,
+          "p_cnot_IX": 0.0002,
+          "p_cnot_IY": 0.0002,
+          "p_cnot_IZ": 0.0002,
+          "p_cnot_XI": 0.0002,
+          "p_cnot_XX": 0.0002,
+          "p_cnot_XY": 0.0002,
+          "p_cnot_XZ": 0.0002,
+          "p_cnot_YI": 0.0002,
+          "p_cnot_YX": 0.0002,
+          "p_cnot_YY": 0.0002,
+          "p_cnot_YZ": 0.0002,
+          "p_cnot_ZI": 0.0002,
+          "p_cnot_ZX": 0.0002,
+          "p_cnot_ZY": 0.0002,
+          "p_cnot_ZZ": 0.0002
+        },
+        "noise_group_factors": {
+          "measurement": 5.0
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 262144,
+          "detector_count": 336,
+          "sample_sha256": "ff0be247476cee1a39329a4518282dfde11d0f99b52f6a8f679786941cc9ab7f",
+          "zeroed_copy_sha256": "d8805a17fafdaeaed04e318b0c1d3cef24bc730ae5c8721aa9086b049de9f00f"
+        },
+        "Z": {
+          "shots": 262144,
+          "detector_count": 336,
+          "sample_sha256": "f8f1462dc5c4f6d208f819726ec11d1b4c73cc6262539b70d7e6e93fdc61520a",
+          "zeroed_copy_sha256": "594d44547a50b4837fe57ad914a2c3e603e1366a3f813699ab8d05504eb22fbb"
+        }
+      }
+    },
+    {
+      "name": "d7_p0.004_O1_factor1",
+      "role": "native reference",
+      "experiment": "noise_components",
+      "condition_setting": "d7_p0.004_O1_factor1",
+      "part": 1,
+      "shots_per_basis": 262144,
+      "run_settings": {
+        "inference_batch_size": null,
+        "code_distance": 7,
+        "syndrome_rounds": 7,
+        "orientation": "O1",
+        "physical_error_rate": 0.004,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.002666666667,
+          "p_prep_Z": 0.002666666667,
+          "p_meas_X": 0.002666666667,
+          "p_meas_Z": 0.002666666667,
+          "p_idle_cnot_X": 0.001333333333,
+          "p_idle_cnot_Y": 0.001333333333,
+          "p_idle_cnot_Z": 0.001333333333,
+          "p_idle_spam_X": 0.002659555556,
+          "p_idle_spam_Y": 0.002659555556,
+          "p_idle_spam_Z": 0.002659555556,
+          "p_cnot_IX": 0.000266666667,
+          "p_cnot_IY": 0.000266666667,
+          "p_cnot_IZ": 0.000266666667,
+          "p_cnot_XI": 0.000266666667,
+          "p_cnot_XX": 0.000266666667,
+          "p_cnot_XY": 0.000266666667,
+          "p_cnot_XZ": 0.000266666667,
+          "p_cnot_YI": 0.000266666667,
+          "p_cnot_YX": 0.000266666667,
+          "p_cnot_YY": 0.000266666667,
+          "p_cnot_YZ": 0.000266666667,
+          "p_cnot_ZI": 0.000266666667,
+          "p_cnot_ZX": 0.000266666667,
+          "p_cnot_ZY": 0.000266666667,
+          "p_cnot_ZZ": 0.000266666667
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 262144,
+          "detector_count": 336,
+          "sample_sha256": "e19c33c4c4928ee6c794ca93fb4a2e193e9d5242e60d2f9f975096d11a176f1e",
+          "zeroed_copy_sha256": "5dffee53057dc20a06ddcdf7749230121963883d111fa81ade61113bc7714848"
+        },
+        "Z": {
+          "shots": 262144,
+          "detector_count": 336,
+          "sample_sha256": "b95f74d0288ab8e7def31c85b2d747005620013c96e6f8aa022d6cdc97513ac5",
+          "zeroed_copy_sha256": "36aa52e06e71830a8b466b3e859e8c60e3b7bcba827554b000f043bd08e6baf5"
+        }
+      }
+    },
+    {
+      "name": "d7_p0.005_O1_factor1",
+      "role": "native reference",
+      "experiment": "noise_components",
+      "condition_setting": "d7_p0.005_O1_factor1",
+      "part": 1,
+      "shots_per_basis": 262144,
+      "run_settings": {
+        "inference_batch_size": null,
+        "code_distance": 7,
+        "syndrome_rounds": 7,
+        "orientation": "O1",
+        "physical_error_rate": 0.005,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.003333333333,
+          "p_prep_Z": 0.003333333333,
+          "p_meas_X": 0.003333333333,
+          "p_meas_Z": 0.003333333333,
+          "p_idle_cnot_X": 0.001666666667,
+          "p_idle_cnot_Y": 0.001666666667,
+          "p_idle_cnot_Z": 0.001666666667,
+          "p_idle_spam_X": 0.003322222222,
+          "p_idle_spam_Y": 0.003322222222,
+          "p_idle_spam_Z": 0.003322222222,
+          "p_cnot_IX": 0.000333333333,
+          "p_cnot_IY": 0.000333333333,
+          "p_cnot_IZ": 0.000333333333,
+          "p_cnot_XI": 0.000333333333,
+          "p_cnot_XX": 0.000333333333,
+          "p_cnot_XY": 0.000333333333,
+          "p_cnot_XZ": 0.000333333333,
+          "p_cnot_YI": 0.000333333333,
+          "p_cnot_YX": 0.000333333333,
+          "p_cnot_YY": 0.000333333333,
+          "p_cnot_YZ": 0.000333333333,
+          "p_cnot_ZI": 0.000333333333,
+          "p_cnot_ZX": 0.000333333333,
+          "p_cnot_ZY": 0.000333333333,
+          "p_cnot_ZZ": 0.000333333333
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 262144,
+          "detector_count": 336,
+          "sample_sha256": "bf8f710b5c860492b68edc408f1e36a7315d8b5f3d2a77a59ac8dd7330a07f6c",
+          "zeroed_copy_sha256": "370be9c6d42dc4be3a6399b492c4822d5a9090623d8abd772bf816eb14ed6b04"
+        },
+        "Z": {
+          "shots": 262144,
+          "detector_count": 336,
+          "sample_sha256": "5bf6c9e862b58d113d797b86225758d3891821c6e690957d23e5fee68d0606ea",
+          "zeroed_copy_sha256": "58042c8ff6f55fe3508d7193ca6757674759f3b62bb89a3c5b175d11ad86bfa4"
+        }
+      }
+    },
+    {
+      "name": "d9_p0.004_O1_factor1",
+      "role": "precision at p = 0.004",
+      "experiment": "precision",
+      "condition_setting": "d9_p0.004_O1_factor1",
+      "part": 1,
+      "shots_per_basis": 131072,
+      "run_settings": {
+        "inference_batch_size": null,
+        "code_distance": 9,
+        "syndrome_rounds": 9,
+        "orientation": "O1",
+        "physical_error_rate": 0.004,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.002666666667,
+          "p_prep_Z": 0.002666666667,
+          "p_meas_X": 0.002666666667,
+          "p_meas_Z": 0.002666666667,
+          "p_idle_cnot_X": 0.001333333333,
+          "p_idle_cnot_Y": 0.001333333333,
+          "p_idle_cnot_Z": 0.001333333333,
+          "p_idle_spam_X": 0.002659555556,
+          "p_idle_spam_Y": 0.002659555556,
+          "p_idle_spam_Z": 0.002659555556,
+          "p_cnot_IX": 0.000266666667,
+          "p_cnot_IY": 0.000266666667,
+          "p_cnot_IZ": 0.000266666667,
+          "p_cnot_XI": 0.000266666667,
+          "p_cnot_XX": 0.000266666667,
+          "p_cnot_XY": 0.000266666667,
+          "p_cnot_XZ": 0.000266666667,
+          "p_cnot_YI": 0.000266666667,
+          "p_cnot_YX": 0.000266666667,
+          "p_cnot_YY": 0.000266666667,
+          "p_cnot_YZ": 0.000266666667,
+          "p_cnot_ZI": 0.000266666667,
+          "p_cnot_ZX": 0.000266666667,
+          "p_cnot_ZY": 0.000266666667,
+          "p_cnot_ZZ": 0.000266666667
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 131072,
+          "detector_count": 720,
+          "sample_sha256": "e2e9cd61fee677a8b33a11a5c7896df4ce970e40029e1622752d0bf1cc3d445e",
+          "zeroed_copy_sha256": "c24bb69754a70f7b4e396df825b307cfd1487a0522faf7f228d87c1bbc1ce665"
+        },
+        "Z": {
+          "shots": 131072,
+          "detector_count": 720,
+          "sample_sha256": "db74c5942f00d80e934e3f5befd37b01d67bfe87d7c96f43c7314552d76547be",
+          "zeroed_copy_sha256": "a20c95651d689d16492abeb5e928c104d0a318a8bc8998960e242c63e4e4e10d"
+        }
+      }
+    },
+    {
+      "name": "d9_p0.004_O1_factor1_part2",
+      "role": "precision at p = 0.004",
+      "experiment": "precision",
+      "condition_setting": "d9_p0.004_O1_factor1",
+      "part": 2,
+      "shots_per_basis": 131072,
+      "run_settings": {
+        "inference_batch_size": null,
+        "code_distance": 9,
+        "syndrome_rounds": 9,
+        "orientation": "O1",
+        "physical_error_rate": 0.004,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.002666666667,
+          "p_prep_Z": 0.002666666667,
+          "p_meas_X": 0.002666666667,
+          "p_meas_Z": 0.002666666667,
+          "p_idle_cnot_X": 0.001333333333,
+          "p_idle_cnot_Y": 0.001333333333,
+          "p_idle_cnot_Z": 0.001333333333,
+          "p_idle_spam_X": 0.002659555556,
+          "p_idle_spam_Y": 0.002659555556,
+          "p_idle_spam_Z": 0.002659555556,
+          "p_cnot_IX": 0.000266666667,
+          "p_cnot_IY": 0.000266666667,
+          "p_cnot_IZ": 0.000266666667,
+          "p_cnot_XI": 0.000266666667,
+          "p_cnot_XX": 0.000266666667,
+          "p_cnot_XY": 0.000266666667,
+          "p_cnot_XZ": 0.000266666667,
+          "p_cnot_YI": 0.000266666667,
+          "p_cnot_YX": 0.000266666667,
+          "p_cnot_YY": 0.000266666667,
+          "p_cnot_YZ": 0.000266666667,
+          "p_cnot_ZI": 0.000266666667,
+          "p_cnot_ZX": 0.000266666667,
+          "p_cnot_ZY": 0.000266666667,
+          "p_cnot_ZZ": 0.000266666667
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 131072,
+          "detector_count": 720,
+          "sample_sha256": "8176343e9d584eeb2b16bb6fb6865553b6e7d29b7ed50207bc7da368d26539b3",
+          "zeroed_copy_sha256": "04f2c0a882ef9c31a740a0a2a85010ae8cedc7f7c94910fbb1b09f33a38c06b2"
+        },
+        "Z": {
+          "shots": 131072,
+          "detector_count": 720,
+          "sample_sha256": "a6ce69ca53a5689fccc1ae7ab87d2862b29120a82fab3373481131b6b766453b",
+          "zeroed_copy_sha256": "d86a7e9afb9e47eb1abfe053016ce285728c6cf43c726634fca51124866e7c5f"
+        }
+      }
+    },
+    {
+      "name": "d9_p0.004_O1_factor1_part3",
+      "role": "precision at p = 0.004",
+      "experiment": "precision",
+      "condition_setting": "d9_p0.004_O1_factor1",
+      "part": 3,
+      "shots_per_basis": 131072,
+      "run_settings": {
+        "inference_batch_size": null,
+        "code_distance": 9,
+        "syndrome_rounds": 9,
+        "orientation": "O1",
+        "physical_error_rate": 0.004,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.002666666667,
+          "p_prep_Z": 0.002666666667,
+          "p_meas_X": 0.002666666667,
+          "p_meas_Z": 0.002666666667,
+          "p_idle_cnot_X": 0.001333333333,
+          "p_idle_cnot_Y": 0.001333333333,
+          "p_idle_cnot_Z": 0.001333333333,
+          "p_idle_spam_X": 0.002659555556,
+          "p_idle_spam_Y": 0.002659555556,
+          "p_idle_spam_Z": 0.002659555556,
+          "p_cnot_IX": 0.000266666667,
+          "p_cnot_IY": 0.000266666667,
+          "p_cnot_IZ": 0.000266666667,
+          "p_cnot_XI": 0.000266666667,
+          "p_cnot_XX": 0.000266666667,
+          "p_cnot_XY": 0.000266666667,
+          "p_cnot_XZ": 0.000266666667,
+          "p_cnot_YI": 0.000266666667,
+          "p_cnot_YX": 0.000266666667,
+          "p_cnot_YY": 0.000266666667,
+          "p_cnot_YZ": 0.000266666667,
+          "p_cnot_ZI": 0.000266666667,
+          "p_cnot_ZX": 0.000266666667,
+          "p_cnot_ZY": 0.000266666667,
+          "p_cnot_ZZ": 0.000266666667
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 131072,
+          "detector_count": 720,
+          "sample_sha256": "6a412c506ba0e1b95208791b8a9300db225145f16bc202d993f7f02c3d948cec",
+          "zeroed_copy_sha256": "ca330adbe2b0b52f3c9cbfe3a4ef5b7a8225dce1689e8bbc8862ea1a55332095"
+        },
+        "Z": {
+          "shots": 131072,
+          "detector_count": 720,
+          "sample_sha256": "d9babd496127e333f628f88d318a2d69bbbdf1b44db0d0e8acb78b7441bff511",
+          "zeroed_copy_sha256": "bccb6403a9c41edeaaeedc8a1556be3e7aa39eb644df5e8d6ed7a413acecb27f"
+        }
+      }
+    },
+    {
+      "name": "d9_p0.004_O1_factor1_part4",
+      "role": "precision at p = 0.004",
+      "experiment": "precision",
+      "condition_setting": "d9_p0.004_O1_factor1",
+      "part": 4,
+      "shots_per_basis": 131072,
+      "run_settings": {
+        "inference_batch_size": null,
+        "code_distance": 9,
+        "syndrome_rounds": 9,
+        "orientation": "O1",
+        "physical_error_rate": 0.004,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.002666666667,
+          "p_prep_Z": 0.002666666667,
+          "p_meas_X": 0.002666666667,
+          "p_meas_Z": 0.002666666667,
+          "p_idle_cnot_X": 0.001333333333,
+          "p_idle_cnot_Y": 0.001333333333,
+          "p_idle_cnot_Z": 0.001333333333,
+          "p_idle_spam_X": 0.002659555556,
+          "p_idle_spam_Y": 0.002659555556,
+          "p_idle_spam_Z": 0.002659555556,
+          "p_cnot_IX": 0.000266666667,
+          "p_cnot_IY": 0.000266666667,
+          "p_cnot_IZ": 0.000266666667,
+          "p_cnot_XI": 0.000266666667,
+          "p_cnot_XX": 0.000266666667,
+          "p_cnot_XY": 0.000266666667,
+          "p_cnot_XZ": 0.000266666667,
+          "p_cnot_YI": 0.000266666667,
+          "p_cnot_YX": 0.000266666667,
+          "p_cnot_YY": 0.000266666667,
+          "p_cnot_YZ": 0.000266666667,
+          "p_cnot_ZI": 0.000266666667,
+          "p_cnot_ZX": 0.000266666667,
+          "p_cnot_ZY": 0.000266666667,
+          "p_cnot_ZZ": 0.000266666667
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 131072,
+          "detector_count": 720,
+          "sample_sha256": "03a841d9e41dff7c15591dec85e266e1e898c01d014faee5d81f347ae7889e28",
+          "zeroed_copy_sha256": "9e3da1d204ba272403486990c973cc830fd04307d5f36eff1d7ea4609a2b684a"
+        },
+        "Z": {
+          "shots": 131072,
+          "detector_count": 720,
+          "sample_sha256": "1e3ca7a711199914c8db39644078d8606300f94384a1d94277363113f7a7ed4b",
+          "zeroed_copy_sha256": "3d87a256a23b6093a0a455792acc79b2c5a031f2f64665d1412ce55462faa71b"
+        }
+      }
+    },
+    {
+      "name": "d13_p0.004_O1_factor1",
+      "role": "precision at p = 0.004",
+      "experiment": "precision",
+      "condition_setting": "d13_p0.004_O1_factor1",
+      "part": 1,
+      "shots_per_basis": 131072,
+      "run_settings": {
+        "inference_batch_size": null,
+        "code_distance": 13,
+        "syndrome_rounds": 13,
+        "orientation": "O1",
+        "physical_error_rate": 0.004,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.002666666667,
+          "p_prep_Z": 0.002666666667,
+          "p_meas_X": 0.002666666667,
+          "p_meas_Z": 0.002666666667,
+          "p_idle_cnot_X": 0.001333333333,
+          "p_idle_cnot_Y": 0.001333333333,
+          "p_idle_cnot_Z": 0.001333333333,
+          "p_idle_spam_X": 0.002659555556,
+          "p_idle_spam_Y": 0.002659555556,
+          "p_idle_spam_Z": 0.002659555556,
+          "p_cnot_IX": 0.000266666667,
+          "p_cnot_IY": 0.000266666667,
+          "p_cnot_IZ": 0.000266666667,
+          "p_cnot_XI": 0.000266666667,
+          "p_cnot_XX": 0.000266666667,
+          "p_cnot_XY": 0.000266666667,
+          "p_cnot_XZ": 0.000266666667,
+          "p_cnot_YI": 0.000266666667,
+          "p_cnot_YX": 0.000266666667,
+          "p_cnot_YY": 0.000266666667,
+          "p_cnot_YZ": 0.000266666667,
+          "p_cnot_ZI": 0.000266666667,
+          "p_cnot_ZX": 0.000266666667,
+          "p_cnot_ZY": 0.000266666667,
+          "p_cnot_ZZ": 0.000266666667
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 131072,
+          "detector_count": 2184,
+          "sample_sha256": "80d31bd5c341720a38665fc783d71595eea9d195e5d7ce4d2bcb06023f2a5750",
+          "zeroed_copy_sha256": "0a26544a07fd42fb51e798c34f93f9341fba1e03538e8324eaa37ae33d7b7b4f"
+        },
+        "Z": {
+          "shots": 131072,
+          "detector_count": 2184,
+          "sample_sha256": "e607b47e26c7f6e19b2f3bde18e485b12bf42c246581797d9d70e2a6163276fc",
+          "zeroed_copy_sha256": "25dde131f8bf85fbfef9cc287d9164745c36bfda3544964b71c148938cc48c32"
+        }
+      }
+    },
+    {
+      "name": "d13_p0.004_O1_factor1_part2",
+      "role": "precision at p = 0.004",
+      "experiment": "precision",
+      "condition_setting": "d13_p0.004_O1_factor1",
+      "part": 2,
+      "shots_per_basis": 131072,
+      "run_settings": {
+        "inference_batch_size": null,
+        "code_distance": 13,
+        "syndrome_rounds": 13,
+        "orientation": "O1",
+        "physical_error_rate": 0.004,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.002666666667,
+          "p_prep_Z": 0.002666666667,
+          "p_meas_X": 0.002666666667,
+          "p_meas_Z": 0.002666666667,
+          "p_idle_cnot_X": 0.001333333333,
+          "p_idle_cnot_Y": 0.001333333333,
+          "p_idle_cnot_Z": 0.001333333333,
+          "p_idle_spam_X": 0.002659555556,
+          "p_idle_spam_Y": 0.002659555556,
+          "p_idle_spam_Z": 0.002659555556,
+          "p_cnot_IX": 0.000266666667,
+          "p_cnot_IY": 0.000266666667,
+          "p_cnot_IZ": 0.000266666667,
+          "p_cnot_XI": 0.000266666667,
+          "p_cnot_XX": 0.000266666667,
+          "p_cnot_XY": 0.000266666667,
+          "p_cnot_XZ": 0.000266666667,
+          "p_cnot_YI": 0.000266666667,
+          "p_cnot_YX": 0.000266666667,
+          "p_cnot_YY": 0.000266666667,
+          "p_cnot_YZ": 0.000266666667,
+          "p_cnot_ZI": 0.000266666667,
+          "p_cnot_ZX": 0.000266666667,
+          "p_cnot_ZY": 0.000266666667,
+          "p_cnot_ZZ": 0.000266666667
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 131072,
+          "detector_count": 2184,
+          "sample_sha256": "6601902ac0599db303522fc13037ece5c1038508e8ca66683a11bbd2841492dc",
+          "zeroed_copy_sha256": "4691c9b6a187d00e1ecce8331c28feb51195fc7fdb1a8ad99e106410613caea6"
+        },
+        "Z": {
+          "shots": 131072,
+          "detector_count": 2184,
+          "sample_sha256": "e295b6d851244e4a8d324d3c25b658d37ff79b5786722fd14675e62c5376f4c4",
+          "zeroed_copy_sha256": "71b0b110d041911d48d5c12f6c1e4084ddf2029569e1576ae93f0bdd90c5b3e8"
+        }
+      }
+    },
+    {
+      "name": "d13_p0.004_O1_factor1_part3",
+      "role": "precision at p = 0.004",
+      "experiment": "precision",
+      "condition_setting": "d13_p0.004_O1_factor1",
+      "part": 3,
+      "shots_per_basis": 131072,
+      "run_settings": {
+        "inference_batch_size": null,
+        "code_distance": 13,
+        "syndrome_rounds": 13,
+        "orientation": "O1",
+        "physical_error_rate": 0.004,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.002666666667,
+          "p_prep_Z": 0.002666666667,
+          "p_meas_X": 0.002666666667,
+          "p_meas_Z": 0.002666666667,
+          "p_idle_cnot_X": 0.001333333333,
+          "p_idle_cnot_Y": 0.001333333333,
+          "p_idle_cnot_Z": 0.001333333333,
+          "p_idle_spam_X": 0.002659555556,
+          "p_idle_spam_Y": 0.002659555556,
+          "p_idle_spam_Z": 0.002659555556,
+          "p_cnot_IX": 0.000266666667,
+          "p_cnot_IY": 0.000266666667,
+          "p_cnot_IZ": 0.000266666667,
+          "p_cnot_XI": 0.000266666667,
+          "p_cnot_XX": 0.000266666667,
+          "p_cnot_XY": 0.000266666667,
+          "p_cnot_XZ": 0.000266666667,
+          "p_cnot_YI": 0.000266666667,
+          "p_cnot_YX": 0.000266666667,
+          "p_cnot_YY": 0.000266666667,
+          "p_cnot_YZ": 0.000266666667,
+          "p_cnot_ZI": 0.000266666667,
+          "p_cnot_ZX": 0.000266666667,
+          "p_cnot_ZY": 0.000266666667,
+          "p_cnot_ZZ": 0.000266666667
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 131072,
+          "detector_count": 2184,
+          "sample_sha256": "edf03320b5a3a89072639736a67fd7bbfac727bc2c17f5d95ae95c6841ff08c8",
+          "zeroed_copy_sha256": "e66439e8f4d8e11c3be0502413a532f7c6870b6717bfcadf748811e97ece7f01"
+        },
+        "Z": {
+          "shots": 131072,
+          "detector_count": 2184,
+          "sample_sha256": "b141f7ac83c987bacd5fbe81a768d6c84d89e84d5683af0fd143f00e30ac7e98",
+          "zeroed_copy_sha256": "7f69e702b866e20e180a9a4ba4ff574afc758364818ed73d842db002303f9fbc"
+        }
+      }
+    },
+    {
+      "name": "d13_p0.004_O1_factor1_part4",
+      "role": "precision at p = 0.004",
+      "experiment": "precision",
+      "condition_setting": "d13_p0.004_O1_factor1",
+      "part": 4,
+      "shots_per_basis": 131072,
+      "run_settings": {
+        "inference_batch_size": null,
+        "code_distance": 13,
+        "syndrome_rounds": 13,
+        "orientation": "O1",
+        "physical_error_rate": 0.004,
+        "preparation_and_measurement_factor": 1.0,
+        "noise_model_parameters": {
+          "p_prep_X": 0.002666666667,
+          "p_prep_Z": 0.002666666667,
+          "p_meas_X": 0.002666666667,
+          "p_meas_Z": 0.002666666667,
+          "p_idle_cnot_X": 0.001333333333,
+          "p_idle_cnot_Y": 0.001333333333,
+          "p_idle_cnot_Z": 0.001333333333,
+          "p_idle_spam_X": 0.002659555556,
+          "p_idle_spam_Y": 0.002659555556,
+          "p_idle_spam_Z": 0.002659555556,
+          "p_cnot_IX": 0.000266666667,
+          "p_cnot_IY": 0.000266666667,
+          "p_cnot_IZ": 0.000266666667,
+          "p_cnot_XI": 0.000266666667,
+          "p_cnot_XX": 0.000266666667,
+          "p_cnot_XY": 0.000266666667,
+          "p_cnot_XZ": 0.000266666667,
+          "p_cnot_YI": 0.000266666667,
+          "p_cnot_YX": 0.000266666667,
+          "p_cnot_YY": 0.000266666667,
+          "p_cnot_YZ": 0.000266666667,
+          "p_cnot_ZI": 0.000266666667,
+          "p_cnot_ZX": 0.000266666667,
+          "p_cnot_ZY": 0.000266666667,
+          "p_cnot_ZZ": 0.000266666667
+        }
+      },
+      "files": {
+        "X": {
+          "shots": 131072,
+          "detector_count": 2184,
+          "sample_sha256": "ff8aebbe7cb080e38442282dcf43ce213feffd4d11c1aaf4c5f95bca0480c079",
+          "zeroed_copy_sha256": "87d8b4f8be9c9770626e670cb0a69b92c01807fc91416edef1f5a9e9aebf62c8"
+        },
+        "Z": {
+          "shots": 131072,
+          "detector_count": 2184,
+          "sample_sha256": "02f036a0203dc53dc663655e5a1213c249bb65290c379153ea8a3a95bf22c32f",
+          "zeroed_copy_sha256": "1f1296a1984b205768f462d1244fe4560e4a9d19d7d2cdffa6ee67f1798179b1"
+        }
+      }
+    }
+  ],
+  "written_at_utc": "2026-12-06T02:53:13Z"
+}
