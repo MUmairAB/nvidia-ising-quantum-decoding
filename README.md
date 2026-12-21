@@ -1,38 +1,109 @@
 # NVIDIA Ising Quantum Decoding
 
-We test NVIDIA's Ising pre-decoder for the rotated surface code at small code distances, in simulation.
+We test NVIDIA's Ising pre-decoders for the rotated surface code in simulation, first at small code distances (d = 3, 5 and 7) and then up to d = 13. A pre-decoder is a neural network that removes simple, local errors before a matching decoder, here PyMatching, corrects the rest. NVIDIA released two such models: Ising Fast, trained at d = 9, and Ising Accurate, trained at d = 13. An independent study (arXiv:2609.04557) found no advantage for them at d = 3, 5 and 7 after it mapped its data onto NVIDIA's layout. We test the models in NVIDIA's own simulated setup, and then change only the orientation or only the noise. This repository holds the code, run settings and results of a course project in quantum computing (December 2026).
 
-## Questions
+## Main findings
 
-1. In NVIDIA's native layout and noise model, does the Ising pre-decoder followed by PyMatching give a different logical error rate from PyMatching alone on identical shots at d = 3, 5 and 7?
-2. At d = 5 and 7, how does the improvement change when only the code orientation changes, and when only the noise model changes?
+All results come from simulated circuit-level noise, made with the circuit generator of [NVIDIA/Ising-Decoding](https://github.com/NVIDIA/Ising-Decoding) (commit 12bbeb1), at code distances d ≤ 13.
+
+- **NVIDIA's own setup.** Both pre-decoders made fewer logical errors than PyMatching alone at d = 5 and 7. For Ising Fast at d = 5 and physical error rate p = 0.003, PyMatching alone made 1.38 times as many errors (95% interval 1.33 to 1.44). So a small code distance alone does not remove the advantage.
+- **Code orientation.** NVIDIA's repository offers four orientations of the code, O1 to O4 (see below); its training settings use O1. In two of the three other orientations (O2 and O3), both pre-decoders made 5 to 15 times as many errors as PyMatching alone. When we swapped the X-type and Z-type labels of the detectors (the decoder's inputs, each comparing two consecutive measurements of one stabilizer), the improvement came back.
+- **Noise.** Five times larger preparation and measurement errors also reduced the improvement.
+- **Stronger baseline.** Correlated PyMatching, given the exact noise model, made fewer errors than both pre-decoders at d = 7 to 13. At d = 5, Ising Accurate showed no difference from it with T = d rounds and made fewer errors than it with 2d to 8d rounds (secondary).
+
+![Improvement ratio of each pre-decoder in each orientation and under the noise change](figures/orientation_and_noise.png)
+
+*Improvement ratio R (errors of PyMatching alone divided by errors with the pre-decoder) at d = 5 and 7, p = 0.003, both bases (524,288 shots per row). R > 1 means fewer errors with the pre-decoder. The axis is logarithmic; bars are 95% bootstrap intervals. "Relabelled" rows swap the X-type and Z-type detector labels. "Training orientation" means the orientation in the repository's training settings.*
+
+## Research questions
+
+1. **RQ1.** With NVIDIA's own layout and noise model, does a pre-decoder followed by PyMatching make fewer logical errors than PyMatching alone on the same simulated shots at d = 3, 5 and 7?
+2. **RQ2.** At d = 5 and 7, how does the improvement change when we change only the code orientation, or only the noise model?
+
+## The four code orientations
+
+NVIDIA's repository supports four orientations of the same code, O1 to O4. In O1, the X-type boundary stabilizers (those on two qubits) sit on the left and right edges of the grid. O2 is O1 mirrored across a diagonal, so these stabilizers sit on the top and bottom edges. O3 is O1, and O4 is O2, with every X-type and Z-type stabilizer swapped. The repository's training settings for both models use O1.
+
+![The rotated surface code at d = 5 in orientations O1 and O3](figures/lattice.png)
+
+*The rotated surface code at d = 5 in O1 and O3. Squares are stabilizers on four qubits, half-discs are stabilizers on two qubits at the boundary, and dots are data qubits.*
 
 ## Method
 
-1. Stim generates surface-code memory experiments at d = 3, 5 and 7 (and at d = 9, 11 and 13 for the extensions) with the circuit generator and noise mapping of [NVIDIA/Ising-Decoding](https://github.com/NVIDIA/Ising-Decoding) (commit 12bbeb1).
-2. All decoders read identical shots: uncorrelated and correlated PyMatching alone, and an Ising pre-decoder (Fast or Accurate checkpoint) followed by PyMatching.
-3. We compare logical error rates with Wilson 95% intervals and a two-sided exact McNemar test with a Holm correction.
-4. For the second question, we change only the code orientation, or only the noise model, and compare the improvement.
-5. Three extensions go beyond the proposal; we chose them after the outcomes of both questions were known and froze their protocol before any run. E1 exchanges the X-type and Z-type stabilizer labels of the samples from the two failing orientations. E2 follows the pre-decoder with correlated PyMatching. E3 repeats the comparison at d = 9, 11 and 13, the distances that include those the checkpoints were trained on.
-6. After a full reading of the paper of the models (arXiv:2604.12841) we froze a second extension protocol with five further pieces of work. E4 runs all decoders at d = 13 with 104 rounds, the setting of the vendor's headline value. E5 sweeps the error rate from 0.002 to 0.008 at d = 5, 9 and 13. E6 counts the detection events that the pre-decoder leaves and times the matching stage. E7 compares the network input in the failing orientations with the relabelled input. E8 sets our X-basis ratios next to the paper's tables. Several of our comparisons repeat statements of the paper; we report those as confirmations.
+- **Shots.** A shot is one run of a memory experiment: prepare the data qubits, measure all stabilizers for T rounds (T = d unless stated), and measure the data qubits. Each setting runs in two bases: the data qubits are prepared and measured in the X basis or in the Z basis. A logical error is a shot in which the decoder predicts the wrong value of the logical observable. One physical error rate p sets the 25 parameters of the repository's noise model. RQ1 uses d = 3, 5 and 7, p = 0.003 and 0.006, and both bases: 12 conditions of 262,144 shots each.
+- **Decoders.** All decoders decode the same shots. PyMatching alone (uncorrelated matching) is the reference. Ising Fast and Ising Accurate are each followed by PyMatching, with the released weights evaluated in 32-bit arithmetic on a CPU. Correlated PyMatching alone is a stronger baseline: it makes a second matching pass with edge weights updated from the first pass. Both PyMatching decoders get the exact noise model of the simulation; a decoder on a real device would have only an estimate.
+- **Statistics.** We compare two decoders with the two-sided exact McNemar test on the shots where only one of them is wrong, with a Holm correction within each group of conditions. For a setting with its two bases, "confirmed" means an improvement in at least one basis and a deterioration in none; "undecided" means no difference in both bases, or one of each. The improvement ratio R is the errors of PyMatching alone divided by the errors with the pre-decoder, with both bases added. Intervals for R are 95% paired bootstrap intervals; intervals for error rates are Wilson intervals. To compare runs with different numbers of rounds, we convert the error rate per shot, p_L, to a rate per round, ε = (1 − (1 − 2 p_L)^(1/T)) / 2. The per-round improvement ratio uses these rates.
+- **Protocols.** Before each set of decoding runs, we wrote and fixed a protocol with the hypotheses and decision rules. Two analyses that run no decoder are exceptions: we did E7, and saw point estimates of E10, before their protocols were fixed. We chose the experiments beyond RQ1 and RQ2 after we saw the earlier results.
+- **Compute.** The decoding runs (PyMatching alone and both pre-decoders) used CPU nodes of the Fir cluster of the Digital Research Alliance of Canada (504 core-hours) and one short GPU job. Everything else ran on a laptop.
+
+## Results by experiment
+
+Each experiment has a notebook in `notebooks/` and its numbers in a JSON file in `results/` with the same stage prefix.
+
+| Experiment | Main result | Notebook |
+|---|---|---|
+| RQ1: NVIDIA's own setup, d = 3, 5, 7 | Ising Fast made fewer errors in all 8 conditions at d = 5 and 7 and in 2 of 4 at d = 3; Ising Accurate in all 12. | `stage2_02` |
+| RQ2: orientation and noise, d = 5, 7 | In O2 and O3, R of Ising Fast fell to 0.075 to 0.165; in O4 we found no reduction. With preparation and measurement errors × 5, R of Ising Fast fell to 1.01 (d = 5) and 0.82 (d = 7), and R of Ising Accurate to 1.17 and 1.10. | `stage2_03` |
+| E1: relabelled orientations | After swapping the X-type and Z-type detector labels of the O2 and O3 shots, Ising Fast made fewer errors than PyMatching alone in 8 of 8 conditions (R 1.17 to 1.37). | `stage3_01` |
+| E2: correlated second stage | Ising Fast followed by correlated PyMatching made more errors than correlated PyMatching alone in 10 of 12 conditions at d ≤ 7, and fewer in none. A correlated instead of an uncorrelated second stage showed no difference in 12 of 12 conditions (secondary). | `stage3_02` |
+| E3: d = 9, 11, 13 | Ising Fast made fewer errors at p = 0.006 (R about 1.2) and showed no difference in the tests at p = 0.003 (at d = 13, R = 0.86 with a 95% interval of 0.77 to 0.96); Ising Accurate made fewer errors in 12 of 12 conditions. Correlated PyMatching alone made fewer errors than both in 12 of 12. | `stage3_03` |
+| E4: 104 rounds at d = 13 | At p = 0.003, Ising Accurate made fewer errors than PyMatching alone in both bases, with R = 1.63 (1.46 to 1.83) for both bases together. This interval contains the 1.53 in NVIDIA's blog post, which does not state its basis; the X basis alone gives 1.57 to 2.18 (descriptive). | `stage4_02` |
+| E5: error rate from 0.002 to 0.008 | Ising Fast improved at every p at d = 5. At d = 9 and 13 the improvement was confirmed from p = 0.005 and undecided at p = 0.004 and below (d = 13 starts at p = 0.003). | `stage4_03` |
+| E6: detection events left (descriptive) | At d = 13, 104 rounds and p = 0.003, the pre-decoders reduced the detection events by a factor of 60 (Ising Fast) and 111 (Ising Accurate). | `stage4_02` |
+| E7: network input (no network run) | In O2 and O3, the network receives the values of the relabelled shots with the X-type and Z-type input channels of the network swapped (24 of 24 cases, d = 3 to 13). | `stage4_01` |
+| E8: comparison with NVIDIA's tables (descriptive) | In 9 of 12 cells (distance, error rate and model), the paper's improvement factor lies above our 95% interval for the X basis; in 3 it lies inside. | `stage4_04` |
+| E9: number of rounds, T = d to 8d | At d = 5 and 9, the per-round improvement is 14 to 27% larger at 8d rounds than at d rounds (both models, both error rates; all eight 99.375% intervals above 1). | `stage5_01` |
+| E10: error suppression factor (exploratory) | The suppression factor is how much the error per round falls when d grows by 2. The pre-decoders change the suppression factor of PyMatching by at most 6% upward and lower it by up to 22% at low p; correlated PyMatching raises it by 15 to 62% (the 62% is low-powered). | `stage5_02` |
+| E11: orientation O4 (no network run) | O1 and O4 put the X-type boundary stabilizers on the left and right edges, O2 and O3 on the top and bottom. In RQ2, the pre-decoders kept their improvement only in the first two. This is an agreement over four orientations, not a tested cause. | `stage7_01` |
+| E12: one noise group at a time | Preparation errors × 5 alone, or measurement errors × 5 alone, reduced the improvement of Ising Fast by 10 to 13% at d = 5 and 18 to 19% at d = 7, beyond the effect of the higher error rate (see the figure below). No single group × 2 reduced it at both distances. | `stage7_02` |
+| E13: repeat at p = 0.004 | With four times the shots, Ising Fast improved at d = 9 (R = 1.12, 1.08 to 1.15) and stayed undecided at d = 13 (R = 1.01, 0.95 to 1.07). | `stage7_03` |
+| E14: 16-bit models on a GPU | At d = 5 and 7, error counts match our 32-bit CPU results within 0.1% (ratios 1.0001 and 0.9997). | `stage7_05`; GPU job: `cluster/decode_sixteen_bit.py` |
+
+Checks: the Qiskit examples of the bit-flip code and the d = 3 surface code (`stage1_01`, `stage5_03`), the pipeline and checkpoint checks (`stage1_02`, `stage1_03`), and the cluster control and further checks (`stage2_01`, `stage2_04`). The `_00` notebook of each stage generates the samples and records their digests before any decoding. `stage6_01` draws the figures; the images in `figures/` are copies of six of them.
+
+## Figures
+
+![Logical error rate per round against code distance](figures/error_rate_by_distance.png)
+
+*Logical error rate per round of each decoder against the code distance, T = d, orientation O1, both bases (524,288 shots per point; 2,097,152 at d = 11 and 13 for p = 0.003). Bars are 95% Wilson intervals. "PyMatching" is PyMatching alone; each pre-decoder is followed by PyMatching.*
+
+![Improvement ratio against physical error rate at d = 5, 9 and 13](figures/error_rate_sweep.png)
+
+*Improvement ratio R against the physical error rate p (E5), T = d, orientation O1, both bases, with 95% bootstrap intervals.*
+
+![Level-matched ratio for each noise group at d = 5 and 7](figures/noise_components.png)
+
+*E12: R under the changed noise divided by R under the original noise at the same error rate of PyMatching alone (level-matched ratio S). S < 1 means that the change lowers the improvement by more than its higher error rate explains. Each change multiplies one group of noise parameters by 2 or 5, from p = 0.003, at d = 5 and 7. Bars are 99.64% bootstrap intervals (a correction for 14 values). Open markers: both groups × 5, the noise change of RQ2 (descriptive).*
+
+![Per-round improvement ratio against the number of rounds at d = 5, 9 and 13](figures/rounds_sweep.png)
+
+*E9: per-round improvement ratio against the number of rounds T, at p = 0.003 (solid lines, filled markers) and 0.006 (dotted lines, open markers), both bases, orientation O1. Bars are 95% bootstrap intervals. "Bulk" is the per-round improvement from a fit of the error rate against T, which leaves out the effect of the first and last rounds.*
+
+## Limitations
+
+- All results come from simulated circuit-level noise at d ≤ 13, p from 0.002 to 0.008, and up to 8d rounds. They say nothing about real hardware or decoding speed.
+- We changed the orientation only inside NVIDIA's simulator. We did not test the layout mapping or the device data of the independent study that found no advantage (arXiv:2609.04557).
+- The experiments beyond RQ1 and RQ2 were chosen after the earlier results were known. Tests are corrected within each group of conditions, not across groups.
+- The released models may differ from the networks behind the tables in NVIDIA's paper (arXiv:2604.12841).
 
 ## Layout
 
 ```
-proposal/     Course proposal (Word)
+proposal/     Build files of the course proposal
 notebooks/    Research code, as notebooks
 src/          Importable modules that notebooks use
 tests/        Pytest tests for src/
 cluster/      Job worker, Slurm launcher and task lists for the decoding runs
 configs/      Run settings, one dated JSON file per run
-results/      Result notes and their JSON companions
+results/      Result files (JSON)
+figures/      Figures of this README
 ```
 
-`external/` (a local clone of NVIDIA/Ising-Decoding), `models/` (downloaded checkpoints) and `outputs/` (sample files and per-shot predictions) stay local.
+`external/` (a local clone of NVIDIA/Ising-Decoding), `models/` (downloaded checkpoints), `outputs/` (sample files and per-shot predictions) and `docs/` (the protocols) stay local.
 
 ## Setup
 
-The project needs Python 3.11 to 3.13. All runs use the CPU.
+We used Python 3.11; NVIDIA's repository supports Python 3.11 to 3.13. All decoding runs use the CPU; only the 16-bit check (E14) needs an NVIDIA GPU.
 
 1. Clone the NVIDIA repository at the pinned commit.
 
@@ -41,14 +112,14 @@ The project needs Python 3.11 to 3.13. All runs use the CPU.
    git -C external/Ising-Decoding checkout 12bbeb1
    ```
 
-2. Create the environment and install both requirement files. `requirements_lock.txt` lists the exact versions of our runs.
+2. Create the environment and install both requirement files. `requirements_lock.txt` lists the exact versions of our laptop environment (Python 3.11.16, torch 2.15.0). The cluster runs used Python 3.11.5, torch 2.14.1 and numpy 2.4.2; the manifests in `configs/` record both.
 
    ```bash
    python3.11 -m venv .venv
    .venv/bin/python -m pip install -r external/Ising-Decoding/code/requirements_public_inference.txt -r requirements.txt
    ```
 
-3. Download the two checkpoint files. They are access-controlled: request access on both Hugging Face model pages first, then sign in. We use revisions 77b3a3f (Fast) and 6ee63c0 (Accurate).
+3. Download the two checkpoint files. Access is controlled: request access on both Hugging Face model pages first, then sign in. We use revisions 77b3a3f (Fast) and 6ee63c0 (Accurate).
 
    ```bash
    .venv/bin/hf auth login
@@ -56,7 +127,7 @@ The project needs Python 3.11 to 3.13. All runs use the CPU.
    .venv/bin/hf download nvidia/Ising-Decoder-SurfaceCode-1-Accurate --revision 6ee63c0 --include "*.safetensors" --local-dir models/
    ```
 
-4. Run the tests, then run a notebook from the top.
+4. Run the tests, then run a notebook from the top. `stage1_01` and `stage5_03` (the Qiskit examples) need only this setup. Most other notebooks also read the local `outputs/` and `docs/protocol/` folders; they are stored with the outputs of our runs.
 
    ```bash
    .venv/bin/python -m pytest tests -q
@@ -66,30 +137,5 @@ The project needs Python 3.11 to 3.13. All runs use the CPU.
 ## Notes on running without a GPU
 
 - The repository's launcher `code/scripts/local_run.sh` stops when no NVIDIA GPU is present. `src/decoding_pipeline.py` starts the repository's Python entry point `code/workflows/run.py` directly, with the same arguments.
-- The released checkpoints store half-precision weights. On a CPU that path is very slow, so we cast the weights to 32-bit floats and evaluate in full precision.
+- The released checkpoints store 16-bit weights. On a CPU that path is very slow, so we cast the weights to 32-bit floats. E14 shows that, at d = 5 and 7, this changes the error counts by less than 0.1%. We did not test it at d = 9 to 13.
 - The sample generator takes no seed. We identify each sample file by its SHA-256 digest.
-
-## Status
-
-The experiments are complete, December 2026. All counts, intervals and tests are in `results/`.
-
-- **Question 1.** Ising Fast followed by PyMatching made fewer logical errors than PyMatching alone in all 8 conditions at d = 5 and 7, and in 2 of the 4 conditions at d = 3 (262,144 shots per condition; exact McNemar test with a Holm correction). Ising Accurate made fewer errors in all 12 conditions (secondary outcome). Against correlated PyMatching alone, the same test showed more errors for Ising Fast in 11 of 12 conditions and for Ising Accurate in 6 of 12, and fewer errors for neither in any condition.
-- **Question 2.** At d = 5 and 7, two of the three changed orientations turn the improvement into a large loss: with Ising Fast, the pre-decoder arm makes 6 to 13 times the errors of PyMatching alone. In the third orientation we detected no reduction. Preparation and measurement errors that are five times larger also reduce the improvement. The repository's training configurations for both models use the unchanged orientation; we did not exclude a defect in the repository's own path for the two failing orientations.
-
-Extensions beyond the proposal (notebooks `stage3_*`, notes `results/stage3_*`):
-
-- **E1, relabelled orientations.** The two failing orientations differ from a working one only by the exchange of the X-type and Z-type stabilizers. After we relabelled the detectors of the same shots, Ising Fast made fewer errors than PyMatching alone in 8 of 8 conditions at d = 5 and 7, and the improvement ratio shows no difference from the working orientation in 4 of 4 settings (98.75% intervals contain 1). The loss in Question 2 is therefore removed by a relabelling of the detectors alone. This is consistent with models that were trained in one orientation and receive the two stabilizer types in exchanged roles; E7 below describes the network's input.
-- **E2, correlated second stage.** With correlated PyMatching after the pre-decoder, Ising Fast made fewer errors than correlated PyMatching alone in none of 12 conditions at d = 3, 5 and 7, and more errors in 10. Secondary outcomes: Ising Accurate made fewer errors in none and more in 5; the correlated second stage showed no difference from the uncorrelated one in 12 of 12 conditions for both models at these distances.
-- **E3, d = 9, 11 and 13.** Ising Fast made fewer errors than PyMatching alone in the 6 conditions at p = 0.006 and showed no difference in the 6 conditions at p = 0.003; at d = 13 and p = 0.003 its improvement ratio is 0.86 (95% interval 0.77 to 0.96). Secondary outcomes: Ising Accurate made fewer errors in 12 of 12 conditions; at d = 13 and p = 0.003 its ratio is 1.41 (1.24 to 1.60), and the interval contains the 1.53 of the vendor's blog post (a descriptive comparison; that value is for 104 rounds and 16-bit arithmetic, see E4). Correlated PyMatching alone made fewer errors than every pre-decoder arm in 12 of 12 conditions, with 0.12 to 0.74 times their errors; 3 of these comparisons are low-powered, because correlated PyMatching made fewer than 100 errors there. With a correlated second stage, 4 of 24 comparisons at d = 13 show a small difference from the uncorrelated one (3 improvements, 1 deterioration).
-
-The paper of the models itself reports two of these outcomes: its Section VI.1 states that the Fast architecture improves on PyMatching for error rates of about 0.004 and above and that regimes exist at lower error rates in which it slightly underperforms, and its Section VI.2 that its models with correlated matching have a higher logical error rate than correlated matching alone. Our E3 results on these two points are confirmations with paired tests, both bases and intervals.
-
-Second extension protocol (notebooks `stage4_*`, notes `results/stage4_*`):
-
-- **E4, 104 rounds at d = 13.** At p = 0.003, Ising Accurate made fewer errors than PyMatching alone in both bases (131,072 shots per basis); its improvement ratio is 1.63 (95% interval 1.46 to 1.83). For both bases together, the interval contains the 1.53 of the blog post and excludes the 1.32 of the paper's Table 5 (X basis; d rounds, as far as the paper states). For the X basis alone our ratio is 1.84 (1.57 to 2.18), above both values. Secondary: Ising Fast showed no difference at p = 0.003 (ratio 1.05, 0.95 to 1.16, which contains the blog's 1.11 and excludes the paper's 0.91). At 13 rounds (E3) the intervals of both models contain the paper's values. So, for both bases together, each published pair lies inside our intervals at its own number of rounds, if the blog's 1.11 is for 104 rounds; the post states no rounds for it (descriptive). The per-round improvement of Ising Fast is larger at 104 than at 13 rounds (ratio of the two 1.22, 97.5% interval 1.03 to 1.45); for Ising Accurate the same comparison contains 1. Correlated PyMatching alone made fewer errors than every pre-decoder arm in 4 of 4 conditions. A control at 13 rounds found that the smaller batch size of these runs changed 0 of 524,288 predictions.
-- **E5, error-rate sweep.** At d = 9 and at d = 13, Ising Fast made fewer errors than PyMatching alone at every error rate from 0.005 to 0.008 and showed no difference at 0.004, so the paper's statement of an improvement from about 0.004 is confirmed from 0.005 and undecided at 0.004. At d = 5 it made fewer errors in 14 of 14 conditions. Secondary: Ising Accurate made fewer errors than PyMatching alone in 38 of 40 conditions. Correlated PyMatching alone made fewer errors than every pre-decoder arm in every condition at d = 9 and 13, and its advantage grows with the distance and as the error rate falls (descriptive). The comparisons at the two lowest error rates of d = 9 and of d = 13 are low-powered, because the reference arm made fewer than 100 errors there. At d = 5, Ising Accurate and correlated PyMatching alone showed no difference in 14 of 14 conditions.
-- **E6, residual detection events (descriptive).** The pre-decoders remove most detection events: at d = 13 with 13 rounds a factor of 41 (Fast) and 58 (Accurate) at p = 0.003, falling to 11 and 16 at p = 0.008; with 104 rounds at p = 0.003 a factor of 60 and 111. The processor time of the matching stage falls by a smaller factor, about 2 to 4 at d = 13 with 13 rounds (median 2.8; one value of 5.9). These are CPU times of PyMatching on a shared cluster node, without the pre-decoder; they do not test a speed or latency claim.
-- **E7, network input (deterministic).** In the two failing orientations the repository gives the network the same detector values as the relabelled input of E1, but with the X-type and Z-type syndrome channels exchanged and most cells shifted by one column (24 of 24 cases, d = 3 to 13). This shows what the network receives, not how it uses it.
-- **E8, published sizes (descriptive).** In 9 of 12 cells (d = 5, 9, 13; p = 0.003, 0.006; two models) the factor of the paper's Tables 4 and 5 lies above our 95% interval for the X basis; in 3 cells it lies inside. Where our intervals are narrow, our point estimates are 4 to 7% below the paper's. The paper gives no interval or shot count, and the released checkpoints are not necessarily the networks behind its tables.
-
-The results hold for simulated noise from the repository's generator at d ≤ 13, with the released checkpoints evaluated in 32-bit arithmetic on a CPU. The comparisons with correlated PyMatching use the exact error model of the simulated noise. We made no measurement on a GPU and no statement on real-time decoding. The final report remains.
